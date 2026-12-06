@@ -1,0 +1,25 @@
+{
+  "name": "@apeoffice/agent",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json --noEmit",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "node --import tsx --test src/audit.test.ts src/fix.test.ts src/locale.test.ts"
+  },
+  "dependencies": {
+    "@apeoffice/office-bridge": "*",
+    "@apeoffice/shared": "*"
+  },
+  "devDependencies": {
+    "@types/node": "^24.3.0",
+    "tsx": "^4.20.5",
+    "typescript": "^5.9.2"
+  }
+}

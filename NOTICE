@@ -1,0 +1,29 @@
+Apeoffice third-party notices
+=============================
+
+This product includes design ideas and free color/layout conventions adapted
+from the following open-source projects. No trademarked brand template kits,
+logos, or paid assets were copied.
+
+1) ppt-master (MIT)
+   https://github.com/hugohe3/ppt-master
+   Used: style fallback color roles (consulting / technical / duty-manual
+   schemes), Brand vs Style vs Layout separation concepts, sparse keynote
+   vs dense report composition guidance.
+
+2) Slidev (MIT)
+   https://github.com/slidevjs/slidev
+   https://github.com/slidevjs/themes
+   Used: layout roles cover / intro / section / fact / statement / quote,
+   and theme primary tones from theme-default (#3AB9D5) and theme-seriph
+   (#5D8392).
+
+3) Presenton (Apache-2.0)
+   https://github.com/presenton/presenton
+   Used: theme token model (primary, background, card, stroke, text,
+   graph_0…n) and DEFAULT_TEMPLATE_THEME blue/graph ramp values from
+   servers/nextjs/lib/template-theme.ts.
+
+Apeoffice remains independently implemented (local OOXML builder). Redistribute
+upstream licenses with any binary distribution that includes these adapted
+values.

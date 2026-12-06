@@ -1,0 +1,25 @@
+{
+  "name": "apeoffice",
+  "version": "0.0.1",
+  "private": true,
+  "description": "Local-first PowerPoint generator with BYOK AI",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev -w @apeoffice/shell",
+    "build": "npm run build -w @apeoffice/shared && npm run build -w @apeoffice/office-bridge && npm run build -w @apeoffice/agent && npm run build -w @apeoffice/shell",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "gen:fixture": "npm run gen:fixture -w @apeoffice/office-bridge"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "Apache-2.0",
+  "allowScripts": {
+    "electron@37.10.3": true,
+    "esbuild@0.28.2": true
+  }
+}

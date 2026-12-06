@@ -1,0 +1,17 @@
+node_modules/
+dist/
+dist-electron/
+out/
+release/
+.DS_Store
+*.log
+.env
+.env.*
+!.env.example
+coverage/
+.vite/
+*.local
+userData/
+artifacts/
+*.pptx
+!fixtures/**/*.pptx

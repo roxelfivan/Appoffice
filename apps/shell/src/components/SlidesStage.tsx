@@ -1,0 +1,272 @@
+import { useEffect, useMemo, useState, type CSSProperties } from "react";
+import {
+  resolveDeckTheme,
+  t,
+  type DeckStyleTokens,
+  type DeckThemeId,
+  type Locale,
+  type SlideLayoutId,
+  type SlideSpec,
+} from "@apeoffice/shared";
+
+type Props = {
+  locale: Locale;
+  path: string | null;
+  slides: SlideSpec[];
+  themeId?: DeckThemeId;
+  style?: Partial<DeckStyleTokens>;
+};
+
+function cssHex(value: string): string {
+  return value.startsWith("#") ? value : `#${value}`;
+}
+
+const ON_ACCENT_LAYOUTS = new Set<SlideLayoutId>(["section", "cover"]);
+
+const CARDISH = new Set<SlideLayoutId>(["cards", "mosaic", "timeline"]);
+
+export function SlidesStage({ locale, path, slides, themeId, style }: Props) {
+  const [active, setActive] = useState(0);
+  const theme = useMemo(
+    () => resolveDeckTheme(themeId, style),
+    [themeId, style],
+  );
+
+  useEffect(() => {
+    setActive(0);
+  }, [path, slides]);
+
+  if (slides.length === 0) {
+    return (
+      <div className="slides-stage slides-stage--empty">
+        <h2 className="display slides-stage__heading">{t(locale, "slides.title")}</h2>
+        <p className="slides-stage__empty">{t(locale, "slides.empty")}</p>
+      </div>
+    );
+  }
+
+  const safeIndex = Math.min(active, slides.length - 1);
+  const current = slides[safeIndex]!;
+  const layout: SlideLayoutId = current.layoutId ?? "content";
+  const onAccent = ON_ACCENT_LAYOUTS.has(layout);
+  const bullets = current.bullets ?? [];
+
+  const fieldBg =
+    layout === "section" || layout === "cover" ? theme.primary : theme.background;
+
+  const canvasStyle: CSSProperties = {
+    ["--slide-bg" as string]: cssHex(fieldBg),
+    ["--slide-surface" as string]: cssHex(theme.surface),
+    ["--slide-text" as string]: cssHex(
+      onAccent ? theme.textOnAccent : theme.text,
+    ),
+    ["--slide-muted" as string]: cssHex(
+      onAccent ? theme.textOnAccent : theme.muted,
+    ),
+    ["--slide-primary" as string]: cssHex(theme.primary),
+    ["--slide-secondary" as string]: cssHex(theme.secondary),
+    ["--slide-accent" as string]: cssHex(
+      theme.accents[safeIndex % theme.accents.length] ?? theme.primary,
+    ),
+    ["--slide-on-accent" as string]: cssHex(theme.textOnAccent),
+    ["--slide-stroke" as string]: cssHex(theme.stroke),
+  };
+
+  function renderBody() {
+    if ((layout === "fact" || layout === "big_number") && bullets[0]) {
+      return (
+        <div className={`slides-stage__bignum is-${layout}`}>
+          <p className="slides-stage__hero-num">{bullets[0]}</p>
+          <ul className="slides-stage__bullets">
+            {bullets.slice(1).map((bullet, index) => (
+              <li key={`${current.id}-b${index}`}>{bullet}</li>
+            ))}
+          </ul>
+        </div>
+      );
+    }
+
+    if (layout === "statement") {
+      const line = bullets[0] ?? current.title;
+      return (
+        <p className="slides-stage__statement">{line}</p>
+      );
+    }
+
+    if (layout === "comparison" && bullets.length >= 1) {
+      return (
+        <div className="slides-stage__compare">
+          <div
+            className="slides-stage__compare-pane"
+            style={{ background: cssHex(theme.primary) }}
+          >
+            {bullets[0]}
+          </div>
+          <span className="slides-stage__vs">VS</span>
+          <div
+            className="slides-stage__compare-pane"
+            style={{ background: cssHex(theme.secondary) }}
+          >
+            {bullets[1] ?? "—"}
+          </div>
+        </div>
+      );
+    }
+
+    if (layout === "quote" && bullets[0]) {
+      return <blockquote className="slides-stage__quote">{bullets[0]}</blockquote>;
+    }
+
+    if (CARDISH.has(layout) && bullets.length > 0) {
+      return (
+        <div className={`slides-stage__cards is-${layout}`}>
+          {bullets.slice(0, 4).map((bullet, index) => (
+            <div
+              key={`${current.id}-card-${index}`}
+              className="slides-stage__card"
+              style={{
+                background: cssHex(
+                  theme.accents[index % theme.accents.length] ?? theme.primary,
+                ),
+              }}
+            >
+              {layout === "timeline" ? (
+                <span className="slides-stage__card-num">{index + 1}</span>
+              ) : null}
+              {bullet}
+            </div>
+          ))}
+        </div>
+      );
+    }
+
+    if ((layout === "agenda" || layout === "checklist" || layout === "process") && bullets.length > 0) {
+      return (
+        <ol className={`slides-stage__stack is-${layout}`}>
+          {bullets.map((bullet, index) => (
+            <li
+              key={`${current.id}-s${index}`}
+              style={{
+                ["--row" as string]: cssHex(
+                  theme.accents[index % theme.accents.length] ?? theme.primary,
+                ),
+              }}
+            >
+              {bullet}
+            </li>
+          ))}
+        </ol>
+      );
+    }
+
+    if (layout === "two_column" || layout === "split_media") {
+      const mid = Math.ceil(bullets.length / 2) || 1;
+      const left = bullets.slice(0, mid);
+      const right = bullets.slice(mid);
+      return (
+        <div className={`slides-stage__split is-${layout}`}>
+          <ul className="slides-stage__bullets">
+            {left.map((bullet, index) => (
+              <li key={`${current.id}-l${index}`}>{bullet}</li>
+            ))}
+          </ul>
+          <div className="slides-stage__split-pane">
+            {right.length > 0 ? (
+              <ul className="slides-stage__bullets">
+                {right.map((bullet, index) => (
+                  <li key={`${current.id}-r${index}`}>{bullet}</li>
+                ))}
+              </ul>
+            ) : (
+              <span>{theme.name}</span>
+            )}
+          </div>
+        </div>
+      );
+    }
+
+    if (bullets.length > 0) {
+      return (
+        <ul className="slides-stage__bullets">
+          {bullets.map((bullet, index) => (
+            <li
+              key={`${current.id}-b${index}`}
+              style={{
+                ["--bullet" as string]: cssHex(
+                  theme.accents[index % theme.accents.length] ?? theme.primary,
+                ),
+              }}
+            >
+              {bullet}
+            </li>
+          ))}
+        </ul>
+      );
+    }
+
+    return <p className="slides-stage__empty-bullets">—</p>;
+  }
+
+  return (
+    <div className="slides-stage">
+      <header className="slides-stage__header">
+        <h2 className="display slides-stage__heading">{t(locale, "slides.title")}</h2>
+        {path ? <p className="slides-stage__path">{path}</p> : null}
+        <p className="slides-stage__theme">
+          {theme.name} · {layout}
+        </p>
+      </header>
+
+      <div
+        className={`slides-stage__canvas is-${layout}`}
+        role="region"
+        aria-label={t(locale, "slides.stage")}
+        style={canvasStyle}
+      >
+        <div className="slides-stage__decor" aria-hidden="true" />
+        <p className="slides-stage__index">
+          {t(locale, "slides.of", {
+            current: String(safeIndex + 1),
+            total: String(slides.length),
+          })}
+        </p>
+        <h3 className="slides-stage__title">{current.title}</h3>
+        {renderBody()}
+      </div>
+
+      <div
+        className="slides-filmstrip"
+        role="listbox"
+        aria-label={t(locale, "slides.filmstrip")}
+      >
+        {slides.map((slide, index) => {
+          const selected = index === safeIndex;
+          const thumbAccent =
+            theme.accents[index % theme.accents.length] ?? theme.primary;
+          return (
+            <button
+              key={slide.id}
+              type="button"
+              role="option"
+              aria-selected={selected}
+              className={
+                selected
+                  ? "slides-filmstrip__thumb is-active"
+                  : "slides-filmstrip__thumb"
+              }
+              style={{ ["--thumb-accent" as string]: cssHex(thumbAccent) }}
+              onClick={() => setActive(index)}
+            >
+              <span className="slides-filmstrip__swatch" aria-hidden="true" />
+              <span className="slides-filmstrip__num">
+                {index + 1}
+                {slide.layoutId ? ` · ${slide.layoutId}` : ""}
+              </span>
+              <span className="slides-filmstrip__label">{slide.title}</span>
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  );
+}

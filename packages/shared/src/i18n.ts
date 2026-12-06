@@ -1,0 +1,122 @@
+import type { Locale } from "./providers.js";
+
+type Dict = Record<string, string>;
+
+const en: Dict = {
+  "app.brand": "Apeoffice",
+  "app.subtitle": "Local PowerPoint generator",
+  "nav.skipToContent": "Skip to content",
+  "nav.settings": "Settings",
+  "nav.generate": "Generate",
+  "home.title": "Create a presentation",
+  "home.hint":
+    "Describe the deck you want. Files stay on this device; only your AI provider receives the prompt.",
+  "home.promptLabel": "Prompt",
+  "home.promptPlaceholder":
+    "e.g. 8-slide investor pitch for a local-first office suite… (use 繁體中文 for Traditional Chinese decks)",
+  "home.generate": "Generate deck",
+  "home.needKey": "Add an API key in Settings to generate.",
+  "home.openSettings": "Open Settings",
+  "home.templates": "Templates",
+  "home.templatesHint": "Example looks inspired by free Slidev / Presenton / ppt-master tones.",
+  "home.progress": "Progress",
+  "home.output": "Output",
+  "home.idle": "No generation yet.",
+  "settings.eyebrow": "Preferences",
+  "settings.title": "Settings",
+  "settings.close": "Close settings",
+  "settings.language": "Language",
+  "settings.languageHint": "Also used for AI deck language.",
+  "settings.provider": "AI provider",
+  "settings.providerHint":
+    "Each provider keeps its own key, endpoint, and model.",
+  "settings.apiKey": "{provider} API key",
+  "settings.apiKeyNote":
+    "Your key never leaves this device except as a credential sent to {provider} ({link}).",
+  "settings.hideKey": "Hide API key",
+  "settings.showKey": "Show API key",
+  "settings.ephemeralKey": "Forget key when the app quits",
+  "settings.ephemeralKeyHint":
+    "Stores the key in session memory only for this run.",
+  "settings.advanced": "Advanced API options",
+  "settings.apiEndpoint": "API endpoint",
+  "settings.model": "Model",
+  "settings.cancel": "Cancel",
+  "settings.save": "Save",
+  "slides.open": "Open",
+  "slides.save": "Save",
+  "slides.title": "Slides",
+  "slides.empty": "No deck open. Generate one or open a .pptx file.",
+  "slides.stage": "Slide preview",
+  "slides.filmstrip": "Slide filmstrip",
+  "slides.of": "Slide {current} of {total}",
+};
+
+const zhHant: Dict = {
+  ...en,
+  "app.brand": "Apeoffice",
+  "app.subtitle": "本機 PowerPoint 產生器",
+  "nav.skipToContent": "跳至內容",
+  "nav.settings": "設定",
+  "nav.generate": "產生",
+  "home.title": "建立簡報",
+  "home.hint":
+    "描述你想要的簡報。檔案留在本機；只有你選擇的 AI 服務會收到提示詞。",
+  "home.promptLabel": "提示詞",
+  "home.promptPlaceholder":
+    "例如：用繁體中文做 8 頁本機優先辦公軟體投資人簡報…",
+  "home.generate": "產生簡報",
+  "home.needKey": "請先在設定中貼上 API 金鑰。",
+  "home.openSettings": "開啟設定",
+  "home.templates": "範本",
+  "home.templatesHint": "示例風格參考免費的 Slidev／Presenton／ppt-master 色調。",
+  "home.progress": "進度",
+  "home.output": "輸出",
+  "home.idle": "尚未產生簡報。",
+  "settings.eyebrow": "偏好設定",
+  "settings.title": "設定",
+  "settings.close": "關閉設定",
+  "settings.language": "語言",
+  "settings.languageHint": "也會用於 AI 簡報語言。",
+  "settings.provider": "AI 服務",
+  "settings.providerHint": "每個服務各自保存金鑰、端點與模型。",
+  "settings.apiKey": "{provider} API 金鑰",
+  "settings.apiKeyNote":
+    "金鑰不會離開本機，只會作為憑證傳送到 {provider}（{link}）。",
+  "settings.hideKey": "隱藏 API 金鑰",
+  "settings.showKey": "顯示 API 金鑰",
+  "settings.ephemeralKey": "結束應用程式後忘記金鑰",
+  "settings.ephemeralKeyHint": "金鑰只保存在本次執行的工作階段。",
+  "settings.advanced": "進階 API 選項",
+  "settings.apiEndpoint": "API 端點",
+  "settings.model": "模型",
+  "settings.cancel": "取消",
+  "settings.save": "儲存",
+  "slides.open": "開啟",
+  "slides.save": "儲存",
+  "slides.title": "投影片",
+  "slides.empty": "尚未開啟簡報。請產生一份，或開啟 .pptx 檔案。",
+  "slides.stage": "投影片預覽",
+  "slides.filmstrip": "投影片膠卷",
+  "slides.of": "第 {current} / {total} 頁",
+};
+
+const dictionaries: Record<Locale, Dict> = {
+  en,
+  "zh-Hant": zhHant,
+};
+
+export function t(
+  locale: Locale,
+  key: string,
+  vars?: Record<string, string>,
+): string {
+  const table = dictionaries[locale] ?? dictionaries.en;
+  let value = table[key] ?? dictionaries.en[key] ?? key;
+  if (vars) {
+    for (const [name, replacement] of Object.entries(vars)) {
+      value = value.replaceAll(`{${name}}`, replacement);
+    }
+  }
+  return value;
+}

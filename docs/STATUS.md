@@ -1,0 +1,45 @@
+# Appoffice / Apeoffice MVP status — v0.0.1
+
+Published: 2026-12-06  
+Repository: https://github.com/roxelfivan/Appoffice
+
+Local package name remains `apeoffice`; GitHub repo is **Appoffice**.
+
+## What works in v0.0.1
+
+- Electron + React + Vite monorepo shell with Apehealth-style BYOK Settings (MiniMax default + custom OpenAI-compatible)
+- English + Traditional Chinese UI i18n; deck language follows Settings and/or 繁體 prompt cues
+- Prompt → MiniMax (or custom) plan → local colorful `.pptx` write (no Office file upload)
+- Template picker (Auto + Presenton / Slidev / ppt-master–inspired free themes)
+- 21 layout types (cover, intro, statement, fact, cards, timeline, comparison, …)
+- Structural audit + deterministic auto-fix before write
+- Free local geometric PNG illustrations embedded in selected layouts
+- Open `.pptx` / reveal in Finder; filmstrip + stage preview
+- Fixture generator: `npm run gen:fixture`
+
+## Plan phases vs reality
+
+See [PLAN.md](./PLAN.md). The original Cursor plan marked phases complete early; honest MVP gaps:
+
+| Phase | Intent | v0.0.1 |
+| --- | --- | --- |
+| 0 Scaffold + BYOK | Monorepo, Settings, tokens | Done |
+| 1 OfficeCLI bridge | Full path API tools | Partial — optional OfficeCLI; primary path is minimal OOXML builder |
+| 2 Agent loop | Tool-calling over OfficeCLI | Partial — `submit_deck_plan` then local build |
+| 3 GenOffice engines | Vendor pptx-engine + pptx-render | Stub — open/list titles only |
+| 4 Slides GUI editor | Canvas edit + save patch | Partial — preview only |
+| 5 Closed loop | Render audits, artifacts/shots | Partial — structural audit/fix |
+| 6 Harden | Packaging, NOTICE, recent files | Partial — NOTICE present; no electron-builder yet |
+
+## Run
+
+```bash
+npm install
+npm run dev
+```
+
+Paste a MiniMax key in Settings, pick a template, generate.
+
+## License
+
+Apache-2.0. Third-party design attributions: [NOTICE](../NOTICE).
