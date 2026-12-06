@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.0.5 — 2026-12-06
+
+- Header shows **v0.0.5** at the top left
+- Leftover Assets photos spread across body slides (side photo, same layout)
+- Photos letterbox at the original JPEG/PNG aspect ratio (no stretch)
+- Slide group transform is 16:9 so hosts do not rescale/distort pictures
+
 ## 0.0.4 — 2026-12-06
 
 - Header shows **v0.0.4** at the top left
@@ -12,9 +19,6 @@
 - Long decks: later slides use the same planner path (retries, no generic “Next steps (n)” filler); leftover photos no longer rewrite body pages to split_media
 - Body slides stay on readable layouts (content/agenda/cards); photos no longer turn half the deck into split_media
 - Slide shapes: text lives inside filled cards/rows, overflow is clipped, and rows/cards scale to the 16:9 body so wording is not hidden under the next shape
-- Library photos: leftover Assets images spread across body slides (side photo, same layout) instead of only cover/closing
-- Photos keep their original aspect ratio when fitted into a slide slot (no stretch)
-- Photo frames use a 1:1 slide group transform so hosts do not rescale/distort pictures
 
 ## 0.0.3 — 2026-12-06
 

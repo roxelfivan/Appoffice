@@ -85,7 +85,7 @@ ipcMain.handle("net:fetchBytes", async (_event, url: string) => {
   const response = await fetch(parsed.toString(), {
     headers: {
       "User-Agent":
-        "Apeoffice/0.0.4 (https://github.com/roxelfivan/Appoffice)",
+        "Apeoffice/0.0.5 (https://github.com/roxelfivan/Appoffice)",
       Accept: "image/*,application/json;q=0.9,*/*;q=0.1",
     },
   });
