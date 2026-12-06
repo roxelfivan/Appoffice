@@ -45,7 +45,7 @@ export type GenerateOptions = {
 };
 
 /** How many slides to request per provider call (avoids truncated tool JSON). */
-const PLAN_BATCH = 12;
+const PLAN_BATCH = 8;
 
 function planTools(batchSize: number): ChatTool[] {
   const size = Math.max(1, Math.min(PLAN_BATCH, batchSize));
@@ -183,61 +183,69 @@ function systemPrompt(
   ].join(" ");
 }
 
+function contentPadSlide(
+  prompt: string,
+  locale: Locale,
+  page: number,
+  seed?: { title: string; bullets: string[] },
+): PlannedDeck["slides"][number] {
+  const snippet = prompt.slice(0, 100) || "Apeoffice";
+  if (locale === "zh-Hant") {
+    const bullets = seed?.bullets?.length
+      ? [...seed.bullets.slice(0, 3), `延續主題（第 ${page} 頁）`]
+      : [
+          snippet,
+          "每頁一個清楚重點",
+          "對應提示詞展開",
+          "具體、可簡報的要點",
+        ];
+    return {
+      title: seed?.title ? `延伸：${seed.title}` : `第 ${page} 頁`,
+      bullets: bullets.slice(0, 4),
+    };
+  }
+  const bullets = seed?.bullets?.length
+    ? [...seed.bullets.slice(0, 3), `Continued on slide ${page}`]
+    : [
+        snippet,
+        "One idea per slide",
+        "Expand the brief",
+        "Concrete, presentable bullets",
+      ];
+  return {
+    title: seed?.title ? `More: ${seed.title}` : `Slide ${page}`,
+    bullets: bullets.slice(0, 4),
+  };
+}
+
 export function fallbackPlan(
   prompt: string,
   locale: Locale,
   slideCount = DEFAULT_SLIDE_COUNT,
 ): PlannedDeck {
   const count = clampSlideCount(slideCount);
-  const snippet = prompt.slice(0, 120) || "Apeoffice";
-  const slides: PlannedDeck["slides"] = [];
-  if (locale === "zh-Hant") {
-    const templates: PlannedDeck["slides"] = [
-      { title: "概覽", bullets: [snippet, "以 Apeoffice 本機產生"] },
-      {
-        title: "重點",
-        bullets: ["本機 .pptx 檔案", "設定中使用自備 API 金鑰", "不上傳 Office 檔案"],
-      },
-      {
-        title: "細節",
-        bullets: ["對應提示詞展開", "每頁一個主題", "具體、可簡報的要點"],
-      },
-      { title: "下一步", bullets: ["開啟檔案", "在慣用軟體中編輯", "用新提示詞再迭代"] },
-    ];
-    for (let i = 0; i < count; i++) {
-      const base = templates[Math.min(i, templates.length - 1)]!;
-      const suffix = i < templates.length ? "" : `（${i + 1}）`;
-      slides.push({
-        title: `${base.title}${suffix}`,
-        bullets: [...base.bullets],
-      });
-    }
-    return { title: "Apeoffice 簡報", audience: "一般聽眾", slides };
+  const slides = Array.from({ length: count }, (_, i) =>
+    contentPadSlide(prompt, locale, i + 1),
+  );
+  return {
+    title: locale === "zh-Hant" ? "Apeoffice 簡報" : "Apeoffice deck",
+    audience: locale === "zh-Hant" ? "一般聽眾" : "General",
+    slides,
+  };
+}
+
+export function padPlannedSlides(
+  slides: PlannedDeck["slides"],
+  target: number,
+  prompt: string,
+  locale: Locale,
+): PlannedDeck["slides"] {
+  const next = [...slides];
+  while (next.length < target) {
+    const seed = slides[next.length % Math.max(slides.length, 1)];
+    next.push(contentPadSlide(prompt, locale, next.length + 1, seed));
   }
-  const templates: PlannedDeck["slides"] = [
-    { title: "Overview", bullets: [snippet, "Generated locally with Apeoffice"] },
-    {
-      title: "Key points",
-      bullets: ["Local .pptx on disk", "BYOK AI in Settings", "No upload of Office files"],
-    },
-    {
-      title: "Detail",
-      bullets: ["Expand the prompt", "One topic per slide", "Concrete, presentable bullets"],
-    },
-    {
-      title: "Next steps",
-      bullets: ["Open the file", "Edit in your preferred app", "Iterate with another prompt"],
-    },
-  ];
-  for (let i = 0; i < count; i++) {
-    const base = templates[Math.min(i, templates.length - 1)]!;
-    const suffix = i < templates.length ? "" : ` (${i + 1})`;
-    slides.push({
-      title: `${base.title}${suffix}`,
-      bullets: [...base.bullets],
-    });
-  }
-  return { title: "Apeoffice deck", audience: "General", slides };
+  return next.slice(0, target);
 }
 
 function parsePlannedDeck(raw: string): PlannedDeck | null {
@@ -326,30 +334,40 @@ async function planWithProvider(
 
   while (slides.length < target) {
     const remaining = target - slides.length;
-    const batch = Math.min(PLAN_BATCH, remaining);
-    const start = slides.length + 1;
-    const end = slides.length + batch;
-    onProgress?.(
-      locale === "zh-Hant"
-        ? `規劃第 ${start}–${end} / ${target} 頁…`
-        : `Planning slides ${start}–${end} of ${target}…`,
-    );
-    const planned = await planBatch(
-      options,
-      locale,
-      target,
-      slides.length,
-      batch,
-      slides.map((slide) => slide.title),
-      title,
-    );
-    const incoming = planned?.slides?.filter(
-      (slide) =>
-        typeof slide?.title === "string" &&
-        Array.isArray(slide.bullets) &&
-        slide.bullets.length > 0,
-    );
-    if (!incoming?.length) break;
+    let incoming: PlannedDeck["slides"] = [];
+    let planned: PlannedDeck | null = null;
+    const trySizes = [
+      Math.min(PLAN_BATCH, remaining),
+      Math.min(6, remaining),
+      Math.min(4, remaining),
+    ].filter((size, index, all) => size > 0 && all.indexOf(size) === index);
+
+    for (const batch of trySizes) {
+      const start = slides.length + 1;
+      const end = slides.length + batch;
+      onProgress?.(
+        locale === "zh-Hant"
+          ? `規劃第 ${start}–${end} / ${target} 頁…`
+          : `Planning slides ${start}–${end} of ${target}…`,
+      );
+      planned = await planBatch(
+        options,
+        locale,
+        target,
+        slides.length,
+        batch,
+        slides.map((slide) => slide.title),
+        title,
+      );
+      incoming = (planned?.slides ?? []).filter(
+        (slide) =>
+          typeof slide?.title === "string" &&
+          Array.isArray(slide.bullets) &&
+          slide.bullets.length > 0,
+      );
+      if (incoming.length > 0) break;
+    }
+    if (!incoming.length) break;
     if (!title && planned?.title) title = planned.title;
     if (!audience && planned?.audience) audience = planned.audience;
     slides.push(...incoming);
@@ -359,8 +377,17 @@ async function planWithProvider(
     return fallbackPlan(options.prompt, locale, target);
   }
   if (slides.length < target) {
-    const filler = fallbackPlan(options.prompt, locale, target - slides.length);
-    slides.push(...filler.slides);
+    onProgress?.(
+      locale === "zh-Hant"
+        ? `模型只規劃了 ${slides.length} 頁，補齊至 ${target} 頁…`
+        : `Model returned ${slides.length} slides; padding to ${target}…`,
+    );
+    return {
+      title:
+        title || (locale === "zh-Hant" ? "Apeoffice 簡報" : "Apeoffice deck"),
+      audience,
+      slides: padPlannedSlides(slides, target, options.prompt, locale),
+    };
   }
   return {
     title: title || (locale === "zh-Hant" ? "Apeoffice 簡報" : "Apeoffice deck"),
