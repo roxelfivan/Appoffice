@@ -632,6 +632,17 @@ a {
   border-radius: 1.2cqw;
 }
 
+.slides-stage__canvas.has-photo:not(.is-cover):not(.is-intro):not(.is-closing):not(.is-split_media) {
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+}
+
+.slides-stage__canvas.has-photo:not(.is-cover):not(.is-intro):not(.is-closing):not(.is-split_media) .slides-stage__media {
+  grid-column: 2;
+  grid-row: 1 / -1;
+  border-radius: 1.2cqw;
+  background: var(--slide-primary);
+}
+
 .slides-stage__canvas.is-intro,
 .slides-stage__canvas.is-closing {
   grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);

@@ -79,13 +79,17 @@ function fitBox(
   return [nx, ny, Math.max(0, nw), Math.max(0, nh)];
 }
 
+/** Right edge of the text column when a library photo sits on the side. */
+const PHOTO_COL_X = 7772400;
+
 function colSlots(
   count: number,
   margin = MARGIN,
   gap = GUTTER,
+  right = SLIDE_W - margin,
 ): Array<{ x: number; w: number }> {
   const n = Math.max(1, count);
-  const w = (SLIDE_W - margin * 2 - gap * (n - 1)) / n;
+  const w = (right - margin - gap * (n - 1)) / n;
   return Array.from({ length: n }, (_, i) => ({
     x: margin + i * (w + gap),
     w,
@@ -112,12 +116,13 @@ function gridSlots(
   count: number,
   y = BODY_Y,
   totalH = BODY_H,
+  right = SLIDE_W - MARGIN,
 ): Array<{ x: number; y: number; w: number; h: number }> {
   const n = Math.max(1, Math.min(count, 4));
   const cols = n >= 4 ? 2 : n;
   const rows = n >= 4 ? 2 : 1;
   const shown = Math.min(n, cols * rows);
-  const colW = (SLIDE_W - MARGIN * 2 - GUTTER * (cols - 1)) / cols;
+  const colW = (right - MARGIN - GUTTER * (cols - 1)) / cols;
   const rowH = (totalH - GUTTER * (rows - 1)) / rows;
   return Array.from({ length: shown }, (_, i) => {
     const c = i % cols;
@@ -129,6 +134,25 @@ function gridSlots(
       h: rowH,
     };
   });
+}
+
+function textRight(hasPhoto: boolean): number {
+  return hasPhoto ? PHOTO_COL_X - GUTTER : SLIDE_W - MARGIN;
+}
+
+function sidePhotoShapes(id: () => number, enabled: boolean): string[] {
+  if (!enabled) return [];
+  return [
+    pictureShape(
+      id(),
+      "Photo",
+      "rId2",
+      PHOTO_COL_X,
+      BODY_Y,
+      SLIDE_W - PHOTO_COL_X - MARGIN,
+      BODY_H,
+    ),
+  ];
 }
 
 function bodySize(text: string, base = 1800): number {
@@ -555,6 +579,7 @@ function slideXml(
       ? motifForLayout(layout)
       : null;
   const showPicture = userImage || Boolean(imageMotif);
+  const sidePhoto = userImage && !["cover", "intro", "closing", "split_media"].includes(layout);
   const finish = (bg: string, shapes: string[]): SlideBuild => ({
     xml: wrapSlide(bg, shapes),
     imageMotif,
@@ -656,11 +681,13 @@ function slideXml(
     case "statement": {
       const line = bullets[0] ?? slide.title;
       const dot = 457200;
+      const right = textRight(sidePhoto);
+      const width = right - MARGIN;
       return finish(theme.background, [
         rectShape(
           id(),
           "AccentDot",
-          (SLIDE_W - dot) / 2,
+          MARGIN + (width - dot) / 2,
           800100,
           dot,
           dot,
@@ -672,7 +699,7 @@ function slideXml(
           "Statement",
           MARGIN,
           1943100,
-          SLIDE_W - MARGIN * 2,
+          width,
           2743200,
           titlePara(line, 3600, theme.text, font, "ctr"),
           "ctr",
@@ -682,23 +709,25 @@ function slideXml(
           "Attr",
           MARGIN,
           5486400,
-          SLIDE_W - MARGIN * 2,
+          width,
           685800,
           centeredPara(slide.title, 1600, theme.muted, font),
           "ctr",
         ),
+        ...sidePhotoShapes(id, sidePhoto),
       ]);
     }
     case "fact": {
       const hero = bullets[0] ?? "100%";
       const support = bullets[1] ?? slide.title;
+      const width = textRight(sidePhoto) - MARGIN;
       return finish(theme.background, [
         textBox(
           id(),
           "Hero",
           MARGIN,
           1028700,
-          SLIDE_W - MARGIN * 2,
+          width,
           2971800,
           centeredPara(hero, 7200, theme.primary, font, true),
           "ctr",
@@ -708,7 +737,7 @@ function slideXml(
           "Support",
           MARGIN,
           4229100,
-          SLIDE_W - MARGIN * 2,
+          width,
           822960,
           centeredPara(support, 2400, theme.text, font, true),
           "ctr",
@@ -720,50 +749,57 @@ function slideXml(
                 "Extra",
                 MARGIN,
                 5257800,
-                SLIDE_W - MARGIN * 2,
+                width,
                 685800,
                 centeredPara(bullets[2], 1600, theme.muted, font),
                 "ctr",
               ),
             ]
           : []),
+        ...sidePhotoShapes(id, sidePhoto),
       ]);
     }
     case "title": {
       const subtitle = bullets[0] ?? theme.name;
       const rail = 457200;
       const orb = 1371600;
+      const titleW = textRight(sidePhoto) - rail - GUTTER;
       return finish(theme.background, [
         rectShape(id(), "AccentRail", 0, 0, rail, SLIDE_H, theme.primary),
         rectShape(id(), "AccentBand", rail, 0, SLIDE_W - rail, 274320, theme.secondary),
-        rectShape(
-          id(),
-          "Orb",
-          SLIDE_W - MARGIN - orb,
-          SLIDE_H - MARGIN - orb,
-          orb,
-          orb,
-          accentAt(2),
-          "ellipse",
-        ),
+        ...(sidePhoto
+          ? []
+          : [
+              rectShape(
+                id(),
+                "Orb",
+                SLIDE_W - MARGIN - orb,
+                SLIDE_H - MARGIN - orb,
+                orb,
+                orb,
+                accentAt(2),
+                "ellipse",
+              ),
+            ]),
         textBox(
           id(),
           "Title",
-          rail + MARGIN,
+          rail + GUTTER,
           2057400,
-          8229600,
+          titleW,
           1600200,
           titlePara(slide.title, 4000, theme.text, font),
         ),
         textBox(
           id(),
           "Subtitle",
-          rail + MARGIN,
+          rail + GUTTER,
           3886200,
-          7315200,
+          titleW,
           914400,
           bodyPara(subtitle, 2000, theme.muted, font),
         ),
+        ...sidePhotoShapes(id, sidePhoto),
       ]);
     }
     case "title_split": {
@@ -805,7 +841,8 @@ function slideXml(
         ),
       ]);
     }
-    case "section":
+    case "section": {
+      const width = textRight(sidePhoto) - MARGIN;
       return finish(theme.primary, [
         rectShape(id(), "AccentStripe", 0, SLIDE_H - 457200, SLIDE_W, 457200, theme.secondary),
         rectShape(id(), "Dot", MARGIN, MARGIN, 342900, 342900, theme.accent, "ellipse"),
@@ -814,7 +851,7 @@ function slideXml(
           "Title",
           MARGIN,
           2057400,
-          SLIDE_W - MARGIN * 2,
+          width,
           1714500,
           titlePara(slide.title, 4000, theme.textOnAccent, font, "ctr"),
           "ctr",
@@ -826,14 +863,16 @@ function slideXml(
                 "Body",
                 MARGIN,
                 4000500,
-                SLIDE_W - MARGIN * 2,
+                width,
                 914400,
                 centeredPara(bullets[0], 2000, theme.textOnAccent, font),
                 "ctr",
               ),
             ]
           : []),
+        ...sidePhotoShapes(id, sidePhoto),
       ]);
+    }
     case "big_number": {
       const hero = bullets[0] ?? "100%";
       const support = bullets.slice(1, 3);
@@ -880,7 +919,7 @@ function slideXml(
       const barX = MARGIN;
       const barW = 228600;
       const textX = barX + barW + GUTTER;
-      const textW = SLIDE_W - textX - MARGIN;
+      const textW = textRight(sidePhoto) - textX;
       return finish(theme.background, [
         rectShape(id(), "Bar", barX, BODY_Y, barW, 4114800, theme.primary),
         textBox(
@@ -901,13 +940,14 @@ function slideXml(
           685800,
           bodyPara(slide.title, 1800, theme.muted, font),
         ),
+        ...sidePhotoShapes(id, sidePhoto),
       ]);
     }
     case "two_column": {
       const mid = Math.ceil(bullets.length / 2) || 1;
       const left = bullets.slice(0, mid);
       const right = bullets.slice(mid);
-      const slots = colSlots(2);
+      const slots = colSlots(2, MARGIN, GUTTER, textRight(sidePhoto));
       return finish(theme.background, [
         rectShape(id(), "Top", 0, 0, SLIDE_W, 228600, theme.primary),
         textBox(
@@ -915,7 +955,7 @@ function slideXml(
           "Title",
           MARGIN,
           TITLE_Y,
-          SLIDE_W - MARGIN * 2,
+          textRight(sidePhoto) - MARGIN,
           TITLE_H,
           titlePara(slide.title, 2800, theme.text, font),
         ),
@@ -936,6 +976,7 @@ function slideXml(
             { fill: theme.surface, prst: "roundRect" },
           ),
         ),
+        ...sidePhotoShapes(id, sidePhoto),
       ]);
     }
     case "comparison": {
@@ -1074,7 +1115,7 @@ function slideXml(
     }
     case "cards": {
       const cards = bullets.slice(0, 4);
-      const slots = gridSlots(Math.max(cards.length, 1));
+      const slots = gridSlots(Math.max(cards.length, 1), BODY_Y, BODY_H, textRight(sidePhoto));
       const shapes: string[] = [
         rectShape(id(), "TopBar", 0, 0, SLIDE_W, 171450, theme.primary),
         textBox(
@@ -1082,7 +1123,7 @@ function slideXml(
           "Title",
           MARGIN,
           TITLE_Y,
-          SLIDE_W - MARGIN * 2,
+          textRight(sidePhoto) - MARGIN,
           TITLE_H,
           titlePara(slide.title, 2800, theme.text, font),
         ),
@@ -1103,6 +1144,7 @@ function slideXml(
           ),
         );
       });
+      shapes.push(...sidePhotoShapes(id, sidePhoto));
       return finish(theme.background, shapes);
     }
     case "mosaic": {
@@ -1143,6 +1185,7 @@ function slideXml(
       const listY = headerH + GUTTER;
       const listH = SLIDE_H - listY - MARGIN;
       const rows = stackSlots(bullets.length, listY, listH);
+      const itemW = textRight(sidePhoto) - MARGIN;
       const shapes: string[] = [
         textBox(
           id(),
@@ -1164,7 +1207,7 @@ function slideXml(
             `Item${i}`,
             MARGIN,
             row.y,
-            SLIDE_W - MARGIN * 2,
+            itemW,
             row.h,
             bodyPara(`${i + 1}. ${item}`, bodySize(item), theme.text, font),
             "ctr",
@@ -1172,17 +1215,19 @@ function slideXml(
           ),
         );
       });
+      shapes.push(...sidePhotoShapes(id, sidePhoto));
       return finish(theme.background, shapes);
     }
     case "checklist": {
       const rows = stackSlots(bullets.length);
+      const width = textRight(sidePhoto) - MARGIN;
       const shapes: string[] = [
         textBox(
           id(),
           "Title",
           MARGIN,
           TITLE_Y,
-          SLIDE_W - MARGIN * 2,
+          width,
           TITLE_H,
           titlePara(slide.title, 2800, theme.text, font),
         ),
@@ -1191,7 +1236,7 @@ function slideXml(
           "Underline",
           MARGIN,
           TITLE_Y + TITLE_H + 22860,
-          2286000,
+          Math.min(2286000, width),
           68580,
           theme.accent,
         ),
@@ -1204,7 +1249,7 @@ function slideXml(
             `Item${i}`,
             MARGIN,
             row.y,
-            SLIDE_W - MARGIN * 2,
+            width,
             row.h,
             bodyPara(`${i + 1}. ${item}`, bodySize(item), theme.text, font),
             "ctr",
@@ -1212,6 +1257,7 @@ function slideXml(
           ),
         );
       });
+      shapes.push(...sidePhotoShapes(id, sidePhoto));
       return finish(theme.background, shapes);
     }
     case "banner": {
@@ -1373,7 +1419,7 @@ function slideXml(
       const accent = accentAt(index);
       const rail = 342900;
       const x = rail + GUTTER;
-      const w = SLIDE_W - x - MARGIN;
+      const w = textRight(sidePhoto) - x;
       return finish(theme.background, [
         rectShape(id(), "Rail", 0, 0, rail, SLIDE_H, accent),
         textBox(
@@ -1385,7 +1431,15 @@ function slideXml(
           TITLE_H,
           titlePara(slide.title, 2800, theme.text, font),
         ),
-        rectShape(id(), "Underline", x, TITLE_Y + TITLE_H + 22860, 2286000, 68580, theme.accent),
+        rectShape(
+          id(),
+          "Underline",
+          x,
+          TITLE_Y + TITLE_H + 22860,
+          Math.min(2286000, w),
+          68580,
+          theme.accent,
+        ),
         textBox(
           id(),
           "Body",
@@ -1402,6 +1456,7 @@ function slideXml(
           "t",
           { fill: theme.surface, prst: "roundRect" },
         ),
+        ...sidePhotoShapes(id, sidePhoto),
       ]);
     }
   }

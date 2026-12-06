@@ -550,16 +550,24 @@ export const USER_IMAGE_LAYOUTS = [
   "intro",
   "split_media",
   "closing",
+  "content",
+  "checklist",
+  "agenda",
+  "two_column",
+  "statement",
+  "fact",
+  "quote",
+  "section",
+  "title",
+  "cards",
 ] as const satisfies readonly SlideLayoutId[];
 
 export function layoutSupportsUserImage(
   layout: SlideLayoutId | undefined,
 ): boolean {
   return (
-    layout === "cover" ||
-    layout === "intro" ||
-    layout === "split_media" ||
-    layout === "closing"
+    layout !== undefined &&
+    (USER_IMAGE_LAYOUTS as readonly SlideLayoutId[]).includes(layout)
   );
 }
 
@@ -567,9 +575,46 @@ export function createAssetId(): string {
   return `asset_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 8)}`;
 }
 
+function spreadOntoSlots(
+  next: SlideSpec[],
+  remaining: string[],
+): void {
+  const slots: number[] = [];
+  for (let i = 0; i < next.length; i++) {
+    if (next[i]!.imageAssetId) continue;
+    if (!layoutSupportsUserImage(next[i]!.layoutId)) continue;
+    slots.push(i);
+  }
+  const n = Math.min(remaining.length, slots.length);
+  if (n === 0) return;
+  const usedSlots = new Set<number>();
+  for (let k = 0; k < n; k++) {
+    const ideal =
+      n === 1 ? 0 : Math.round((k * (slots.length - 1)) / (n - 1));
+    let pick = -1;
+    for (let d = 0; d < slots.length; d++) {
+      const right = ideal + d;
+      const left = ideal - d;
+      if (right < slots.length && !usedSlots.has(slots[right]!)) {
+        pick = slots[right]!;
+        break;
+      }
+      if (left >= 0 && !usedSlots.has(slots[left]!)) {
+        pick = slots[left]!;
+        break;
+      }
+    }
+    if (pick < 0) break;
+    usedSlots.add(pick);
+    next[pick] = { ...next[pick]!, imageAssetId: remaining.shift() };
+  }
+}
+
 /**
- * Bind library images to slides. Planner-assigned ids win; leftovers fill
- * cover → split_media → intro → closing, then extra split_media pages.
+ * Bind library images to slides. Planner-assigned ids win when the layout
+ * can show a photo. Leftovers fill cover / intro / closing first, then
+ * spread across body pages (content, checklist, …) without rewriting
+ * those pages to split_media.
  */
 export function assignAssetsToSlides(
   slides: SlideSpec[],
@@ -605,9 +650,9 @@ export function assignAssetsToSlides(
 
   const preferred: SlideLayoutId[] = [
     "cover",
-    "split_media",
     "intro",
     "closing",
+    "split_media",
   ];
   for (const layout of preferred) {
     if (remaining.length === 0) break;
@@ -619,16 +664,7 @@ export function assignAssetsToSlides(
     }
   }
 
-  for (let i = 0; i < next.length && remaining.length > 0; i++) {
-    if (next[i]!.imageAssetId) continue;
-    const layout = next[i]!.layoutId;
-    if (!layoutSupportsUserImage(layout)) continue;
-    next[i] = {
-      ...next[i]!,
-      imageAssetId: remaining.shift(),
-    };
-  }
-
+  spreadOntoSlots(next, remaining);
   return next;
 }
 

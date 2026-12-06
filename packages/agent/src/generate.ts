@@ -500,7 +500,11 @@ export async function generateDeck(
   const assets = options.assets ?? [];
   if (assets.length > 0) {
     pages = assignAssetsToSlides(pages, assets);
-    emit("building", `Placing ${assets.length} library image(s) into the deck…`);
+    const placed = pages.filter((page) => page.imageAssetId).length;
+    emit(
+      "building",
+      `Placing ${placed} of ${assets.length} library image(s) into the deck…`,
+    );
   }
   outline.slideCount = pages.length;
   outline.slides = pages.map((page) => ({
