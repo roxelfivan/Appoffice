@@ -24,9 +24,14 @@ function cssHex(value: string): string {
   return value.startsWith("#") ? value : `#${value}`;
 }
 
-const ON_ACCENT_LAYOUTS = new Set<SlideLayoutId>(["section", "cover"]);
-
+const ON_ACCENT_LAYOUTS = new Set<SlideLayoutId>(["section", "cover", "agenda"]);
 const CARDISH = new Set<SlideLayoutId>(["cards", "mosaic", "timeline"]);
+const PHOTO_LAYOUTS = new Set<SlideLayoutId>([
+  "cover",
+  "intro",
+  "closing",
+  "split_media",
+]);
 
 export function SlidesStage({
   locale,
@@ -83,37 +88,57 @@ export function SlidesStage({
     ),
     ["--slide-on-accent" as string]: cssHex(theme.textOnAccent),
     ["--slide-stroke" as string]: cssHex(theme.stroke),
+    ["--card-count" as string]: String(
+      Math.max(1, Math.min(4, CARDISH.has(layout) ? bullets.length : 1)),
+    ),
   };
+
+  function bulletList(items: string[], keyPrefix: string) {
+    if (items.length === 0) {
+      return <p className="slides-stage__empty-bullets">—</p>;
+    }
+    return (
+      <ul className="slides-stage__bullets">
+        {items.map((bullet, index) => (
+          <li
+            key={`${current.id}-${keyPrefix}${index}`}
+            style={{
+              ["--bullet" as string]: cssHex(
+                theme.accents[index % theme.accents.length] ?? theme.primary,
+              ),
+            }}
+          >
+            {bullet}
+          </li>
+        ))}
+      </ul>
+    );
+  }
 
   function renderBody() {
     if ((layout === "fact" || layout === "big_number") && bullets[0]) {
       return (
         <div className={`slides-stage__bignum is-${layout}`}>
           <p className="slides-stage__hero-num">{bullets[0]}</p>
-          <ul className="slides-stage__bullets">
-            {bullets.slice(1).map((bullet, index) => (
-              <li key={`${current.id}-b${index}`}>{bullet}</li>
-            ))}
-          </ul>
+          {bulletList(bullets.slice(1), "b")}
         </div>
       );
     }
 
     if (layout === "statement") {
-      const line = bullets[0] ?? current.title;
       return (
-        <p className="slides-stage__statement">{line}</p>
+        <p className="slides-stage__statement">{bullets[0] ?? current.title}</p>
       );
     }
 
-    if (layout === "comparison" && bullets.length >= 1) {
+    if (layout === "comparison") {
       return (
         <div className="slides-stage__compare">
           <div
             className="slides-stage__compare-pane"
             style={{ background: cssHex(theme.primary) }}
           >
-            {bullets[0]}
+            {bullets[0] ?? "—"}
           </div>
           <span className="slides-stage__vs">VS</span>
           <div
@@ -127,7 +152,9 @@ export function SlidesStage({
     }
 
     if (layout === "quote" && bullets[0]) {
-      return <blockquote className="slides-stage__quote">{bullets[0]}</blockquote>;
+      return (
+        <blockquote className="slides-stage__quote">{bullets[0]}</blockquote>
+      );
     }
 
     if (CARDISH.has(layout) && bullets.length > 0) {
@@ -146,17 +173,22 @@ export function SlidesStage({
               {layout === "timeline" ? (
                 <span className="slides-stage__card-num">{index + 1}</span>
               ) : null}
-              {bullet}
+              <span className="slides-stage__card-text">{bullet}</span>
             </div>
           ))}
         </div>
       );
     }
 
-    if ((layout === "agenda" || layout === "checklist" || layout === "process") && bullets.length > 0) {
+    if (
+      (layout === "agenda" ||
+        layout === "checklist" ||
+        layout === "process") &&
+      bullets.length > 0
+    ) {
       return (
         <ol className={`slides-stage__stack is-${layout}`}>
-          {bullets.map((bullet, index) => (
+          {bullets.slice(0, 6).map((bullet, index) => (
             <li
               key={`${current.id}-s${index}`}
               style={{
@@ -165,65 +197,73 @@ export function SlidesStage({
                 ),
               }}
             >
-              {bullet}
+              <span className="slides-stage__stack-num">{index + 1}</span>
+              <span className="slides-stage__stack-text">{bullet}</span>
             </li>
           ))}
         </ol>
       );
     }
 
-    if (layout === "two_column" || layout === "split_media") {
+    if (layout === "two_column") {
       const mid = Math.ceil(bullets.length / 2) || 1;
-      const left = bullets.slice(0, mid);
-      const right = bullets.slice(mid);
       return (
-        <div className={`slides-stage__split is-${layout}`}>
-          <ul className="slides-stage__bullets">
-            {left.map((bullet, index) => (
-              <li key={`${current.id}-l${index}`}>{bullet}</li>
-            ))}
-          </ul>
+        <div className="slides-stage__split is-two_column">
           <div className="slides-stage__split-pane">
-            {photoUrl && layout === "split_media" ? (
-              <img
-                className="slides-stage__split-photo"
-                src={photoUrl}
-                alt=""
-              />
-            ) : right.length > 0 ? (
-              <ul className="slides-stage__bullets">
-                {right.map((bullet, index) => (
-                  <li key={`${current.id}-r${index}`}>{bullet}</li>
-                ))}
-              </ul>
-            ) : (
-              <span>{theme.name}</span>
-            )}
+            {bulletList(bullets.slice(0, mid), "l")}
+          </div>
+          <div className="slides-stage__split-pane">
+            {bulletList(bullets.slice(mid), "r")}
           </div>
         </div>
       );
     }
 
-    if (bullets.length > 0) {
+    if (layout === "split_media") {
+      const noteIndex = bullets.length > 1 ? bullets.length - 1 : -1;
+      const left =
+        noteIndex >= 0 ? bullets.slice(0, noteIndex) : bullets;
+      return bulletList(left.length ? left : bullets, "l");
+    }
+
+    if (layout === "banner" && bullets[0]) {
       return (
-        <ul className="slides-stage__bullets">
-          {bullets.map((bullet, index) => (
-            <li
-              key={`${current.id}-b${index}`}
-              style={{
-                ["--bullet" as string]: cssHex(
-                  theme.accents[index % theme.accents.length] ?? theme.primary,
-                ),
-              }}
-            >
-              {bullet}
-            </li>
-          ))}
-        </ul>
+        <div className="slides-stage__banner">
+          <p className="slides-stage__banner-lead">{bullets[0]}</p>
+          {bulletList(bullets.slice(1, 3), "rest")}
+        </div>
       );
     }
 
+    if (bullets.length > 0) return bulletList(bullets, "b");
     return <p className="slides-stage__empty-bullets">—</p>;
+  }
+
+  function renderMedia() {
+    if (layout === "split_media") {
+      const note =
+        bullets.length > 1 ? bullets[bullets.length - 1] : theme.name;
+      return (
+        <div className="slides-stage__media">
+          {photoUrl ? (
+            <img className="slides-stage__split-photo" src={photoUrl} alt="" />
+          ) : (
+            <p className="slides-stage__media-label">{note}</p>
+          )}
+        </div>
+      );
+    }
+    if (PHOTO_LAYOUTS.has(layout) && photoUrl) {
+      return (
+        <div className="slides-stage__media">
+          <img className="slides-stage__split-photo" src={photoUrl} alt="" />
+        </div>
+      );
+    }
+    if (layout === "title_split") {
+      return <div className="slides-stage__rail" aria-hidden="true" />;
+    }
+    return null;
   }
 
   return (
@@ -242,18 +282,15 @@ export function SlidesStage({
         aria-label={t(locale, "slides.stage")}
         style={canvasStyle}
       >
-        <div className="slides-stage__decor" aria-hidden="true" />
+        {renderMedia()}
         <p className="slides-stage__index">
           {t(locale, "slides.of", {
             current: String(safeIndex + 1),
             total: String(slides.length),
           })}
         </p>
-        {photoUrl && layout !== "split_media" ? (
-          <img className="slides-stage__photo" src={photoUrl} alt="" />
-        ) : null}
         <h3 className="slides-stage__title">{current.title}</h3>
-        {renderBody()}
+        <div className="slides-stage__body">{renderBody()}</div>
       </div>
 
       <div
