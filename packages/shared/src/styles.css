@@ -281,6 +281,25 @@ a {
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 40%, transparent);
 }
 
+.template-picker__swatch-row {
+  position: relative;
+  display: block;
+}
+
+.template-picker__badge {
+  position: absolute;
+  top: 0.28rem;
+  right: 0.28rem;
+  padding: 0.08rem 0.35rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, #0f172a 72%, transparent);
+  color: #f8fafc;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1.2;
+}
+
 .template-picker__swatch {
   display: block;
   width: 100%;

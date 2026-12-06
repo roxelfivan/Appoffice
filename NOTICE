@@ -20,9 +20,11 @@ logos, or paid assets were copied.
 
 3) Presenton (Apache-2.0)
    https://github.com/presenton/presenton
+   https://presenton.ai/explore
    Used: theme token model (primary, background, card, stroke, text,
-   graph_0…n) and DEFAULT_TEMPLATE_THEME blue/graph ramp values from
-   servers/nextjs/lib/template-theme.ts.
+   graph_0…n); DEFAULT_TEMPLATE_THEME; and free explore template color
+   tokens from templates/{dynamic,executive,momentum,general,modern,
+   standard,swift}/template.json (no paid / Alliance / proprietary kits).
 
 Apeoffice remains independently implemented (local OOXML builder). Redistribute
 upstream licenses with any binary distribution that includes these adapted

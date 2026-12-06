@@ -18,7 +18,9 @@ const en: Dict = {
   "home.needKey": "Add an API key in Settings to generate.",
   "home.openSettings": "Open Settings",
   "home.templates": "Templates",
-  "home.templatesHint": "Example looks inspired by free Slidev / Presenton / ppt-master tones.",
+  "home.templatesHint":
+    "Free Presenton explore templates (Dynamic, Executive, Momentum, General, Modern, Standard, Swift).",
+  "home.templateFree": "Free",
   "home.progress": "Progress",
   "home.output": "Output",
   "home.idle": "No generation yet.",
@@ -69,7 +71,9 @@ const zhHant: Dict = {
   "home.needKey": "請先在設定中貼上 API 金鑰。",
   "home.openSettings": "開啟設定",
   "home.templates": "範本",
-  "home.templatesHint": "示例風格參考免費的 Slidev／Presenton／ppt-master 色調。",
+  "home.templatesHint":
+    "免費 Presenton explore 範本（Dynamic、Executive、Momentum、General、Modern、Standard、Swift）。",
+  "home.templateFree": "免費",
   "home.progress": "進度",
   "home.output": "輸出",
   "home.idle": "尚未產生簡報。",

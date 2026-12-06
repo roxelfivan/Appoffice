@@ -43,13 +43,19 @@ export function TemplatePicker({ locale, value, onChange }: Props) {
               }
               onClick={() => onChange(preset.id)}
             >
-              <span
-                className="template-picker__swatch"
-                style={{
-                  background: `linear-gradient(135deg, #${swatch.primary} 0%, #${swatch.secondary} 55%, #${swatch.background} 100%)`,
-                }}
-                aria-hidden="true"
-              />
+              <span className="template-picker__swatch-row" aria-hidden="true">
+                <span
+                  className="template-picker__swatch"
+                  style={{
+                    background: `linear-gradient(135deg, #${swatch.primary} 0%, #${swatch.secondary} 55%, #${swatch.background} 100%)`,
+                  }}
+                />
+                {preset.source === "presenton" ? (
+                  <span className="template-picker__badge">
+                    {t(locale, "home.templateFree")}
+                  </span>
+                ) : null}
+              </span>
               <span className="template-picker__name">
                 {preset.label[locale]}
               </span>

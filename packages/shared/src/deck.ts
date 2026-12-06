@@ -103,9 +103,9 @@ export type DeckStyleTokens = {
 
 /**
  * Free theme palettes adapted from OSS defaults (no trademarked brand kits):
- * - Presenton Apache-2.0 DEFAULT_TEMPLATE_THEME / graph ramps
- * - Slidev MIT theme primaries (default cyan, seriph slate)
- * - ppt-master MIT style fallback schemes (consulting / technical / duty)
+ * - Presenton Apache-2.0 explore templates (https://presenton.ai/explore)
+ * - Presenton DEFAULT_TEMPLATE_THEME / graph ramps
+ * - Slidev MIT + ppt-master MIT fallbacks (legacy ids kept for fixtures)
  */
 export const DECK_THEMES = {
   warm: {
@@ -123,7 +123,119 @@ export const DECK_THEMES = {
     fontFamily: "Calibri",
     tone: "light",
   },
-  /** Presenton default professional blue + graph ramp. */
+  /** Presenton free explore: Dynamic — dark + warm accents. */
+  dynamic: {
+    name: "Dynamic",
+    primary: "C24D12",
+    secondary: "F4511E",
+    accent: "FD7536",
+    background: "171717",
+    surface: "242424",
+    text: "FFFFFF",
+    textOnAccent: "FFFFFF",
+    muted: "E6E6E6",
+    stroke: "333333",
+    accents: ["FF9257", "C24D12", "983608", "E26C2C", "FD7536", "F4511E"],
+    fontFamily: "Calibri",
+    tone: "dark",
+  },
+  /** Presenton free explore: Executive — violet boardroom. */
+  executive: {
+    name: "Executive",
+    primary: "8554EB",
+    secondary: "5F4F9B",
+    accent: "A386EA",
+    background: "F8F7FB",
+    surface: "F0EEF8",
+    text: "000000",
+    textOnAccent: "FFFFFF",
+    muted: "6354A3",
+    stroke: "9081C8",
+    accents: ["A386EA", "8554EB", "8958F4", "5F4F9B", "6354A3", "8F84BE"],
+    fontFamily: "Calibri",
+    tone: "light",
+  },
+  /** Presenton free explore: Momentum — business blue. */
+  momentum: {
+    name: "Momentum",
+    primary: "213EBB",
+    secondary: "1A3DB3",
+    accent: "4F68C4",
+    background: "F6F7FC",
+    surface: "FFFFFF",
+    text: "000000",
+    textOnAccent: "FFFFFF",
+    muted: "2E3545",
+    stroke: "1A3DB3",
+    accents: ["4F68C4", "213EBB", "2745BF", "7D92D8", "1A3DB3", "1E43C6"],
+    fontFamily: "Calibri",
+    tone: "light",
+  },
+  /** Presenton free explore: General — multipurpose purple/blue. */
+  general: {
+    name: "General",
+    primary: "9333EA",
+    secondary: "3B82F6",
+    accent: "C084FC",
+    background: "F8F9FA",
+    surface: "FFFFFF",
+    text: "111827",
+    textOnAccent: "FFFFFF",
+    muted: "4B5563",
+    stroke: "E5E7EB",
+    accents: ["EF4444", "3B82F6", "10B981", "C084FC", "A855F7", "9333EA"],
+    fontFamily: "Calibri",
+    tone: "light",
+  },
+  /** Presenton free explore: Modern — blue + amber accents. */
+  modern: {
+    name: "Modern",
+    primary: "234CD9",
+    secondary: "F59E0B",
+    accent: "3B82F6",
+    background: "F5F8FE",
+    surface: "FFFFFF",
+    text: "334155",
+    textOnAccent: "FFFFFF",
+    muted: "6B7280",
+    stroke: "E5E7EB",
+    accents: ["3B82F6", "F59E0B", "234CD9", "3182BD", "E4EAF3", "CBE3CC"],
+    fontFamily: "Calibri",
+    tone: "light",
+  },
+  /** Presenton free explore: Standard — green + blue graph ramp. */
+  standard: {
+    name: "Standard",
+    primary: "1B8C2D",
+    secondary: "3182BD",
+    accent: "3387C5",
+    background: "FFFFFF",
+    surface: "F3F4F6",
+    text: "111827",
+    textOnAccent: "FFFFFF",
+    muted: "6B7280",
+    stroke: "E5E7EB",
+    accents: ["1A4665", "20567D", "276695", "2D77AD", "3387C5", "4796CF"],
+    fontFamily: "Georgia",
+    tone: "light",
+  },
+  /** Presenton free explore: Swift — bright cyan energy. */
+  swift: {
+    name: "Swift",
+    primary: "111827",
+    secondary: "0EA5B7",
+    accent: "9A9CF4",
+    background: "BFF4FF",
+    surface: "FFFFFF",
+    text: "111827",
+    textOnAccent: "FFFFFF",
+    muted: "6B7280",
+    stroke: "E5E7EB",
+    accents: ["111827", "BDEFF8", "9A9CF4", "E198F4", "F49ABC", "0EA5B7"],
+    fontFamily: "Calibri",
+    tone: "light",
+  },
+  /** Presenton DEFAULT_TEMPLATE_THEME professional blue (legacy). */
   presenton: {
     name: "Presenton Blue",
     primary: "4A6EBD",
@@ -228,7 +340,6 @@ export const DECK_THEMES = {
     fontFamily: "Calibri",
     tone: "dark",
   },
-  /** Presenton-like mint / rose / edge tones (generic free palettes). */
   mint: {
     name: "Mint Blue",
     primary: "0D9488",
@@ -346,11 +457,29 @@ export function assignSlideLayouts(
   });
 }
 
-/** Pick a theme from prompt keywords; default warm (Apehealth-aligned). */
+/** Pick a free Presenton-explore theme from prompt keywords; default General. */
 export function pickDeckTheme(prompt: string): DeckThemeId {
   const lower = prompt.toLowerCase();
-  if (/(consult|strategy|board|mbb|exec(utive)?|report)/.test(lower)) {
-    return "consulting";
+  if (/(executive|board|leadership|consult|strategy|mbb)/.test(lower)) {
+    return "executive";
+  }
+  if (/(momentum|quarterly|performance|roadmap|sales\b)/.test(lower)) {
+    return "momentum";
+  }
+  if (/(dynamic|cinematic|vision|keynote|campaign|story|narrative)/.test(lower)) {
+    return "dynamic";
+  }
+  if (/(modern|startup|product|agency|brand\b|saas|cloud|ai\b)/.test(lower)) {
+    return "modern";
+  }
+  if (/(swift|pitch|standup|launch|fast|concise)/.test(lower)) {
+    return "swift";
+  }
+  if (/(standard|report|business|corporate|company)/.test(lower)) {
+    return "standard";
+  }
+  if (/(general|classroom|team|simple|everyday|multipurpose)/.test(lower)) {
+    return "general";
   }
   if (/(technical|architect|infra|schema|deep.?dive|api\b)/.test(lower)) {
     return "technical";
@@ -358,20 +487,13 @@ export function pickDeckTheme(prompt: string): DeckThemeId {
   if (/(signal|ops|manual|safety|incident|dark.?mode)/.test(lower)) {
     return "signal";
   }
-  if (/(seriph|editorial|keynote|story|narrative)/.test(lower)) return "seriph";
-  if (/(cyan|developer|dev.?talk|slidev)/.test(lower)) return "cyan";
+  if (/(seriph|editorial|slidev|cyan|developer)/.test(lower)) return "seriph";
   if (/(mint|teal|calm|wellness)/.test(lower)) return "mint";
-  if (/(rose|pink|creative|campaign)/.test(lower)) return "rose";
+  if (/(rose|pink|creative)/.test(lower)) return "rose";
   if (/(edge|yellow|bright|attention)/.test(lower)) return "edge";
-  if (/(presenton|professional.?blue|corporate)/.test(lower)) {
-    return "presenton";
-  }
-  if (/(ocean|saas|cloud|ai\b|data)/.test(lower)) return "presenton";
   if (/(forest|green|sustain|eco|health|nature)/.test(lower)) return "forest";
-  if (/(sunset|warm|orange|startup|pitch|energy|bold)/.test(lower)) {
-    return "sunset";
-  }
-  return "warm";
+  if (/(sunset|warm|orange|energy|bold)/.test(lower)) return "sunset";
+  return "general";
 }
 
 export type DeckOutline = {

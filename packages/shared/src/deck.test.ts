@@ -48,21 +48,25 @@ test("assignSlideLayouts prefers unused layouts across similar slides", () => {
   assert.equal(new Set(mid).size, mid.length);
 });
 
-test("pickDeckTheme maps prompt keywords to free OSS-inspired themes", () => {
-  assert.equal(pickDeckTheme("consulting strategy board report"), "consulting");
-  assert.equal(pickDeckTheme("technical architecture deep dive"), "technical");
-  assert.equal(pickDeckTheme("slidev developer talk"), "cyan");
-  assert.equal(pickDeckTheme("editorial keynote narrative"), "seriph");
-  assert.equal(pickDeckTheme("mint teal wellness"), "mint");
-  assert.equal(pickDeckTheme("saas cloud AI deck"), "presenton");
-  assert.equal(pickDeckTheme("quarterly update"), "warm");
+test("pickDeckTheme maps prompt keywords to free Presenton explore themes", () => {
+  assert.equal(pickDeckTheme("executive board strategy"), "executive");
+  assert.equal(pickDeckTheme("quarterly performance roadmap"), "momentum");
+  assert.equal(pickDeckTheme("dynamic vision keynote campaign"), "dynamic");
+  assert.equal(pickDeckTheme("modern startup product saas"), "modern");
+  assert.equal(pickDeckTheme("swift pitch launch standup"), "swift");
+  assert.equal(pickDeckTheme("standard business report"), "standard");
+  assert.equal(pickDeckTheme("general classroom team update"), "general");
+  assert.equal(pickDeckTheme("hello world"), "general");
 });
 
-test("deck themes include stroke + tone from Presenton/ppt-master model", () => {
-  assert.ok(DECK_THEMES.presenton.primary.includes("4A6EBD") || DECK_THEMES.presenton.primary === "4A6EBD");
-  assert.equal(DECK_THEMES.cyan.primary, "3AB9D5");
-  assert.equal(DECK_THEMES.seriph.primary, "5D8392");
-  assert.equal(DECK_THEMES.consulting.secondary, "2251FF");
-  assert.equal(DECK_THEMES.technical.tone, "dark");
+test("deck themes include Presenton explore free palettes", () => {
+  assert.equal(DECK_THEMES.dynamic.primary, "C24D12");
+  assert.equal(DECK_THEMES.dynamic.tone, "dark");
+  assert.equal(DECK_THEMES.executive.primary, "8554EB");
+  assert.equal(DECK_THEMES.momentum.primary, "213EBB");
+  assert.equal(DECK_THEMES.general.primary, "9333EA");
+  assert.equal(DECK_THEMES.modern.primary, "234CD9");
+  assert.equal(DECK_THEMES.standard.primary, "1B8C2D");
+  assert.equal(DECK_THEMES.swift.background, "BFF4FF");
   assert.ok(DECK_THEMES.presenton.stroke);
 });

@@ -1,124 +1,101 @@
 import { DECK_THEMES, type DeckThemeId } from "./deck.js";
 import type { Locale } from "./providers.js";
 
-/** Curated example templates shown in the Generate UI (theme + use-case). */
+/** Curated free templates shown in the Generate UI (Presenton explore + Auto). */
 export type DeckTemplatePreset = {
   id: string;
   themeId: DeckThemeId;
   /** `auto` follows prompt keywords instead of a fixed theme. */
   auto?: boolean;
+  /** Presenton explore free template (Apache-2.0). */
+  source?: "presenton";
   label: Record<Locale, string>;
   blurb: Record<Locale, string>;
 };
 
+/**
+ * Free Presenton templates from https://presenton.ai/explore
+ * (Dynamic, Executive, Momentum, General, Modern, Standard, Swift).
+ */
 export const DECK_TEMPLATES: DeckTemplatePreset[] = [
   {
     id: "auto",
-    themeId: "warm",
+    themeId: "general",
     auto: true,
     label: { en: "Auto", "zh-Hant": "自動" },
     blurb: {
-      en: "Pick a theme from your prompt keywords.",
-      "zh-Hant": "依提示詞關鍵字自動選擇主題。",
+      en: "Pick a free theme from your prompt keywords.",
+      "zh-Hant": "依提示詞關鍵字自動選擇免費主題。",
     },
   },
   {
-    id: "warm",
-    themeId: "warm",
-    label: { en: "Warm Gold", "zh-Hant": "暖金" },
+    id: "dynamic",
+    themeId: "dynamic",
+    source: "presenton",
+    label: { en: "Dynamic", "zh-Hant": "Dynamic 動態" },
     blurb: {
-      en: "Cream paper + gold accent — everyday decks.",
-      "zh-Hant": "奶油紙底＋金色強調，日常簡報。",
+      en: "Dark cinematic field + warm accents — vision & keynotes.",
+      "zh-Hant": "深色高對比＋暖色強調，願景／演講用。",
     },
   },
   {
-    id: "presenton",
-    themeId: "presenton",
-    label: { en: "Presenton Blue", "zh-Hant": "專業藍" },
+    id: "executive",
+    themeId: "executive",
+    source: "presenton",
+    label: { en: "Executive", "zh-Hant": "Executive 高管" },
     blurb: {
-      en: "Clean corporate blue (Presenton-style tokens).",
-      "zh-Hant": "乾淨企業藍（Presenton 風格）。",
+      en: "Violet boardroom restraint for strategy decisions.",
+      "zh-Hant": "紫調董事會風，策略決策簡報。",
     },
   },
   {
-    id: "cyan",
-    themeId: "cyan",
-    label: { en: "Slidev Cyan", "zh-Hant": "Slidev 青" },
+    id: "momentum",
+    themeId: "momentum",
+    source: "presenton",
+    label: { en: "Momentum", "zh-Hant": "Momentum 動能" },
     blurb: {
-      en: "Developer-talk cyan from Slidev default.",
-      "zh-Hant": "開發者演講風，取自 Slidev 預設青。",
+      en: "High-energy business blue for reviews & roadmaps.",
+      "zh-Hant": "企業藍動能風，績效／路線圖用。",
     },
   },
   {
-    id: "seriph",
-    themeId: "seriph",
-    label: { en: "Seriph Slate", "zh-Hant": "Seriph 灰青" },
+    id: "general",
+    themeId: "general",
+    source: "presenton",
+    label: { en: "General", "zh-Hant": "General 通用" },
     blurb: {
-      en: "Editorial keynote slate (Slidev Seriph).",
-      "zh-Hant": "敘事 keynote 灰青（Slidev Seriph）。",
+      en: "Clean multipurpose spacing for everyday decks.",
+      "zh-Hant": "乾淨通用版面，日常簡報適用。",
     },
   },
   {
-    id: "consulting",
-    themeId: "consulting",
-    label: { en: "Consulting Navy", "zh-Hant": "顧問海軍藍" },
+    id: "modern",
+    themeId: "modern",
+    source: "presenton",
+    label: { en: "Modern", "zh-Hant": "Modern 現代" },
     blurb: {
-      en: "Navy + electric accent for strategy reports.",
-      "zh-Hant": "海軍藍＋電光藍，策略報告用。",
+      en: "Blue + amber accents for product & brand pitches.",
+      "zh-Hant": "藍＋琥珀強調，產品／品牌提案。",
     },
   },
   {
-    id: "technical",
-    themeId: "technical",
-    label: { en: "Technical Depth", "zh-Hant": "技術深色" },
+    id: "standard",
+    themeId: "standard",
+    source: "presenton",
+    label: { en: "Standard", "zh-Hant": "Standard 標準" },
     blurb: {
-      en: "Dark schematic field for architecture talks.",
-      "zh-Hant": "深色示意底，架構／技術簡報。",
+      en: "Balanced green/blue business reports.",
+      "zh-Hant": "綠藍平衡風，商務報告用。",
     },
   },
   {
-    id: "mint",
-    themeId: "mint",
-    label: { en: "Mint Blue", "zh-Hant": "薄荷藍" },
+    id: "swift",
+    themeId: "swift",
+    source: "presenton",
+    label: { en: "Swift", "zh-Hant": "Swift 迅捷" },
     blurb: {
-      en: "Calm mint surfaces for product updates.",
-      "zh-Hant": "清爽薄荷色，產品更新用。",
-    },
-  },
-  {
-    id: "rose",
-    themeId: "rose",
-    label: { en: "Light Rose", "zh-Hant": "淺玫瑰" },
-    blurb: {
-      en: "Soft rose field for creative pitches.",
-      "zh-Hant": "柔和玫瑰底，創意提案用。",
-    },
-  },
-  {
-    id: "edge",
-    themeId: "edge",
-    label: { en: "Edge Yellow", "zh-Hant": "邊緣黃" },
-    blurb: {
-      en: "High-attention yellow for bold launches.",
-      "zh-Hant": "高對比黃色，大膽發表會用。",
-    },
-  },
-  {
-    id: "sunset",
-    themeId: "sunset",
-    label: { en: "Sunset", "zh-Hant": "日落橙" },
-    blurb: {
-      en: "Warm orange energy for startup pitches.",
-      "zh-Hant": "暖橘能量，新創 pitch 用。",
-    },
-  },
-  {
-    id: "signal",
-    themeId: "signal",
-    label: { en: "Signal Dark", "zh-Hant": "訊號深色" },
-    blurb: {
-      en: "Dark ops palette with lime/danger accents.",
-      "zh-Hant": "深色維運風，萊姆／警示強調色。",
+      en: "Bright cyan energy for fast pitches & updates.",
+      "zh-Hant": "亮青動能，快速 pitch／更新用。",
     },
   },
 ];
