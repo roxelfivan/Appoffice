@@ -9,8 +9,14 @@ const electronDir = path.resolve(
   path.dirname(fileURLToPath(import.meta.url)),
   "../node_modules/electron",
 );
-const zip =
-  "/Users/ivanleung/Library/Caches/electron/020e126cad35e5d7c7aef970b1a4becbc8b14205b2f9a17c0427b97c2867ffe5/electron-v37.10.3-darwin-arm64.zip";
+const zip = process.argv[2] || process.env.ELECTRON_ZIP;
+if (!zip) {
+  console.error(
+    "Usage: ELECTRON_ZIP=/path/to/electron.zip node scripts/fix-electron.mjs\n" +
+      "   or: node scripts/fix-electron.mjs /path/to/electron.zip",
+  );
+  process.exit(1);
+}
 
 const dist = path.join(electronDir, "dist");
 fs.rmSync(dist, { recursive: true, force: true });
