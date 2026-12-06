@@ -53,6 +53,47 @@ ipcMain.handle("dialog:openPptx", async () => {
   return result.filePaths[0];
 });
 
+ipcMain.handle("dialog:openImages", async () => {
+  const result = await dialog.showOpenDialog({
+    properties: ["openFile", "multiSelections"],
+    filters: [
+      { name: "Images", extensions: ["png", "jpg", "jpeg", "webp"] },
+    ],
+  });
+  if (result.canceled) return [];
+  return result.filePaths;
+});
+
+ipcMain.handle("net:fetchBytes", async (_event, url: string) => {
+  let parsed: URL;
+  try {
+    parsed = new URL(url);
+  } catch {
+    throw new Error("Invalid URL");
+  }
+  if (parsed.protocol !== "https:" && parsed.protocol !== "http:") {
+    throw new Error("Only http(s) image URLs are allowed");
+  }
+  const response = await fetch(parsed.toString(), {
+    headers: {
+      "User-Agent":
+        "Apeoffice/0.0.4 (https://github.com/roxelfivan/Appoffice)",
+      Accept: "image/*,application/json;q=0.9,*/*;q=0.1",
+    },
+  });
+  if (!response.ok) {
+    throw new Error(`Fetch failed ${response.status}`);
+  }
+  const buffer = Buffer.from(await response.arrayBuffer());
+  if (buffer.byteLength > 8 * 1024 * 1024) {
+    throw new Error("File is larger than 8 MB");
+  }
+  return {
+    base64: buffer.toString("base64"),
+    mime: response.headers.get("content-type") ?? "application/octet-stream",
+  };
+});
+
 ipcMain.handle("dialog:savePptx", async (_event, defaultName?: string) => {
   const result = await dialog.showSaveDialog({
     defaultPath: defaultName ?? "presentation.pptx",

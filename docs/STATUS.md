@@ -14,6 +14,7 @@ Local package name remains `apeoffice`; GitHub repo is **Appoffice**.
 - 21 layout types (cover, intro, statement, fact, cards, timeline, comparison, …)
 - Structural audit + deterministic auto-fix before write
 - Free local geometric PNG illustrations embedded in selected layouts
+- Assets tab: upload photos or fetch Openverse CC images; generation embeds them in the `.pptx`
 - Open `.pptx` / reveal in Finder; filmstrip + stage preview
 - Fixture generator: `npm run gen:fixture`
 

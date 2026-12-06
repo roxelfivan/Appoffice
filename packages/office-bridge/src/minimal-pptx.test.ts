@@ -48,6 +48,41 @@ test("buildMinimalPptx embeds colorful fills and varied layouts", async () => {
   assert.ok(media.length >= 1, "expected embedded illustration PNGs");
 });
 
+test("buildMinimalPptx embeds a user JPEG instead of a motif PNG", async () => {
+  const jpeg = Uint8Array.from([
+    0xff, 0xd8, 0xff, 0xe0, 0x00, 0x10, 0x4a, 0x46, 0x49, 0x46, 0x00, 0x01,
+    0x01, 0x00, 0x00, 0x01, 0x00, 0x01, 0x00, 0x00, 0xff, 0xd9,
+  ]);
+  const bytes = await buildMinimalPptx(
+    [
+      {
+        title: "Cover",
+        layoutId: "cover",
+        bullets: ["Photo"],
+        image: {
+          fileName: "hero.jpeg",
+          mime: "image/jpeg",
+          bytes: jpeg,
+        },
+      },
+    ],
+    { illustrations: true, themeId: "sunset" },
+  );
+  const zip = await JSZip.loadAsync(bytes);
+  const media = Object.keys(zip.files).filter((name) =>
+    name.startsWith("ppt/media/"),
+  );
+  assert.ok(media.some((name) => name.endsWith(".jpeg")));
+  const types = await zip.file("[Content_Types].xml")?.async("string");
+  assert.ok(types?.includes('Extension="jpeg"'));
+  const rels = await zip
+    .file("ppt/slides/_rels/slide1.xml.rels")
+    ?.async("string");
+  assert.ok(rels?.includes("hero.jpeg"));
+  const slide = await zip.file("ppt/slides/slide1.xml")?.async("string");
+  assert.ok(slide?.includes("<p:pic>"));
+});
+
 test("buildMinimalPptx uses CJK font for zh-Hant locale", async () => {
   const bytes = await buildMinimalPptx(
     [{ title: "概覽", layoutId: "intro", bullets: ["本機優先"] }],

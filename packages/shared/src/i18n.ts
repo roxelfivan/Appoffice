@@ -8,6 +8,7 @@ const en: Dict = {
   "nav.skipToContent": "Skip to content",
   "nav.settings": "Settings",
   "nav.generate": "Generate",
+  "nav.assets": "Assets",
   "home.title": "Create a presentation",
   "home.hint":
     "Describe the deck you want. Files stay on this device; only your AI provider receives the prompt.",
@@ -53,6 +54,25 @@ const en: Dict = {
   "slides.stage": "Slide preview",
   "slides.filmstrip": "Slide filmstrip",
   "slides.of": "Slide {current} of {total}",
+  "assets.title": "Deck assets",
+  "assets.hint":
+    "Upload photos or find Creative Commons images. They stay on this device and are embedded in the generated .pptx.",
+  "assets.upload": "Upload photos",
+  "assets.drop": "Drop images here, or choose files.",
+  "assets.searchLabel": "Find on the web",
+  "assets.searchPlaceholder": "e.g. solar farm aerial, city skyline at dusk",
+  "assets.searchCount": "Number of images",
+  "assets.search": "Find images",
+  "assets.searching": "Searching…",
+  "assets.empty": "No assets yet. Upload files or search Openverse.",
+  "assets.remove": "Remove",
+  "assets.web": "Web",
+  "assets.uploadBadge": "Upload",
+  "assets.privacy":
+    "Web finds download Openverse CC results locally. Only your search text (and optional AI rewrite) leaves this device.",
+  "assets.error": "Could not add images.",
+  "assets.found": "Added {count} image(s).",
+  "assets.countHint": "1–12",
 };
 
 const zhHant: Dict = {
@@ -62,6 +82,7 @@ const zhHant: Dict = {
   "nav.skipToContent": "跳至內容",
   "nav.settings": "設定",
   "nav.generate": "產生",
+  "nav.assets": "素材",
   "home.title": "建立簡報",
   "home.hint":
     "描述你想要的簡報。檔案留在本機；只有你選擇的 AI 服務會收到提示詞。",
@@ -105,6 +126,25 @@ const zhHant: Dict = {
   "slides.stage": "投影片預覽",
   "slides.filmstrip": "投影片膠卷",
   "slides.of": "第 {current} / {total} 頁",
+  "assets.title": "簡報素材",
+  "assets.hint":
+    "上傳照片或搜尋創用 CC 圖片。檔案留在本機，產生簡報時會嵌入 .pptx。",
+  "assets.upload": "上傳照片",
+  "assets.drop": "將圖片拖放到這裡，或選擇檔案。",
+  "assets.searchLabel": "從網路上尋找",
+  "assets.searchPlaceholder": "例如：太陽能電場空拍、黃昏城市天際線",
+  "assets.searchCount": "圖片數量",
+  "assets.search": "尋找圖片",
+  "assets.searching": "搜尋中…",
+  "assets.empty": "尚無素材。請上傳檔案或搜尋 Openverse。",
+  "assets.remove": "移除",
+  "assets.web": "網路",
+  "assets.uploadBadge": "上傳",
+  "assets.privacy":
+    "網路搜尋會把 Openverse 創用 CC 結果下載到本機。只有搜尋文字（以及可選的 AI 改寫）會離開此裝置。",
+  "assets.error": "無法加入圖片。",
+  "assets.found": "已加入 {count} 張圖片。",
+  "assets.countHint": "1–12",
 };
 
 const dictionaries: Record<Locale, Dict> = {

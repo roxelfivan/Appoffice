@@ -2,6 +2,7 @@ export {
   buildMinimalPptx,
   type BuildPptxOptions,
   type MinimalSlide,
+  type SlideImage,
 } from "./minimal-pptx.js";
 
 export async function createDeckBytes(
