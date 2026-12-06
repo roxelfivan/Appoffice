@@ -163,6 +163,8 @@ test("user photos keep their pixel aspect ratio inside the slot", async () => {
   const h = Number(off![4]);
   assert.ok(h > 0);
   assert.ok(Math.abs(w / h - 2) < 0.02);
+  assert.ok(xml?.includes(`cx="${SLIDE_W}"`));
+  assert.ok(xml?.includes(`cy="${SLIDE_H}"`));
 });
 
 function namedBoxes(

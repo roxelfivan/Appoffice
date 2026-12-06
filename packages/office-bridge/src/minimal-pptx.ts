@@ -8,7 +8,7 @@ import {
   type DeckThemeId,
   type SlideLayoutId,
 } from "@apeoffice/shared";
-import { containBox, readImagePixelSize } from "./image-size.js";
+import { asImageBytes, containBox, readImagePixelSize } from "./image-size.js";
 import {
   createIllustrationPng,
   type IllustrationMotif,
@@ -363,7 +363,7 @@ function pictureShape(
   return `<p:pic>
     <p:nvPicPr>
       <p:cNvPr id="${id}" name="${escapeXml(name)}"/>
-      <p:cNvPicPr><a:picLocks noChangeAspect="1"/></p:cNvPicPr>
+      <p:cNvPicPr><a:picLocks noChangeAspect="1" noChangeArrowheads="1"/></p:cNvPicPr>
       <p:nvPr/>
     </p:nvPicPr>
     <p:blipFill>
@@ -543,9 +543,9 @@ function wrapSlide(bg: string, shapes: string[]): string {
       <p:grpSpPr>
         <a:xfrm>
           <a:off x="0" y="0"/>
-          <a:ext cx="0" cy="0"/>
+          <a:ext cx="${SLIDE_W}" cy="${SLIDE_H}"/>
           <a:chOff x="0" y="0"/>
-          <a:chExt cx="0" cy="0"/>
+          <a:chExt cx="${SLIDE_W}" cy="${SLIDE_H}"/>
         </a:xfrm>
       </p:grpSpPr>
       ${shapes.join("\n")}
@@ -585,7 +585,9 @@ function slideXml(
   const id = () => nextId++;
   const accentAt = (i: number) => accents[i % accents.length] ?? theme.primary;
   const userImage = Boolean(slide.image) && layoutSupportsUserImage(layout);
-  const photoPx = userImage && slide.image ? readImagePixelSize(slide.image.bytes) : undefined;
+  const imageBytes = asImageBytes(slide.image?.bytes);
+  const photoPx =
+    userImage && imageBytes ? readImagePixelSize(imageBytes) : undefined;
   const photoW = photoPx?.width;
   const photoH = photoPx?.height;
   const imageMotif =
