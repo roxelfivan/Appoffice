@@ -1,6 +1,5 @@
 import type { ReactNode } from "react";
-import type { Locale } from "@apeoffice/shared";
-import { t } from "@apeoffice/shared";
+import { APP_VERSION, t, type Locale } from "@apeoffice/shared";
 import { GearIcon } from "../icons";
 
 type Props = {
@@ -46,18 +45,36 @@ export function AppShell({
           zIndex: 10,
         }}
       >
-        <div style={{ minWidth: 0 }}>
-          <p
-            className="display"
-            style={{ margin: 0, fontSize: "1.35rem", lineHeight: 1.2 }}
-          >
-            {t(locale, "app.brand")}
-          </p>
-          {subtitle ? (
-            <p style={{ margin: "0.15rem 0 0", color: "var(--muted)", fontSize: "0.95rem" }}>
-              {subtitle}
+        <div
+          style={{
+            minWidth: 0,
+            display: "flex",
+            alignItems: "center",
+            gap: "0.7rem",
+          }}
+        >
+          <span className="app-version" title={`Apeoffice ${APP_VERSION}`}>
+            v{APP_VERSION}
+          </span>
+          <div style={{ minWidth: 0 }}>
+            <p
+              className="display"
+              style={{ margin: 0, fontSize: "1.35rem", lineHeight: 1.2 }}
+            >
+              {t(locale, "app.brand")}
             </p>
-          ) : null}
+            {subtitle ? (
+              <p
+                style={{
+                  margin: "0.15rem 0 0",
+                  color: "var(--muted)",
+                  fontSize: "0.95rem",
+                }}
+              >
+                {subtitle}
+              </p>
+            ) : null}
+          </div>
         </div>
 
         <div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>

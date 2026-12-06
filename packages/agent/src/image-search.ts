@@ -1,4 +1,5 @@
 import {
+  APP_VERSION,
   createAssetId,
   hasApiKey,
   type AppSettings,
@@ -9,7 +10,7 @@ import { chatCompletions } from "./openai-compatible.js";
 
 const OPENVERSE_URL = "https://api.openverse.org/v1/images/";
 const OPENVERSE_UA =
-  "Apeoffice/0.0.4 (https://github.com/roxelfivan/Appoffice; local PowerPoint generator)";
+  `Apeoffice/${APP_VERSION} (https://github.com/roxelfivan/Appoffice; local PowerPoint generator)`;
 const MAX_COUNT = 12;
 const MAX_BYTES = 8 * 1024 * 1024;
 

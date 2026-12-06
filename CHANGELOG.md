@@ -2,6 +2,7 @@
 
 ## 0.0.4 — 2026-12-06
 
+- Header shows **v0.0.4** at the top left
 - Generate / Assets tabs in the shell
 - Upload photos or search Google Images (desktop Chromium window) for a chosen number of images
 - Generation embeds those local bytes in the `.pptx` (JPEG/PNG) and shows them in the slide preview

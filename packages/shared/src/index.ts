@@ -1,3 +1,4 @@
+export * from "./version.js";
 export * from "./providers.js";
 export * from "./deck.js";
 export * from "./slide-count.js";
