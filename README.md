@@ -8,7 +8,7 @@ GitHub: [roxelfivan/Appoffice](https://github.com/roxelfivan/Appoffice)
 - `.pptx` stays on disk; never uploaded
 - Paste your API key in **Settings** (Apehealth-style BYOK)
 - Template picker + colorful layouts; Traditional Chinese supported
-- **Assets** tab: upload photos or find Creative Commons images via Openverse; they are embedded in the generated `.pptx`
+- **Assets** tab: upload photos or find images via Google Images (desktop app); they are embedded in the generated `.pptx`
 
 ## Quick start
 
@@ -19,7 +19,7 @@ npm run dev
 
 1. Open **Settings**, paste a MiniMax key from [platform.minimax.io](https://platform.minimax.io)
 2. Pick a **template** (or Auto)
-3. Optional: open the **Assets** tab to upload photos or search Openverse (CC) for a number of images
+3. Optional: open the **Assets** tab to upload photos or search Google Images for a number of images (desktop app)
 4. Enter a prompt (use 繁體中文 / set Language to 繁體中文 for Traditional Chinese decks)
 5. **Generate deck** — library images are placed on cover / split-media slides automatically
 

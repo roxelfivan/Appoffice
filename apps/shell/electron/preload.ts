@@ -5,6 +5,14 @@ export type FetchedBytes = {
   mime: string;
 };
 
+export type GoogleImageRow = {
+  name: string;
+  mime: string;
+  base64: string;
+  title: string;
+  pageUrl: string;
+};
+
 export type ApeofficeApi = {
   openPptxDialog: () => Promise<string | null>;
   openImagesDialog: () => Promise<string[]>;
@@ -15,6 +23,10 @@ export type ApeofficeApi = {
   artifactsDir: () => Promise<string>;
   revealInFolder: (targetPath: string) => Promise<void>;
   fetchBytes: (url: string) => Promise<FetchedBytes>;
+  searchGoogleImages: (
+    query: string,
+    count: number,
+  ) => Promise<GoogleImageRow[]>;
 };
 
 const api: ApeofficeApi = {
@@ -29,6 +41,8 @@ const api: ApeofficeApi = {
   artifactsDir: () => ipcRenderer.invoke("path:artifactsDir"),
   revealInFolder: (targetPath) => ipcRenderer.invoke("shell:reveal", targetPath),
   fetchBytes: (url) => ipcRenderer.invoke("net:fetchBytes", url),
+  searchGoogleImages: (query, count) =>
+    ipcRenderer.invoke("search:googleImages", query, count),
 };
 
 contextBridge.exposeInMainWorld("apeoffice", api);

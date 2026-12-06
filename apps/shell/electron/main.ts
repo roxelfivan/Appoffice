@@ -2,6 +2,7 @@ import { app, BrowserWindow, dialog, ipcMain } from "electron";
 import fs from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { searchGoogleImagesInWindow } from "./google-images.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -63,6 +64,13 @@ ipcMain.handle("dialog:openImages", async () => {
   if (result.canceled) return [];
   return result.filePaths;
 });
+
+ipcMain.handle(
+  "search:googleImages",
+  async (_event, query: string, count: number) => {
+    return searchGoogleImagesInWindow(String(query ?? ""), Number(count));
+  },
+);
 
 ipcMain.handle("net:fetchBytes", async (_event, url: string) => {
   let parsed: URL;

@@ -3,7 +3,7 @@
 ## 0.0.4 — 2026-12-06
 
 - Generate / Assets tabs in the shell
-- Upload photos or search Openverse (Creative Commons) for a chosen number of images
+- Upload photos or search Google Images (desktop Chromium window) for a chosen number of images
 - Generation embeds those local bytes in the `.pptx` (JPEG/PNG) and shows them in the slide preview
 
 ## 0.0.3 — 2026-12-06
