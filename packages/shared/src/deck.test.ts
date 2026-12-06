@@ -78,7 +78,7 @@ test("assignAssetsToSlides fills cover then split_media", () => {
   assert.equal(bound[2]?.layoutId, "closing");
 });
 
-test("assignAssetsToSlides coerces leftover slides to split_media", () => {
+test("assignAssetsToSlides does not coerce leftover body slides to split_media", () => {
   const slides = [
     { id: "s1", title: "A", layoutId: "title" as const, bullets: ["x"] },
     { id: "s2", title: "B", layoutId: "content" as const, bullets: ["y"] },
@@ -90,8 +90,27 @@ test("assignAssetsToSlides coerces leftover slides to split_media", () => {
   ]);
   assert.equal(bound[2]?.imageAssetId, "photo-1");
   assert.equal(bound[2]?.layoutId, "closing");
-  assert.equal(bound[0]?.imageAssetId, "photo-2");
-  assert.equal(bound[0]?.layoutId, "split_media");
+  assert.equal(bound[0]?.layoutId, "title");
+  assert.equal(bound[1]?.layoutId, "content");
+  assert.equal(bound[0]?.imageAssetId, undefined);
+  assert.equal(bound[1]?.imageAssetId, undefined);
+});
+
+test("assignSlideLayouts uses stable body layouts after slide 6 in long decks", () => {
+  const slides = Array.from({ length: 16 }, (_, i) => ({
+    title: `S${i + 1}`,
+    bullets: ["a", "b", "c"],
+  }));
+  const layouts = assignSlideLayouts(slides);
+  assert.ok(["cover", "intro", "title", "title_split"].includes(layouts[0]!));
+  assert.equal(layouts.at(-1), "closing");
+  const later = layouts.slice(6, -1);
+  for (const layout of later) {
+    assert.ok(
+      layout === "content" || layout === "agenda" || layout === "checklist",
+      `expected stable body layout after slide 6, got ${layout}`,
+    );
+  }
 });
 
 test("assignAssetsToSlides keeps planner ids and drops unknown ones", () => {

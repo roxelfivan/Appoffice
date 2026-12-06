@@ -62,6 +62,19 @@ function candidatesForSlide(
   const titleLen = slide.title.trim().length;
   const looksNumeric = n >= 1 && /^[\d$€£¥%+\-.]/.test(bullets[0]!.trim());
 
+  // After the opening stretch, keep readable body layouts. Fancy
+  // comparison/mosaic/split pages were burning unique slots on page 1–6
+  // then repeating badly on 7+.
+  const laterBody = total >= 10 && index >= 6 && index < total - 1;
+  if (laterBody) {
+    if (looksNumeric && n <= 3) {
+      return ["fact", "big_number", "content"];
+    }
+    if (n <= 1) return ["statement", "section", "content"];
+    if (n === 2) return ["two_column", "content", "quote"];
+    return ["content", "agenda", "checklist"];
+  }
+
   if (looksNumeric && n <= 3) {
     return ["fact", "big_number", "banner", "statement"];
   }
@@ -630,9 +643,9 @@ export function assignAssetsToSlides(
   for (let i = 0; i < next.length && remaining.length > 0; i++) {
     if (next[i]!.imageAssetId) continue;
     const layout = next[i]!.layoutId;
+    if (!layoutSupportsUserImage(layout)) continue;
     next[i] = {
       ...next[i]!,
-      layoutId: layoutSupportsUserImage(layout) ? layout : "split_media",
       imageAssetId: remaining.shift(),
     };
   }
