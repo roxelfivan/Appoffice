@@ -8,7 +8,18 @@ import {
   SLIDE_LAYOUTS,
 } from "./deck.js";
 
-test("assignSlideLayouts maximizes mid-deck variety", () => {
+const READABLE_BODY = new Set([
+  "content",
+  "cards",
+  "checklist",
+  "agenda",
+  "two_column",
+  "statement",
+  "section",
+  "fact",
+]);
+
+test("assignSlideLayouts keeps body slides on readable layouts", () => {
   const layouts = assignSlideLayouts([
     { title: "Welcome", bullets: ["Hello world"] },
     { title: "Focus", bullets: ["One idea"] },
@@ -20,33 +31,24 @@ test("assignSlideLayouts maximizes mid-deck variety", () => {
     { title: "Thanks", bullets: ["CTA"] },
   ]);
 
-  assert.ok(
-    layouts[0] === "cover" ||
-      layouts[0] === "intro" ||
-      layouts[0] === "title" ||
-      layouts[0] === "title_split",
-  );
+  assert.ok(["cover", "intro", "title"].includes(layouts[0]!));
   assert.equal(layouts.at(-1), "closing");
-  const mid = layouts.slice(1, -1);
-  assert.ok(
-    new Set(mid).size >= 5,
-    `expected ≥5 unique mid layouts, got ${mid.join(",")}`,
-  );
-  for (const layout of layouts) {
-    assert.ok((SLIDE_LAYOUTS as readonly string[]).includes(layout));
+  for (const layout of layouts.slice(1, -1)) {
+    assert.ok(READABLE_BODY.has(layout), `unexpected body layout ${layout}`);
   }
 });
 
-test("assignSlideLayouts prefers unused layouts across similar slides", () => {
+test("assignSlideLayouts does not use split_media or mosaic for similar body slides", () => {
   const layouts = assignSlideLayouts([
     { title: "T", bullets: ["s"] },
     { title: "A", bullets: ["1", "2"] },
-    { title: "B", bullets: ["1", "2"] },
-    { title: "C", bullets: ["1", "2"] },
+    { title: "B", bullets: ["1", "2", "3"] },
+    { title: "C", bullets: ["1", "2", "3", "4"] },
     { title: "End", bullets: ["bye"] },
   ]);
-  const mid = layouts.slice(1, -1);
-  assert.equal(new Set(mid).size, mid.length);
+  for (const layout of layouts.slice(1, -1)) {
+    assert.ok(layout !== "split_media" && layout !== "mosaic" && layout !== "timeline");
+  }
 });
 
 test("pickDeckTheme maps prompt keywords across Presenton + ppt-master", () => {
@@ -96,20 +98,16 @@ test("assignAssetsToSlides does not coerce leftover body slides to split_media",
   assert.equal(bound[1]?.imageAssetId, undefined);
 });
 
-test("assignSlideLayouts uses stable body layouts after slide 6 in long decks", () => {
+test("assignSlideLayouts uses readable body layouts across a long deck", () => {
   const slides = Array.from({ length: 16 }, (_, i) => ({
     title: `S${i + 1}`,
     bullets: ["a", "b", "c"],
   }));
   const layouts = assignSlideLayouts(slides);
-  assert.ok(["cover", "intro", "title", "title_split"].includes(layouts[0]!));
+  assert.ok(["cover", "intro", "title"].includes(layouts[0]!));
   assert.equal(layouts.at(-1), "closing");
-  const later = layouts.slice(6, -1);
-  for (const layout of later) {
-    assert.ok(
-      layout === "content" || layout === "agenda" || layout === "checklist",
-      `expected stable body layout after slide 6, got ${layout}`,
-    );
+  for (const layout of layouts.slice(1, -1)) {
+    assert.ok(READABLE_BODY.has(layout), `unexpected body layout ${layout}`);
   }
 });
 
@@ -130,8 +128,8 @@ test("assignAssetsToSlides keeps planner ids and drops unknown ones", () => {
     },
   ];
   const bound = assignAssetsToSlides(slides, [{ id: "keep" }]);
-  assert.equal(bound[0]?.imageAssetId, "keep");
-  assert.equal(bound[0]?.layoutId, "split_media");
+  assert.equal(bound[0]?.imageAssetId, undefined);
+  assert.equal(bound[0]?.layoutId, "cards");
   assert.equal(bound[1]?.imageAssetId, undefined);
 });
 

@@ -45,7 +45,7 @@ export function isSlideLayoutId(value: unknown): value is SlideLayoutId {
   );
 }
 
-const TITLE_POOL: SlideLayoutId[] = ["cover", "intro", "title", "title_split"];
+const TITLE_POOL: SlideLayoutId[] = ["cover", "intro", "title"];
 const CLOSING_POOL: SlideLayoutId[] = ["closing"];
 
 /** Candidate pools by bullet density — prefer unused layouts mid-deck. */
@@ -59,38 +59,15 @@ function candidatesForSlide(
 
   const bullets = slide.bullets ?? [];
   const n = bullets.length;
-  const titleLen = slide.title.trim().length;
   const looksNumeric = n >= 1 && /^[\d$€£¥%+\-.]/.test(bullets[0]!.trim());
 
-  // After the opening stretch, keep readable body layouts. Fancy
-  // comparison/mosaic/split pages were burning unique slots on page 1–6
-  // then repeating badly on 7+.
-  const laterBody = total >= 10 && index >= 6 && index < total - 1;
-  if (laterBody) {
-    if (looksNumeric && n <= 3) {
-      return ["fact", "big_number", "content"];
-    }
-    if (n <= 1) return ["statement", "section", "content"];
-    if (n === 2) return ["two_column", "content", "quote"];
-    return ["content", "agenda", "checklist"];
-  }
-
-  if (looksNumeric && n <= 3) {
-    return ["fact", "big_number", "banner", "statement"];
-  }
-  if (n <= 1 && titleLen <= 56) {
-    return ["statement", "section", "quote", "fact", "banner"];
-  }
-  if (n === 2) {
-    return ["comparison", "two_column", "split_media", "banner", "quote"];
-  }
-  if (n === 3) {
-    return ["timeline", "process", "cards", "two_column", "checklist"];
-  }
-  if (n === 4) {
-    return ["cards", "mosaic", "checklist", "timeline", "agenda"];
-  }
-  return ["agenda", "content", "checklist", "process", "split_media"];
+  // Keep mid-deck pages on layouts the preview can render without stacked
+  // panes (no mosaic / split_media / timeline / process / comparison).
+  if (looksNumeric && n <= 3) return ["fact", "content"];
+  if (n <= 1) return ["statement", "content", "section"];
+  if (n === 2) return ["two_column", "content"];
+  if (n <= 4) return ["content", "cards", "checklist"];
+  return ["agenda", "content", "checklist"];
 }
 
 function pickPreferringFresh(
@@ -610,7 +587,9 @@ export function assignAssetsToSlides(
       return copy;
     }
     if (!layoutSupportsUserImage(slide.layoutId)) {
-      return { ...slide, imageAssetId, layoutId: "split_media" };
+      const copy = { ...slide };
+      delete copy.imageAssetId;
+      return copy;
     }
     return { ...slide, imageAssetId };
   });
