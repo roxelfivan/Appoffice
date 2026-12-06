@@ -203,6 +203,20 @@ a {
   border: 0;
 }
 
+.app-version {
+  flex-shrink: 0;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 650;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  background: var(--chip);
+  border: 1px solid var(--line);
+  border-radius: 9999px;
+  padding: 0.2rem 0.55rem;
+  line-height: 1.2;
+}
+
 .skip-link {
   position: absolute;
   left: 1rem;

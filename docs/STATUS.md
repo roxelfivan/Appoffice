@@ -1,11 +1,11 @@
-# Appoffice / Apeoffice MVP status — v0.0.3
+# Appoffice / Apeoffice MVP status — v0.0.4
 
 Published: 2026-12-06  
 Repository: https://github.com/roxelfivan/Appoffice
 
 Local package name remains `apeoffice`; GitHub repo is **Appoffice**.
 
-## What works in v0.0.3
+## What works in v0.0.4
 
 - Electron + React + Vite monorepo shell with Apehealth-style BYOK Settings (MiniMax default + custom OpenAI-compatible)
 - English + Traditional Chinese UI i18n; deck language follows Settings and/or 繁體 prompt cues
@@ -15,6 +15,7 @@ Local package name remains `apeoffice`; GitHub repo is **Appoffice**.
 - Structural audit + deterministic auto-fix before write
 - Free local geometric PNG illustrations embedded in selected layouts
 - Assets tab: upload photos or find images via Google Images in a desktop Chromium window; generation embeds them in the `.pptx`
+- Version badge **v0.0.4** at the top left of the shell
 - Open `.pptx` / reveal in Finder; filmstrip + stage preview
 - Fixture generator: `npm run gen:fixture`
 
@@ -22,7 +23,7 @@ Local package name remains `apeoffice`; GitHub repo is **Appoffice**.
 
 See [PLAN.md](./PLAN.md). The original Cursor plan marked phases complete early; honest MVP gaps:
 
-| Phase | Intent | v0.0.3 |
+| Phase | Intent | v0.0.4 |
 | --- | --- | --- |
 | 0 Scaffold + BYOK | Monorepo, Settings, tokens | Done |
 | 1 OfficeCLI bridge | Full path API tools | Partial — optional OfficeCLI; primary path is minimal OOXML builder |
