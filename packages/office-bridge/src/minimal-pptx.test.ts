@@ -1,7 +1,27 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import JSZip from "jszip";
+import { SLIDE_LAYOUTS } from "@apeoffice/shared";
 import { buildMinimalPptx } from "./minimal-pptx.js";
+
+const SLIDE_W = 12192000;
+const SLIDE_H = 6858000;
+
+function xfrmBoxes(xml: string): Array<{ x: number; y: number; w: number; h: number }> {
+  const boxes = [];
+  const re =
+    /<a:off x="(-?\d+)" y="(-?\d+)"\/>\s*<a:ext cx="(-?\d+)" cy="(-?\d+)"\/>/g;
+  let match: RegExpExecArray | null;
+  while ((match = re.exec(xml))) {
+    boxes.push({
+      x: Number(match[1]),
+      y: Number(match[2]),
+      w: Number(match[3]),
+      h: Number(match[4]),
+    });
+  }
+  return boxes;
+}
 
 test("buildMinimalPptx returns a zip buffer", async () => {
   const bytes = await buildMinimalPptx([
@@ -38,7 +58,7 @@ test("buildMinimalPptx embeds colorful fills and varied layouts", async () => {
 
   assert.ok(theme?.includes("ED7D31"));
   assert.ok(slide1?.includes("srgbClr"));
-  assert.ok(slide3?.includes("8000"));
+  assert.ok(slide3?.includes("7200"));
   assert.ok(slide6?.includes("VS"));
   assert.ok(slide8?.includes("roundRect"));
 
@@ -81,6 +101,35 @@ test("buildMinimalPptx embeds a user JPEG instead of a motif PNG", async () => {
   assert.ok(rels?.includes("hero.jpeg"));
   const slide = await zip.file("ppt/slides/slide1.xml")?.async("string");
   assert.ok(slide?.includes("<p:pic>"));
+});
+
+test("every layout keeps shapes inside the 16:9 slide", async () => {
+  const slides = SLIDE_LAYOUTS.map((layoutId) => ({
+    title: `Layout ${layoutId}`,
+    layoutId,
+    bullets: ["Alpha metric 42%", "Local vs cloud", "Plan", "Build", "Ship", "Review"],
+  }));
+  const bytes = await buildMinimalPptx(slides, { themeId: "sunset" });
+  const zip = await JSZip.loadAsync(bytes);
+  for (let i = 0; i < slides.length; i++) {
+    const xml = await zip.file(`ppt/slides/slide${i + 1}.xml`)?.async("string");
+    assert.ok(xml, `missing slide ${i + 1}`);
+    const boxes = xfrmBoxes(xml).filter((box) => box.w > 0 || box.h > 0);
+    assert.ok(boxes.length > 0, `${slides[i]?.layoutId} has no shapes`);
+    for (const box of boxes) {
+      assert.ok(box.x >= 0, `${slides[i]?.layoutId} x ${box.x}`);
+      assert.ok(box.y >= 0, `${slides[i]?.layoutId} y ${box.y}`);
+      assert.ok(box.w > 0 && box.h > 0, `${slides[i]?.layoutId} empty box`);
+      assert.ok(
+        box.x + box.w <= SLIDE_W,
+        `${slides[i]?.layoutId} overflow x ${box.x + box.w}`,
+      );
+      assert.ok(
+        box.y + box.h <= SLIDE_H,
+        `${slides[i]?.layoutId} overflow y ${box.y + box.h}`,
+      );
+    }
+  }
 });
 
 test("buildMinimalPptx uses CJK font for zh-Hant locale", async () => {
