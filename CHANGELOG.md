@@ -7,6 +7,7 @@
 - Generation embeds those local bytes in the `.pptx` (JPEG/PNG) and shows them in the slide preview
 - Generate tab: number of slides control (3–80); planner no longer caps decks at 12 pages
 - Slide layouts: keep shapes on a 16:9 grid (no overflow, even gutters, text stays in cards)
+- Slide preview: CSS grid regions instead of overlapping overlays; cards/panes scale with the 16:9 frame
 
 ## 0.0.3 — 2026-12-06
 
