@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState, type CSSProperties } from "react";
 import {
+  layoutSupportsUserImage,
   resolveDeckTheme,
   t,
   type DeckStyleTokens,
@@ -26,12 +27,6 @@ function cssHex(value: string): string {
 
 const ON_ACCENT_LAYOUTS = new Set<SlideLayoutId>(["section", "cover", "agenda"]);
 const CARDISH = new Set<SlideLayoutId>(["cards", "mosaic", "timeline"]);
-const PHOTO_LAYOUTS = new Set<SlideLayoutId>([
-  "cover",
-  "intro",
-  "closing",
-  "split_media",
-]);
 
 export function SlidesStage({
   locale,
@@ -253,7 +248,7 @@ export function SlidesStage({
         </div>
       );
     }
-    if (PHOTO_LAYOUTS.has(layout) && photoUrl) {
+    if (layoutSupportsUserImage(layout) && photoUrl) {
       return (
         <div className="slides-stage__media">
           <img className="slides-stage__split-photo" src={photoUrl} alt="" />

@@ -6,6 +6,7 @@ import {
   DECK_THEMES,
   pickDeckTheme,
   SLIDE_LAYOUTS,
+  type SlideLayoutId,
 } from "./deck.js";
 
 const READABLE_BODY = new Set([
@@ -94,8 +95,24 @@ test("assignAssetsToSlides does not coerce leftover body slides to split_media",
   assert.equal(bound[2]?.layoutId, "closing");
   assert.equal(bound[0]?.layoutId, "title");
   assert.equal(bound[1]?.layoutId, "content");
-  assert.equal(bound[0]?.imageAssetId, undefined);
-  assert.equal(bound[1]?.imageAssetId, undefined);
+  const leftover = [bound[0]?.imageAssetId, bound[1]?.imageAssetId];
+  assert.ok(leftover.includes("photo-2"));
+});
+
+test("assignAssetsToSlides spreads leftover photos across a long deck", () => {
+  const slides = Array.from({ length: 50 }, (_, i) => ({
+    id: `s${i + 1}`,
+    title: `S${i + 1}`,
+    layoutId: (i === 0 ? "cover" : i === 49 ? "closing" : "content") as SlideLayoutId,
+    bullets: ["a", "b", "c"],
+  }));
+  const assets = Array.from({ length: 11 }, (_, i) => ({ id: `photo-${i + 1}` }));
+  const bound = assignAssetsToSlides(slides, assets);
+  const placed = bound.filter((slide) => slide.imageAssetId);
+  assert.equal(placed.length, 11);
+  assert.equal(bound[0]?.imageAssetId, "photo-1");
+  assert.equal(bound[49]?.imageAssetId, "photo-2");
+  assert.equal(bound.filter((slide) => slide.layoutId === "split_media").length, 0);
 });
 
 test("assignSlideLayouts uses readable body layouts across a long deck", () => {
@@ -128,7 +145,7 @@ test("assignAssetsToSlides keeps planner ids and drops unknown ones", () => {
     },
   ];
   const bound = assignAssetsToSlides(slides, [{ id: "keep" }]);
-  assert.equal(bound[0]?.imageAssetId, undefined);
+  assert.equal(bound[0]?.imageAssetId, "keep");
   assert.equal(bound[0]?.layoutId, "cards");
   assert.equal(bound[1]?.imageAssetId, undefined);
 });

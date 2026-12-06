@@ -103,6 +103,37 @@ test("buildMinimalPptx embeds a user JPEG instead of a motif PNG", async () => {
   assert.ok(slide?.includes("<p:pic>"));
 });
 
+test("buildMinimalPptx embeds a user photo on a content slide", async () => {
+  const jpeg = Uint8Array.from([
+    0xff, 0xd8, 0xff, 0xe0, 0x00, 0x10, 0x4a, 0x46, 0x49, 0x46, 0x00, 0x01,
+    0x01, 0x00, 0x00, 0x01, 0x00, 0x01, 0x00, 0x00, 0xff, 0xd9,
+  ]);
+  const slides = Array.from({ length: 11 }, (_, i) => ({
+    title: `Page ${i + 1}`,
+    layoutId: "content" as const,
+    bullets: ["One", "Two", "Three"],
+    image: {
+      fileName: `lib${i + 1}.jpeg`,
+      mime: "image/jpeg",
+      bytes: jpeg,
+    },
+  }));
+  const bytes = await buildMinimalPptx(slides, { illustrations: false });
+  const zip = await JSZip.loadAsync(bytes);
+  const media = Object.keys(zip.files).filter(
+    (name) => name.startsWith("ppt/media/") && !name.endsWith("/"),
+  );
+  assert.equal(media.length, 11);
+  const slide3 = await zip.file("ppt/slides/slide3.xml")?.async("string");
+  assert.ok(slide3?.includes("<p:pic>"));
+  const boxes = xfrmBoxes(slide3 ?? "").filter((box) => box.w > 0 || box.h > 0);
+  for (const box of boxes) {
+    assert.ok(box.x >= 0 && box.y >= 0);
+    assert.ok(box.x + box.w <= SLIDE_W);
+    assert.ok(box.y + box.h <= SLIDE_H);
+  }
+});
+
 function namedBoxes(
   xml: string,
 ): Array<{ name: string; x: number; y: number; w: number; h: number; text: boolean }> {
