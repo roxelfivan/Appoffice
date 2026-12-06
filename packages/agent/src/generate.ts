@@ -14,6 +14,8 @@ import {
   type Locale,
   type SlideSpec,
   activeProviderConfig,
+  clampSlideCount,
+  DEFAULT_SLIDE_COUNT,
 } from "@apeoffice/shared";
 import { buildMinimalPptx } from "@apeoffice/office-bridge";
 import { auditSlides } from "./audit.js";
@@ -35,45 +37,53 @@ export type GenerateOptions = {
   themeId?: DeckThemeId;
   /** Session library photos to embed (already downloaded locally). */
   assets?: DeckAsset[];
+  /** Exact number of slides to plan (clamped to 3–80). */
+  slideCount?: number;
   /** Persist bytes for the finished deck. Returns the final path. */
   writePptx: (fileName: string, bytes: Uint8Array) => Promise<string>;
   onProgress?: (event: GenerateProgress) => void;
 };
 
-const tools: ChatTool[] = [
-  {
-    type: "function",
-    function: {
-      name: "submit_deck_plan",
-      description:
-        "Submit the final deck outline and per-slide content used to build a local .pptx file.",
-      parameters: {
-        type: "object",
-        additionalProperties: false,
-        required: ["title", "slides"],
-        properties: {
-          title: { type: "string" },
-          audience: { type: "string" },
-          slides: {
-            type: "array",
-            minItems: 3,
-            maxItems: 12,
-            items: {
-              type: "object",
-              additionalProperties: false,
-              required: ["title", "bullets"],
-              properties: {
-                title: { type: "string" },
-                bullets: {
-                  type: "array",
-                  items: { type: "string" },
-                  minItems: 1,
-                  maxItems: 6,
-                },
-                imageAssetId: {
-                  type: "string",
-                  description:
-                    "Optional id from the provided asset catalog. Use each id at most once. Never invent URLs.",
+/** How many slides to request per provider call (avoids truncated tool JSON). */
+const PLAN_BATCH = 12;
+
+function planTools(batchSize: number): ChatTool[] {
+  const size = Math.max(1, Math.min(PLAN_BATCH, batchSize));
+  return [
+    {
+      type: "function",
+      function: {
+        name: "submit_deck_plan",
+        description:
+          "Submit deck title plus this batch of slides used to build a local .pptx file.",
+        parameters: {
+          type: "object",
+          additionalProperties: false,
+          required: ["title", "slides"],
+          properties: {
+            title: { type: "string" },
+            audience: { type: "string" },
+            slides: {
+              type: "array",
+              minItems: 1,
+              maxItems: size,
+              items: {
+                type: "object",
+                additionalProperties: false,
+                required: ["title", "bullets"],
+                properties: {
+                  title: { type: "string" },
+                  bullets: {
+                    type: "array",
+                    items: { type: "string" },
+                    minItems: 1,
+                    maxItems: 6,
+                  },
+                  imageAssetId: {
+                    type: "string",
+                    description:
+                      "Optional id from the provided asset catalog. Use each id at most once. Never invent URLs.",
+                  },
                 },
               },
             },
@@ -81,8 +91,8 @@ const tools: ChatTool[] = [
         },
       },
     },
-  },
-];
+  ];
+}
 
 type PlannedDeck = {
   title: string;
@@ -145,80 +155,151 @@ function assetCatalogBlock(assets: DeckAsset[]): string {
   ].join(" ");
 }
 
-function systemPrompt(locale: Locale, assets: DeckAsset[]): string {
+function systemPrompt(
+  locale: Locale,
+  assets: DeckAsset[],
+  target: number,
+  batch: number,
+  startIndex: number,
+  previousTitles: string[],
+): string {
+  const start = startIndex + 1;
+  const end = startIndex + batch;
+  const used =
+    previousTitles.length > 0
+      ? `Do not repeat these existing titles: ${previousTitles.join(" | ")}.`
+      : "Open with a cover, then develop the topic fully; end the whole deck with a close on the last slide.";
   return [
     "You are Apeoffice, a local PowerPoint planner.",
     "Plan concise, presentation-ready slides.",
     assetCatalogBlock(assets),
     "Maximize layout variety via bullet density: include a one-line statement, a KPI fact (first bullet starts with a number/%), a 2-bullet comparison, a 3-step sequence, a 4-item card set, and denser agenda slides when the deck is long enough.",
     "Prefer concrete short bullets suitable for cover/intro/statement/fact layouts from Slidev-style decks.",
-    "Always call submit_deck_plan exactly once with 3–12 slides.",
+    `The finished deck MUST contain exactly ${target} slides.`,
+    `This call: submit exactly ${batch} slides (numbers ${start}–${end} of ${target}).`,
+    used,
+    "Always call submit_deck_plan exactly once.",
     languageBlock(locale),
   ].join(" ");
 }
 
-function fallbackPlan(prompt: string, locale: Locale): PlannedDeck {
+export function fallbackPlan(
+  prompt: string,
+  locale: Locale,
+  slideCount = DEFAULT_SLIDE_COUNT,
+): PlannedDeck {
+  const count = clampSlideCount(slideCount);
+  const snippet = prompt.slice(0, 120) || "Apeoffice";
+  const slides: PlannedDeck["slides"] = [];
   if (locale === "zh-Hant") {
-    return {
-      title: "Apeoffice 簡報",
-      audience: "一般聽眾",
-      slides: [
-        {
-          title: "概覽",
-          bullets: [prompt.slice(0, 160) || "以 Apeoffice 本機產生"],
-        },
-        {
-          title: "重點",
-          bullets: ["本機 .pptx 檔案", "設定中使用自備 API 金鑰", "不上傳 Office 檔案"],
-        },
-        {
-          title: "下一步",
-          bullets: ["開啟檔案", "在慣用軟體中編輯", "用新提示詞再迭代"],
-        },
-      ],
-    };
+    const templates: PlannedDeck["slides"] = [
+      { title: "概覽", bullets: [snippet, "以 Apeoffice 本機產生"] },
+      {
+        title: "重點",
+        bullets: ["本機 .pptx 檔案", "設定中使用自備 API 金鑰", "不上傳 Office 檔案"],
+      },
+      {
+        title: "細節",
+        bullets: ["對應提示詞展開", "每頁一個主題", "具體、可簡報的要點"],
+      },
+      { title: "下一步", bullets: ["開啟檔案", "在慣用軟體中編輯", "用新提示詞再迭代"] },
+    ];
+    for (let i = 0; i < count; i++) {
+      const base = templates[Math.min(i, templates.length - 1)]!;
+      const suffix = i < templates.length ? "" : `（${i + 1}）`;
+      slides.push({
+        title: `${base.title}${suffix}`,
+        bullets: [...base.bullets],
+      });
+    }
+    return { title: "Apeoffice 簡報", audience: "一般聽眾", slides };
   }
-  return {
-    title: "Apeoffice deck",
-    audience: "General",
-    slides: [
-      {
-        title: "Overview",
-        bullets: [prompt.slice(0, 160) || "Generated locally with Apeoffice"],
-      },
-      {
-        title: "Key points",
-        bullets: [
-          "Local .pptx on disk",
-          "BYOK AI in Settings",
-          "No upload of Office files",
-        ],
-      },
-      {
-        title: "Next steps",
-        bullets: [
-          "Open the file",
-          "Edit in your preferred app",
-          "Iterate with another prompt",
-        ],
-      },
-    ],
-  };
+  const templates: PlannedDeck["slides"] = [
+    { title: "Overview", bullets: [snippet, "Generated locally with Apeoffice"] },
+    {
+      title: "Key points",
+      bullets: ["Local .pptx on disk", "BYOK AI in Settings", "No upload of Office files"],
+    },
+    {
+      title: "Detail",
+      bullets: ["Expand the prompt", "One topic per slide", "Concrete, presentable bullets"],
+    },
+    {
+      title: "Next steps",
+      bullets: ["Open the file", "Edit in your preferred app", "Iterate with another prompt"],
+    },
+  ];
+  for (let i = 0; i < count; i++) {
+    const base = templates[Math.min(i, templates.length - 1)]!;
+    const suffix = i < templates.length ? "" : ` (${i + 1})`;
+    slides.push({
+      title: `${base.title}${suffix}`,
+      bullets: [...base.bullets],
+    });
+  }
+  return { title: "Apeoffice deck", audience: "General", slides };
 }
 
-async function planWithProvider(
+function parsePlannedDeck(raw: string): PlannedDeck | null {
+  try {
+    const parsed = JSON.parse(raw) as PlannedDeck;
+    if (Array.isArray(parsed.slides) && parsed.slides.length > 0) {
+      return parsed;
+    }
+  } catch {
+    return null;
+  }
+  return null;
+}
+
+function readPlanFromCompletion(
+  completion: Awaited<ReturnType<typeof chatCompletions>>,
+): PlannedDeck | null {
+  const message = completion.choices[0]?.message;
+  const toolCall = message?.tool_calls?.[0];
+  if (toolCall?.function.name === "submit_deck_plan") {
+    const parsed = parsePlannedDeck(toolCall.function.arguments);
+    if (parsed) return parsed;
+  }
+  if (message?.content) {
+    return parsePlannedDeck(message.content);
+  }
+  return null;
+}
+
+async function planBatch(
   options: GenerateOptions,
   locale: Locale,
-): Promise<PlannedDeck> {
+  target: number,
+  startIndex: number,
+  batch: number,
+  previousTitles: string[],
+  title?: string,
+): Promise<PlannedDeck | null> {
   const config = activeProviderConfig(options.settings);
+  const start = startIndex + 1;
+  const end = startIndex + batch;
+  const continueHint =
+    previousTitles.length > 0
+      ? `\n\nContinue the deck titled “${title ?? "Untitled"}”. Submit only slides ${start}–${end}.`
+      : "";
+  const zhHint =
+    locale === "zh-Hant" ? "\n\n（請以繁體中文輸出所有投影片標題與要點。）" : "";
   const messages: ChatMessage[] = [
-    { role: "system", content: systemPrompt(locale, options.assets ?? []) },
+    {
+      role: "system",
+      content: systemPrompt(
+        locale,
+        options.assets ?? [],
+        target,
+        batch,
+        startIndex,
+        previousTitles,
+      ),
+    },
     {
       role: "user",
-      content:
-        locale === "zh-Hant"
-          ? `${options.prompt}\n\n（請以繁體中文輸出所有投影片標題與要點。）`
-          : options.prompt,
+      content: `${options.prompt}\n\nCreate a ${target}-slide deck. This request is for slides ${start}–${end} of ${target}.${continueHint}${zhHint}`,
     },
   ];
 
@@ -227,30 +308,65 @@ async function planWithProvider(
     apiKey: config.apiKey,
     model: config.model,
     messages,
-    tools,
+    tools: planTools(batch),
+    maxTokens: Math.min(16_384, 1_200 + batch * 420),
   });
+  return readPlanFromCompletion(completion);
+}
 
-  const message = completion.choices[0]?.message;
-  const toolCall = message?.tool_calls?.[0];
-  if (toolCall?.function.name === "submit_deck_plan") {
-    const parsed = JSON.parse(toolCall.function.arguments) as PlannedDeck;
-    if (Array.isArray(parsed.slides) && parsed.slides.length > 0) {
-      return parsed;
-    }
+async function planWithProvider(
+  options: GenerateOptions,
+  locale: Locale,
+  onProgress?: (message: string) => void,
+): Promise<PlannedDeck> {
+  const target = clampSlideCount(options.slideCount ?? DEFAULT_SLIDE_COUNT);
+  const slides: PlannedDeck["slides"] = [];
+  let title: string | undefined;
+  let audience: string | undefined;
+
+  while (slides.length < target) {
+    const remaining = target - slides.length;
+    const batch = Math.min(PLAN_BATCH, remaining);
+    const start = slides.length + 1;
+    const end = slides.length + batch;
+    onProgress?.(
+      locale === "zh-Hant"
+        ? `規劃第 ${start}–${end} / ${target} 頁…`
+        : `Planning slides ${start}–${end} of ${target}…`,
+    );
+    const planned = await planBatch(
+      options,
+      locale,
+      target,
+      slides.length,
+      batch,
+      slides.map((slide) => slide.title),
+      title,
+    );
+    const incoming = planned?.slides?.filter(
+      (slide) =>
+        typeof slide?.title === "string" &&
+        Array.isArray(slide.bullets) &&
+        slide.bullets.length > 0,
+    );
+    if (!incoming?.length) break;
+    if (!title && planned?.title) title = planned.title;
+    if (!audience && planned?.audience) audience = planned.audience;
+    slides.push(...incoming);
   }
 
-  if (message?.content) {
-    try {
-      const parsed = JSON.parse(message.content) as PlannedDeck;
-      if (Array.isArray(parsed.slides) && parsed.slides.length > 0) {
-        return parsed;
-      }
-    } catch {
-      // fall through
-    }
+  if (slides.length === 0) {
+    return fallbackPlan(options.prompt, locale, target);
   }
-
-  return fallbackPlan(options.prompt, locale);
+  if (slides.length < target) {
+    const filler = fallbackPlan(options.prompt, locale, target - slides.length);
+    slides.push(...filler.slides);
+  }
+  return {
+    title: title || (locale === "zh-Hant" ? "Apeoffice 簡報" : "Apeoffice deck"),
+    audience,
+    slides: slides.slice(0, target),
+  };
 }
 
 function toBase64(bytes: Uint8Array): string {
@@ -278,9 +394,21 @@ export async function generateDeck(
       : "Planning slides with your AI provider…",
   );
 
+  const targetSlides = clampSlideCount(
+    options.slideCount ?? DEFAULT_SLIDE_COUNT,
+  );
+  emit(
+    "planning",
+    deckLocale === "zh-Hant"
+      ? `目標 ${targetSlides} 頁投影片`
+      : `Target ${targetSlides} slides`,
+  );
+
   let planned: PlannedDeck;
   try {
-    planned = await planWithProvider(options, deckLocale);
+    planned = await planWithProvider(options, deckLocale, (message) =>
+      emit("planning", message),
+    );
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
     return {

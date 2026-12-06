@@ -2,7 +2,11 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { generateDeck, toBase64 } from "@apeoffice/agent";
 import { openPptx } from "@apeoffice/pptx-core";
 import {
+  clampSlideCount,
+  DEFAULT_SLIDE_COUNT,
   hasApiKey,
+  MAX_SLIDE_COUNT,
+  MIN_SLIDE_COUNT,
   t,
   type AppSettings,
   type DeckStyleTokens,
@@ -30,6 +34,7 @@ export function App() {
   const [settings, setSettings] = useState<AppSettings>(() => loadSettings());
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [prompt, setPrompt] = useState("");
+  const [slideCount, setSlideCount] = useState(DEFAULT_SLIDE_COUNT);
   const [templateId, setTemplateId] = useState("auto");
   const [busy, setBusy] = useState(false);
   const [progress, setProgress] = useState<string[]>([]);
@@ -66,6 +71,7 @@ export function App() {
         prompt: prompt.trim(),
         settings,
         templateId,
+        slideCount: clampSlideCount(slideCount),
         assets: assets.map(({ previewUrl: _preview, ...asset }) => asset),
         artifactsDir,
         writePptx: async (fileName, bytes) => {
@@ -219,6 +225,31 @@ export function App() {
               value={templateId}
               onChange={setTemplateId}
             />
+
+            <label style={{ display: "grid", gap: "0.4rem", maxWidth: "12rem" }}>
+              <span style={{ fontWeight: 600 }}>{t(locale, "home.slideCount")}</span>
+              <input
+                className="field"
+                type="number"
+                min={MIN_SLIDE_COUNT}
+                max={MAX_SLIDE_COUNT}
+                value={slideCount}
+                aria-describedby="home-slide-count-hint"
+                onChange={(event) => {
+                  const next = Number(event.target.value);
+                  if (!Number.isFinite(next)) return;
+                  setSlideCount(
+                    Math.min(
+                      MAX_SLIDE_COUNT,
+                      Math.max(0, Math.round(next)),
+                    ),
+                  );
+                }}
+              />
+              <span id="home-slide-count-hint" style={{ color: "var(--muted)", fontSize: "0.9rem" }}>
+                {t(locale, "home.slideCountHint")}
+              </span>
+            </label>
 
             <label style={{ display: "grid", gap: "0.4rem" }}>
               <span style={{ fontWeight: 600 }}>{t(locale, "home.promptLabel")}</span>

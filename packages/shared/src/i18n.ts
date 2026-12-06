@@ -12,6 +12,8 @@ const en: Dict = {
   "home.title": "Create a presentation",
   "home.hint":
     "Describe the deck you want. Files stay on this device; only your AI provider receives the prompt.",
+  "home.slideCount": "Number of slides",
+  "home.slideCountHint": "3–80. The planner builds exactly this many pages.",
   "home.promptLabel": "Prompt",
   "home.promptPlaceholder":
     "e.g. 8-slide investor pitch for a local-first office suite… (use 繁體中文 for Traditional Chinese decks)",
@@ -88,6 +90,8 @@ const zhHant: Dict = {
   "home.title": "建立簡報",
   "home.hint":
     "描述你想要的簡報。檔案留在本機；只有你選擇的 AI 服務會收到提示詞。",
+  "home.slideCount": "投影片頁數",
+  "home.slideCountHint": "3–80 頁。規劃器會產生這個數量的投影片。",
   "home.promptLabel": "提示詞",
   "home.promptPlaceholder":
     "例如：用繁體中文做 8 頁本機優先辦公軟體投資人簡報…",

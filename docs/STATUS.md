@@ -9,7 +9,7 @@ Local package name remains `apeoffice`; GitHub repo is **Appoffice**.
 
 - Electron + React + Vite monorepo shell with Apehealth-style BYOK Settings (MiniMax default + custom OpenAI-compatible)
 - English + Traditional Chinese UI i18n; deck language follows Settings and/or 繁體 prompt cues
-- Prompt → MiniMax (or custom) plan → local colorful `.pptx` write (no Office file upload)
+- Prompt + slide count (3–80) → MiniMax (or custom) plan → local colorful `.pptx` write (no Office file upload)
 - Template picker: Auto + Presenton free explore (7) + MIT ppt-master style/look bank (32 themes, 72 gallery examples indexed from https://hugohe3.github.io/ppt-master-examples/) with category filters
 - 21 layout types (cover, intro, statement, fact, cards, timeline, comparison, …)
 - Structural audit + deterministic auto-fix before write

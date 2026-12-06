@@ -12,7 +12,7 @@
   "scripts": {
     "build": "tsc -p tsconfig.json --noEmit",
     "typecheck": "tsc -p tsconfig.json --noEmit",
-    "test": "node --import tsx --test src/settings-store.test.ts src/deck.test.ts src/templates.test.ts"
+    "test": "node --import tsx --test src/settings-store.test.ts src/deck.test.ts src/templates.test.ts src/slide-count.test.ts"
   },
   "devDependencies": {
     "tsx": "^4.20.5",
