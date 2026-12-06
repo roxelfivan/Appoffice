@@ -57,8 +57,18 @@ function jpegSize(bytes: Uint8Array): ImagePixelSize | undefined {
   return undefined;
 }
 
+export function asImageBytes(value: unknown): Uint8Array | undefined {
+  if (value instanceof Uint8Array) return value;
+  if (value instanceof ArrayBuffer) return new Uint8Array(value);
+  if (ArrayBuffer.isView(value)) {
+    const view = value as ArrayBufferView;
+    return new Uint8Array(view.buffer, view.byteOffset, view.byteLength);
+  }
+  return undefined;
+}
+
 export function readImagePixelSize(bytes: Uint8Array): ImagePixelSize | undefined {
-  return pngSize(bytes) ?? jpegSize(bytes);
+  return pngSize(asImageBytes(bytes) ?? bytes) ?? jpegSize(asImageBytes(bytes) ?? bytes);
 }
 
 /** Fit `img` inside `slot` without changing aspect ratio (letterbox). */
@@ -73,8 +83,16 @@ export function containBox(
   if (!imgW || !imgH || imgW <= 0 || imgH <= 0 || slotW <= 0 || slotH <= 0) {
     return [slotX, slotY, slotW, slotH];
   }
-  const scale = Math.min(slotW / imgW, slotH / imgH);
-  const w = imgW * scale;
-  const h = imgH * scale;
+  const slotAR = slotW / slotH;
+  const imgAR = imgW / imgH;
+  let w: number;
+  let h: number;
+  if (imgAR >= slotAR) {
+    w = slotW;
+    h = (slotW * imgH) / imgW;
+  } else {
+    h = slotH;
+    w = (slotH * imgW) / imgH;
+  }
   return [slotX + (slotW - w) / 2, slotY + (slotH - h) / 2, w, h];
 }
