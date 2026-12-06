@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { searchWebImages, toBase64 } from "@apeoffice/agent";
+import { googleImagesSearchUrl, toBase64 } from "@apeoffice/agent";
 import {
   createAssetId,
   imageExtensionForMime,
@@ -92,25 +92,7 @@ async function persistAsset(asset: DeckAsset): Promise<void> {
   );
 }
 
-function hostFetch(
-  input: RequestInfo | URL,
-  init?: RequestInit,
-): Promise<Response> {
-  if (!window.apeoffice?.fetchBytes) return fetch(input, init);
-  return window.apeoffice
-    .fetchBytes(String(input))
-    .then(({ base64, mime }) => {
-      const bytes = base64ToBytes(base64);
-      const copy = new Uint8Array(bytes.byteLength);
-      copy.set(bytes);
-      return new Response(copy.buffer, {
-        status: 200,
-        headers: { "Content-Type": mime },
-      });
-    });
-}
-
-export function AssetsPanel({ locale, settings, assets, onChange }: Props) {
+export function AssetsPanel({ locale, assets, onChange }: Props) {
   const [query, setQuery] = useState("");
   const [count, setCount] = useState(4);
   const [busy, setBusy] = useState(false);
@@ -172,13 +154,26 @@ export function AssetsPanel({ locale, settings, assets, onChange }: Props) {
     setError(null);
     setMessage(null);
     try {
-      const found = await searchWebImages({
-        query: query.trim(),
+      if (!window.apeoffice?.searchGoogleImages) {
+        window.open(googleImagesSearchUrl(query.trim()), "_blank", "noopener");
+        setError(t(locale, "assets.googleDesktop"));
+        return;
+      }
+      setMessage(t(locale, "assets.searching"));
+      const rows = await window.apeoffice.searchGoogleImages(
+        query.trim(),
         count,
-        settings,
-        fetchImpl: hostFetch,
-        onProgress: (line) => setMessage(line),
-      });
+      );
+      const found: DeckAsset[] = rows.map((row) => ({
+        id: createAssetId(),
+        source: "web",
+        name: row.name || query.trim(),
+        mime: row.mime,
+        bytes: base64ToBytes(row.base64),
+        caption: row.title || row.name,
+        attribution: "Google Images",
+        pageUrl: row.pageUrl,
+      }));
       if (found.length === 0) {
         setError(t(locale, "assets.error"));
         return;

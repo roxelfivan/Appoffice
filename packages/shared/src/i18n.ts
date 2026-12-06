@@ -56,7 +56,7 @@ const en: Dict = {
   "slides.of": "Slide {current} of {total}",
   "assets.title": "Deck assets",
   "assets.hint":
-    "Upload photos or find Creative Commons images. They stay on this device and are embedded in the generated .pptx.",
+    "Upload photos or find images on Google Images. Files stay on this device and are embedded in the generated .pptx.",
   "assets.upload": "Upload photos",
   "assets.drop": "Drop images here, or choose files.",
   "assets.searchLabel": "Find on the web",
@@ -64,13 +64,15 @@ const en: Dict = {
   "assets.searchCount": "Number of images",
   "assets.search": "Find images",
   "assets.searching": "Searching…",
-  "assets.empty": "No assets yet. Upload files or search Openverse.",
+  "assets.empty": "No assets yet. Upload files or search Google Images.",
   "assets.remove": "Remove",
   "assets.web": "Web",
   "assets.uploadBadge": "Upload",
   "assets.privacy":
-    "Web finds download Openverse CC results locally. Only your search text (and optional AI rewrite) leaves this device.",
-  "assets.error": "Could not add images.",
+    "Find images opens Google Images in this app (same as a normal Google search), then downloads the photos locally into the deck.",
+  "assets.error": "Could not add images from Google Images.",
+  "assets.googleDesktop":
+    "Google Images runs in the desktop app. A Google Images tab was opened — save photos there, then upload them here.",
   "assets.found": "Added {count} image(s).",
   "assets.countHint": "1–12",
 };
@@ -128,7 +130,7 @@ const zhHant: Dict = {
   "slides.of": "第 {current} / {total} 頁",
   "assets.title": "簡報素材",
   "assets.hint":
-    "上傳照片或搜尋創用 CC 圖片。檔案留在本機，產生簡報時會嵌入 .pptx。",
+    "上傳照片，或用 Google 圖片搜尋。檔案留在本機，產生簡報時會嵌入 .pptx。",
   "assets.upload": "上傳照片",
   "assets.drop": "將圖片拖放到這裡，或選擇檔案。",
   "assets.searchLabel": "從網路上尋找",
@@ -136,13 +138,15 @@ const zhHant: Dict = {
   "assets.searchCount": "圖片數量",
   "assets.search": "尋找圖片",
   "assets.searching": "搜尋中…",
-  "assets.empty": "尚無素材。請上傳檔案或搜尋 Openverse。",
+  "assets.empty": "尚無素材。請上傳檔案或搜尋 Google 圖片。",
   "assets.remove": "移除",
   "assets.web": "網路",
   "assets.uploadBadge": "上傳",
   "assets.privacy":
-    "網路搜尋會把 Openverse 創用 CC 結果下載到本機。只有搜尋文字（以及可選的 AI 改寫）會離開此裝置。",
-  "assets.error": "無法加入圖片。",
+    "「尋找圖片」會在本應用程式中開啟 Google 圖片（與一般 Google 搜尋相同），再把照片下載到本機並嵌入簡報。",
+  "assets.error": "無法從 Google 圖片加入圖片。",
+  "assets.googleDesktop":
+    "Google 圖片搜尋需在桌面版應用程式中執行。已開啟 Google 圖片分頁，請在該處儲存照片後再上傳到這裡。",
   "assets.found": "已加入 {count} 張圖片。",
   "assets.countHint": "1–12",
 };
