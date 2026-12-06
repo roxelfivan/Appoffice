@@ -13,6 +13,7 @@
 - Body slides stay on readable layouts (content/agenda/cards); photos no longer turn half the deck into split_media
 - Slide shapes: text lives inside filled cards/rows, overflow is clipped, and rows/cards scale to the 16:9 body so wording is not hidden under the next shape
 - Library photos: leftover Assets images spread across body slides (side photo, same layout) instead of only cover/closing
+- Photos keep their original aspect ratio when fitted into a slide slot (no stretch)
 
 ## 0.0.3 — 2026-12-06
 

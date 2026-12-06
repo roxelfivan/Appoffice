@@ -126,12 +126,43 @@ test("buildMinimalPptx embeds a user photo on a content slide", async () => {
   assert.equal(media.length, 11);
   const slide3 = await zip.file("ppt/slides/slide3.xml")?.async("string");
   assert.ok(slide3?.includes("<p:pic>"));
+  assert.ok(slide3?.includes('noChangeAspect="1"'));
   const boxes = xfrmBoxes(slide3 ?? "").filter((box) => box.w > 0 || box.h > 0);
   for (const box of boxes) {
     assert.ok(box.x >= 0 && box.y >= 0);
     assert.ok(box.x + box.w <= SLIDE_W);
     assert.ok(box.y + box.h <= SLIDE_H);
   }
+});
+
+test("user photos keep their pixel aspect ratio inside the slot", async () => {
+  const widePng = Uint8Array.of(
+    0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a,
+    0x00, 0x00, 0x00, 0x0d, 0x49, 0x48, 0x44, 0x52,
+    0x00, 0x00, 0x01, 0x90, 0x00, 0x00, 0x00, 0xc8,
+  );
+  const bytes = await buildMinimalPptx(
+    [
+      {
+        title: "Photo page",
+        layoutId: "content",
+        bullets: ["Keep ratio"],
+        image: { fileName: "wide.png", mime: "image/png", bytes: widePng },
+      },
+    ],
+    { illustrations: false },
+  );
+  const zip = await JSZip.loadAsync(bytes);
+  const xml = await zip.file("ppt/slides/slide1.xml")?.async("string");
+  const pic = xml?.split("<p:pic>")[1] ?? "";
+  const off = /<a:off x="(-?\d+)" y="(-?\d+)"\/>\s*<a:ext cx="(-?\d+)" cy="(-?\d+)"\/>/.exec(
+    pic,
+  );
+  assert.ok(off);
+  const w = Number(off![3]);
+  const h = Number(off![4]);
+  assert.ok(h > 0);
+  assert.ok(Math.abs(w / h - 2) < 0.02);
 });
 
 function namedBoxes(

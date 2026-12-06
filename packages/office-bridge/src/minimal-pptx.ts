@@ -8,6 +8,7 @@ import {
   type DeckThemeId,
   type SlideLayoutId,
 } from "@apeoffice/shared";
+import { containBox, readImagePixelSize } from "./image-size.js";
 import {
   createIllustrationPng,
   type IllustrationMotif,
@@ -140,7 +141,12 @@ function textRight(hasPhoto: boolean): number {
   return hasPhoto ? PHOTO_COL_X - GUTTER : SLIDE_W - MARGIN;
 }
 
-function sidePhotoShapes(id: () => number, enabled: boolean): string[] {
+function sidePhotoShapes(
+  id: () => number,
+  enabled: boolean,
+  imgW?: number,
+  imgH?: number,
+): string[] {
   if (!enabled) return [];
   return [
     pictureShape(
@@ -151,6 +157,8 @@ function sidePhotoShapes(id: () => number, enabled: boolean): string[] {
       BODY_Y,
       SLIDE_W - PHOTO_COL_X - MARGIN,
       BODY_H,
+      imgW,
+      imgH,
     ),
   ];
 }
@@ -348,11 +356,14 @@ function pictureShape(
   y: number,
   w: number,
   h: number,
+  imgW?: number,
+  imgH?: number,
 ): string {
+  const [fx, fy, fw, fh] = containBox(x, y, w, h, imgW, imgH);
   return `<p:pic>
     <p:nvPicPr>
       <p:cNvPr id="${id}" name="${escapeXml(name)}"/>
-      <p:cNvPicPr><a:picLocks noChangeAspect="0"/></p:cNvPicPr>
+      <p:cNvPicPr><a:picLocks noChangeAspect="1"/></p:cNvPicPr>
       <p:nvPr/>
     </p:nvPicPr>
     <p:blipFill>
@@ -360,7 +371,7 @@ function pictureShape(
       <a:stretch><a:fillRect/></a:stretch>
     </p:blipFill>
     <p:spPr>
-      ${shapeOff(x, y, w, h)}
+      ${shapeOff(fx, fy, fw, fh)}
       <a:prstGeom prst="rect"><a:avLst/></a:prstGeom>
     </p:spPr>
   </p:pic>`;
@@ -574,6 +585,9 @@ function slideXml(
   const id = () => nextId++;
   const accentAt = (i: number) => accents[i % accents.length] ?? theme.primary;
   const userImage = Boolean(slide.image) && layoutSupportsUserImage(layout);
+  const photoPx = userImage && slide.image ? readImagePixelSize(slide.image.bytes) : undefined;
+  const photoW = photoPx?.width;
+  const photoH = photoPx?.height;
   const imageMotif =
     !userImage && withImage && layoutSupportsUserImage(layout)
       ? motifForLayout(layout)
@@ -594,7 +608,7 @@ function slideXml(
       const mediaH = 4572000;
       return finish(theme.primary, [
         ...(showPicture
-          ? [pictureShape(id(), "Illustration", "rId2", mediaX, MARGIN, mediaW, mediaH)]
+          ? [pictureShape(id(), "Illustration", "rId2", mediaX, MARGIN, mediaW, mediaH, photoW, photoH)]
           : [
               rectShape(
                 id(),
@@ -643,6 +657,8 @@ function slideXml(
                 BODY_Y,
                 3200400,
                 4114800,
+                photoW,
+                photoH,
               ),
             ]
           : []),
@@ -714,7 +730,7 @@ function slideXml(
           centeredPara(slide.title, 1600, theme.muted, font),
           "ctr",
         ),
-        ...sidePhotoShapes(id, sidePhoto),
+        ...sidePhotoShapes(id, sidePhoto, photoW, photoH),
       ]);
     }
     case "fact": {
@@ -756,7 +772,7 @@ function slideXml(
               ),
             ]
           : []),
-        ...sidePhotoShapes(id, sidePhoto),
+        ...sidePhotoShapes(id, sidePhoto, photoW, photoH),
       ]);
     }
     case "title": {
@@ -799,7 +815,7 @@ function slideXml(
           914400,
           bodyPara(subtitle, 2000, theme.muted, font),
         ),
-        ...sidePhotoShapes(id, sidePhoto),
+        ...sidePhotoShapes(id, sidePhoto, photoW, photoH),
       ]);
     }
     case "title_split": {
@@ -870,7 +886,7 @@ function slideXml(
               ),
             ]
           : []),
-        ...sidePhotoShapes(id, sidePhoto),
+        ...sidePhotoShapes(id, sidePhoto, photoW, photoH),
       ]);
     }
     case "big_number": {
@@ -940,7 +956,7 @@ function slideXml(
           685800,
           bodyPara(slide.title, 1800, theme.muted, font),
         ),
-        ...sidePhotoShapes(id, sidePhoto),
+        ...sidePhotoShapes(id, sidePhoto, photoW, photoH),
       ]);
     }
     case "two_column": {
@@ -976,7 +992,7 @@ function slideXml(
             { fill: theme.surface, prst: "roundRect" },
           ),
         ),
-        ...sidePhotoShapes(id, sidePhoto),
+        ...sidePhotoShapes(id, sidePhoto, photoW, photoH),
       ]);
     }
     case "comparison": {
@@ -1144,7 +1160,7 @@ function slideXml(
           ),
         );
       });
-      shapes.push(...sidePhotoShapes(id, sidePhoto));
+      shapes.push(...sidePhotoShapes(id, sidePhoto, photoW, photoH));
       return finish(theme.background, shapes);
     }
     case "mosaic": {
@@ -1215,7 +1231,7 @@ function slideXml(
           ),
         );
       });
-      shapes.push(...sidePhotoShapes(id, sidePhoto));
+      shapes.push(...sidePhotoShapes(id, sidePhoto, photoW, photoH));
       return finish(theme.background, shapes);
     }
     case "checklist": {
@@ -1257,7 +1273,7 @@ function slideXml(
           ),
         );
       });
-      shapes.push(...sidePhotoShapes(id, sidePhoto));
+      shapes.push(...sidePhotoShapes(id, sidePhoto, photoW, photoH));
       return finish(theme.background, shapes);
     }
     case "banner": {
@@ -1318,7 +1334,7 @@ function slideXml(
           titlePara(slide.title, 2800, theme.text, font),
         ),
         ...(showPicture
-          ? [pictureShape(id(), "Illustration", "rId2", mediaX, 0, mediaW, SLIDE_H)]
+          ? [pictureShape(id(), "Illustration", "rId2", mediaX, 0, mediaW, SLIDE_H, photoW, photoH)]
           : [
               rectShape(id(), "Media", mediaX, 0, mediaW, SLIDE_H, theme.primary),
               rectShape(
@@ -1370,6 +1386,8 @@ function slideXml(
                 (heroH - pic) / 2,
                 pic,
                 pic,
+                photoW,
+                photoH,
               ),
             ]
           : [
@@ -1456,7 +1474,7 @@ function slideXml(
           "t",
           { fill: theme.surface, prst: "roundRect" },
         ),
-        ...sidePhotoShapes(id, sidePhoto),
+        ...sidePhotoShapes(id, sidePhoto, photoW, photoH),
       ]);
     }
   }
