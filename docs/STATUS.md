@@ -1,16 +1,16 @@
-# Appoffice / Apeoffice MVP status — v0.0.2
+# Appoffice / Apeoffice MVP status — v0.0.3
 
 Published: 2026-12-06  
 Repository: https://github.com/roxelfivan/Appoffice
 
 Local package name remains `apeoffice`; GitHub repo is **Appoffice**.
 
-## What works in v0.0.2
+## What works in v0.0.3
 
 - Electron + React + Vite monorepo shell with Apehealth-style BYOK Settings (MiniMax default + custom OpenAI-compatible)
 - English + Traditional Chinese UI i18n; deck language follows Settings and/or 繁體 prompt cues
 - Prompt → MiniMax (or custom) plan → local colorful `.pptx` write (no Office file upload)
-- Template picker: Auto + Presenton free explore templates (Dynamic, Executive, Momentum, General, Modern, Standard, Swift)
+- Template picker: Auto + Presenton free explore (7) + MIT ppt-master style/look bank (32 themes, 72 gallery examples indexed from https://hugohe3.github.io/ppt-master-examples/) with category filters
 - 21 layout types (cover, intro, statement, fact, cards, timeline, comparison, …)
 - Structural audit + deterministic auto-fix before write
 - Free local geometric PNG illustrations embedded in selected layouts
@@ -21,7 +21,7 @@ Local package name remains `apeoffice`; GitHub repo is **Appoffice**.
 
 See [PLAN.md](./PLAN.md). The original Cursor plan marked phases complete early; honest MVP gaps:
 
-| Phase | Intent | v0.0.2 |
+| Phase | Intent | v0.0.3 |
 | --- | --- | --- |
 | 0 Scaffold + BYOK | Monorepo, Settings, tokens | Done |
 | 1 OfficeCLI bridge | Full path API tools | Partial — optional OfficeCLI; primary path is minimal OOXML builder |

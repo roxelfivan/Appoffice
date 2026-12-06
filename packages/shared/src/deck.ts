@@ -1,5 +1,11 @@
 /** Shared generation contracts for the local PPT pipeline. */
 
+import type { DeckStyleTokens } from "./deck-tokens.js";
+import { PPT_MASTER_EXAMPLES, PPT_MASTER_STYLE_MAP } from "./ppt-master-examples.js";
+import { PPT_MASTER_THEMES } from "./ppt-master-themes.js";
+
+export type { DeckStyleTokens } from "./deck-tokens.js";
+
 /**
  * Layout intents inspired by free OSS slide systems:
  * - Slidev: cover / intro / section / fact / statement / quote
@@ -84,30 +90,14 @@ function pickPreferringFresh(
   return source[salt % source.length]!;
 }
 
-export type DeckStyleTokens = {
-  name: string;
-  primary: string;
-  secondary: string;
-  accent: string;
-  background: string;
-  surface: string;
-  text: string;
-  textOnAccent: string;
-  muted: string;
-  /** Presenton-style structural stroke / hairline. */
-  stroke: string;
-  accents: string[];
-  fontFamily: string;
-  tone: "light" | "dark";
-};
-
 /**
  * Free theme palettes adapted from OSS defaults (no trademarked brand kits):
  * - Presenton Apache-2.0 explore templates (https://presenton.ai/explore)
  * - Presenton DEFAULT_TEMPLATE_THEME / graph ramps
- * - Slidev MIT + ppt-master MIT fallbacks (legacy ids kept for fixtures)
+ * - Slidev MIT + ppt-master MIT style/gallery palettes
+ *   https://hugohe3.github.io/ppt-master-examples/
  */
-export const DECK_THEMES = {
+const BASE_DECK_THEMES = {
   warm: {
     name: "Warm Gold",
     primary: "D89612",
@@ -417,6 +407,11 @@ export const DECK_THEMES = {
   },
 } as const satisfies Record<string, DeckStyleTokens>;
 
+export const DECK_THEMES = {
+  ...BASE_DECK_THEMES,
+  ...PPT_MASTER_THEMES,
+} as const satisfies Record<string, DeckStyleTokens>;
+
 export type DeckThemeId = keyof typeof DECK_THEMES;
 
 export function isDeckThemeId(value: unknown): value is DeckThemeId {
@@ -457,39 +452,61 @@ export function assignSlideLayouts(
   });
 }
 
-/** Pick a free Presenton-explore theme from prompt keywords; default General. */
-export function pickDeckTheme(prompt: string): DeckThemeId {
+/** Match ppt-master gallery style names / example tags before Presenton defaults. */
+function pickPptMasterTheme(prompt: string): DeckThemeId | null {
   const lower = prompt.toLowerCase();
-  if (/(executive|board|leadership|consult|strategy|mbb)/.test(lower)) {
-    return "executive";
+  for (const entry of PPT_MASTER_STYLE_MAP) {
+    if (entry.keys.some((key) => lower.includes(key.toLowerCase()))) {
+      if (isDeckThemeId(entry.themeId)) return entry.themeId;
+    }
   }
+  for (const example of PPT_MASTER_EXAMPLES) {
+    const hay = `${example.styleName} ${example.tags.join(" ")} ${example.title}`.toLowerCase();
+    const hits = example.tags.filter((tag) => lower.includes(tag.toLowerCase()));
+    if (hits.length >= 2 || (example.styleName && lower.includes(example.styleName.toLowerCase()))) {
+      // map by styleName via style map again
+      for (const entry of PPT_MASTER_STYLE_MAP) {
+        if (entry.keys.some((key) => hay.includes(key.toLowerCase()))) {
+          if (isDeckThemeId(entry.themeId)) return entry.themeId;
+        }
+      }
+    }
+  }
+  return null;
+}
+
+/** Pick a free theme from prompt keywords; prefers ppt-master, then Presenton. */
+export function pickDeckTheme(prompt: string): DeckThemeId {
+  const fromMaster = pickPptMasterTheme(prompt);
+  if (fromMaster) return fromMaster;
+
+  const lower = prompt.toLowerCase();
+  if (/(executive|board|leadership)/.test(lower)) return "executive";
+  if (/(consult|strategy|mbb)/.test(lower)) return "pm_mbb";
   if (/(momentum|quarterly|performance|roadmap|sales\b)/.test(lower)) {
     return "momentum";
   }
-  if (/(dynamic|cinematic|vision|keynote|campaign|story|narrative)/.test(lower)) {
-    return "dynamic";
+  if (/(dynamic|cinematic|vision)/.test(lower)) return "dynamic";
+  if (/(keynote|campaign|story|narrative)/.test(lower)) return "pm_narrative";
+  if (/(modern|startup|agency|brand\b|saas|cloud)/.test(lower)) return "modern";
+  if (/(product|launch)/.test(lower)) return "pm_product";
+  if (/(swift|standup|fast|concise)/.test(lower)) return "swift";
+  if (/(investor|fundraising|seed\b|pitch)/.test(lower)) return "pm_investor";
+  if (/(postmortem|incident|blameless)/.test(lower)) return "pm_postmortem";
+  if (/(duty|manual|safety|ops)/.test(lower)) return "pm_duty";
+  if (/(technical|architect|infra|schema|deep.?dive|api\b|blueprint)/.test(lower)) {
+    return "pm_technical";
   }
-  if (/(modern|startup|product|agency|brand\b|saas|cloud|ai\b)/.test(lower)) {
-    return "modern";
-  }
-  if (/(swift|pitch|standup|launch|fast|concise)/.test(lower)) {
-    return "swift";
-  }
+  if (/(swiss|minimal)/.test(lower)) return "pm_swiss";
+  if (/(memphis|pop\b)/.test(lower)) return "pm_memphis";
+  if (/(chalkboard|classroom)/.test(lower)) return "pm_chalk";
   if (/(standard|report|business|corporate|company)/.test(lower)) {
     return "standard";
   }
-  if (/(general|classroom|team|simple|everyday|multipurpose)/.test(lower)) {
-    return "general";
-  }
-  if (/(technical|architect|infra|schema|deep.?dive|api\b)/.test(lower)) {
-    return "technical";
-  }
-  if (/(signal|ops|manual|safety|incident|dark.?mode)/.test(lower)) {
-    return "signal";
-  }
-  if (/(seriph|editorial|slidev|cyan|developer)/.test(lower)) return "seriph";
+  if (/(general|team|simple|everyday|multipurpose)/.test(lower)) return "general";
+  if (/(seriph|slidev|cyan|developer)/.test(lower)) return "seriph";
   if (/(mint|teal|calm|wellness)/.test(lower)) return "mint";
-  if (/(rose|pink|creative)/.test(lower)) return "rose";
+  if (/(rose|pink|creative)/.test(lower)) return "pm_creative";
   if (/(edge|yellow|bright|attention)/.test(lower)) return "edge";
   if (/(forest|green|sustain|eco|health|nature)/.test(lower)) return "forest";
   if (/(sunset|warm|orange|energy|bold)/.test(lower)) return "sunset";

@@ -7,9 +7,13 @@ logos, or paid assets were copied.
 
 1) ppt-master (MIT)
    https://github.com/hugohe3/ppt-master
-   Used: style fallback color roles (consulting / technical / duty-manual
-   schemes), Brand vs Style vs Layout separation concepts, sparse keynote
-   vs dense report composition guidance.
+   https://hugohe3.github.io/ppt-master-examples/
+   Used: style workspace fallback color schemes (mbb-consulting,
+   technical-deepdive, duty-manual, operating-review, incident-postmortem,
+   …), visual-style catalog looks (swiss-minimal, memphis, chalkboard, …),
+   and the public examples gallery index (72 decks) for Auto keyword matching
+   and the template example bank. No trademarked firm brand kits or paid
+   assets were copied.
 
 2) Slidev (MIT)
    https://github.com/slidevjs/slidev

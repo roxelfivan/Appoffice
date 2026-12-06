@@ -19,7 +19,8 @@ const en: Dict = {
   "home.openSettings": "Open Settings",
   "home.templates": "Templates",
   "home.templatesHint":
-    "Free Presenton explore templates (Dynamic, Executive, Momentum, General, Modern, Standard, Swift).",
+    "Free Presenton explore + MIT ppt-master styles/looks from the examples gallery.",
+  "home.templateCategories": "Template categories",
   "home.templateFree": "Free",
   "home.progress": "Progress",
   "home.output": "Output",
@@ -72,7 +73,8 @@ const zhHant: Dict = {
   "home.openSettings": "開啟設定",
   "home.templates": "範本",
   "home.templatesHint":
-    "免費 Presenton explore 範本（Dynamic、Executive、Momentum、General、Modern、Standard、Swift）。",
+    "免費 Presenton explore＋MIT ppt-master 方法／視覺（examples 圖庫）。",
+  "home.templateCategories": "範本分類",
   "home.templateFree": "免費",
   "home.progress": "進度",
   "home.output": "輸出",

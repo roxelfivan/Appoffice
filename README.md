@@ -1,4 +1,4 @@
-# Appoffice (apeoffice) — v0.0.2
+# Appoffice (apeoffice) — v0.0.3
 
 Local-first PowerPoint generator. Create real `.pptx` files on your machine, with optional AI planning powered by **your own API key** (MiniMax or any OpenAI-compatible endpoint).
 
@@ -33,7 +33,7 @@ npm run dev
 
 ## Docs
 
-- [MVP status](docs/STATUS.md) — what ships in v0.0.2 vs plan gaps
+- [MVP status](docs/STATUS.md) — what ships in v0.0.3 vs plan gaps
 - [Plan](docs/PLAN.md) — original phased build plan
 - [NOTICE](NOTICE) — free OSS theme/layout attributions (Slidev, Presenton, ppt-master, …)
 - [CHANGELOG](CHANGELOG.md)

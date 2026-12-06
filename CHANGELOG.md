@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.0.3 — 2026-12-06
+
+- Enriched template/theme bank with MIT ppt-master styles and looks from the examples gallery
+- Indexed 72 gallery examples for Auto keyword matching
+- Category filters in the template picker (Presenton / ppt-master Styles / Looks / Business / …)
+- NOTICE updated for ppt-master examples attribution
+
 ## 0.0.2 — 2026-12-06
 
 - Template picker offers Presenton’s free explore set only: Dynamic, Executive, Momentum, General, Modern, Standard, Swift (+ Auto)

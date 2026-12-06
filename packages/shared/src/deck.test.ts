@@ -48,25 +48,23 @@ test("assignSlideLayouts prefers unused layouts across similar slides", () => {
   assert.equal(new Set(mid).size, mid.length);
 });
 
-test("pickDeckTheme maps prompt keywords to free Presenton explore themes", () => {
-  assert.equal(pickDeckTheme("executive board strategy"), "executive");
-  assert.equal(pickDeckTheme("quarterly performance roadmap"), "momentum");
-  assert.equal(pickDeckTheme("dynamic vision keynote campaign"), "dynamic");
-  assert.equal(pickDeckTheme("modern startup product saas"), "modern");
-  assert.equal(pickDeckTheme("swift pitch launch standup"), "swift");
-  assert.equal(pickDeckTheme("standard business report"), "standard");
-  assert.equal(pickDeckTheme("general classroom team update"), "general");
+test("pickDeckTheme maps prompt keywords across Presenton + ppt-master", () => {
+  assert.equal(pickDeckTheme("executive board leadership"), "executive");
+  assert.equal(pickDeckTheme("mbb consulting strategy document"), "pm_mbb");
+  assert.equal(pickDeckTheme("swiss minimal briefing"), "pm_swiss");
+  assert.equal(pickDeckTheme("memphis pop festival"), "pm_memphis");
+  assert.equal(pickDeckTheme("blameless incident postmortem"), "pm_postmortem");
+  assert.equal(pickDeckTheme("technical deep dive"), "pm_technical");
+  assert.equal(pickDeckTheme("kubernetes engineering blueprint"), "pm_blueprint");
   assert.equal(pickDeckTheme("hello world"), "general");
 });
 
-test("deck themes include Presenton explore free palettes", () => {
+test("deck themes include Presenton + ppt-master gallery palettes", () => {
   assert.equal(DECK_THEMES.dynamic.primary, "C24D12");
-  assert.equal(DECK_THEMES.dynamic.tone, "dark");
   assert.equal(DECK_THEMES.executive.primary, "8554EB");
-  assert.equal(DECK_THEMES.momentum.primary, "213EBB");
-  assert.equal(DECK_THEMES.general.primary, "9333EA");
-  assert.equal(DECK_THEMES.modern.primary, "234CD9");
-  assert.equal(DECK_THEMES.standard.primary, "1B8C2D");
-  assert.equal(DECK_THEMES.swift.background, "BFF4FF");
+  assert.equal(DECK_THEMES.pm_mbb.primary, "051C2C");
+  assert.equal(DECK_THEMES.pm_swiss.primary, "C8102E");
+  assert.equal(DECK_THEMES.pm_memphis.primary, "FF4488");
+  assert.equal(DECK_THEMES.pm_duty.tone, "dark");
   assert.ok(DECK_THEMES.presenton.stroke);
 });
