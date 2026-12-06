@@ -5,6 +5,7 @@
 - Generate / Assets tabs in the shell
 - Upload photos or search Google Images (desktop Chromium window) for a chosen number of images
 - Generation embeds those local bytes in the `.pptx` (JPEG/PNG) and shows them in the slide preview
+- Generate tab: number of slides control (3–80); planner no longer caps decks at 12 pages
 
 ## 0.0.3 — 2026-12-06
 

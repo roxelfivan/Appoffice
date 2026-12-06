@@ -34,6 +34,7 @@ export async function chatCompletions(options: {
   messages: ChatMessage[];
   tools?: ChatTool[];
   temperature?: number;
+  maxTokens?: number;
 }): Promise<ChatCompletionResponse> {
   const base = options.endpoint.replace(/\/$/, "");
   const url = `${base}/chat/completions`;
@@ -48,6 +49,7 @@ export async function chatCompletions(options: {
       messages: options.messages,
       tools: options.tools,
       temperature: options.temperature ?? 0.4,
+      max_tokens: options.maxTokens ?? 8192,
     }),
   });
 

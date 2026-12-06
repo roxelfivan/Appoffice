@@ -20,8 +20,9 @@ npm run dev
 1. Open **Settings**, paste a MiniMax key from [platform.minimax.io](https://platform.minimax.io)
 2. Pick a **template** (or Auto)
 3. Optional: open the **Assets** tab to upload photos or search Google Images for a number of images (desktop app)
-4. Enter a prompt (use 繁體中文 / set Language to 繁體中文 for Traditional Chinese decks)
-5. **Generate deck** — library images are placed on cover / split-media slides automatically
+4. Set **Number of slides** (3–80; this is the page count, not a hint in the prompt)
+5. Enter a prompt (use 繁體中文 / set Language to 繁體中文 for Traditional Chinese decks)
+6. **Generate deck** — library images are placed on cover / split-media slides automatically
 
 ## Scripts
 
