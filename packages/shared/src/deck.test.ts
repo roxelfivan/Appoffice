@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import {
+  assignAssetsToSlides,
   assignSlideLayouts,
   DECK_THEMES,
   pickDeckTheme,
@@ -57,6 +58,62 @@ test("pickDeckTheme maps prompt keywords across Presenton + ppt-master", () => {
   assert.equal(pickDeckTheme("technical deep dive"), "pm_technical");
   assert.equal(pickDeckTheme("kubernetes engineering blueprint"), "pm_blueprint");
   assert.equal(pickDeckTheme("hello world"), "general");
+});
+
+test("assignAssetsToSlides fills cover then split_media", () => {
+  const slides = [
+    { id: "s1", title: "Welcome", layoutId: "cover" as const, bullets: ["Hi"] },
+    {
+      id: "s2",
+      title: "Focus",
+      layoutId: "content" as const,
+      bullets: ["One", "Two"],
+    },
+    { id: "s3", title: "Thanks", layoutId: "closing" as const, bullets: ["Bye"] },
+  ];
+  const bound = assignAssetsToSlides(slides, [{ id: "a1" }, { id: "a2" }]);
+  assert.equal(bound[0]?.imageAssetId, "a1");
+  assert.equal(bound[0]?.layoutId, "cover");
+  assert.equal(bound[2]?.imageAssetId, "a2");
+  assert.equal(bound[2]?.layoutId, "closing");
+});
+
+test("assignAssetsToSlides coerces leftover slides to split_media", () => {
+  const slides = [
+    { id: "s1", title: "A", layoutId: "title" as const, bullets: ["x"] },
+    { id: "s2", title: "B", layoutId: "content" as const, bullets: ["y"] },
+    { id: "s3", title: "C", layoutId: "closing" as const, bullets: ["z"] },
+  ];
+  const bound = assignAssetsToSlides(slides, [
+    { id: "photo-1" },
+    { id: "photo-2" },
+  ]);
+  assert.equal(bound[2]?.imageAssetId, "photo-1");
+  assert.equal(bound[2]?.layoutId, "closing");
+  assert.equal(bound[0]?.imageAssetId, "photo-2");
+  assert.equal(bound[0]?.layoutId, "split_media");
+});
+
+test("assignAssetsToSlides keeps planner ids and drops unknown ones", () => {
+  const slides = [
+    {
+      id: "s1",
+      title: "A",
+      layoutId: "cards" as const,
+      bullets: ["w", "x", "y", "z"],
+      imageAssetId: "keep",
+    },
+    {
+      id: "s2",
+      title: "B",
+      layoutId: "content" as const,
+      imageAssetId: "ghost",
+    },
+  ];
+  const bound = assignAssetsToSlides(slides, [{ id: "keep" }]);
+  assert.equal(bound[0]?.imageAssetId, "keep");
+  assert.equal(bound[0]?.layoutId, "split_media");
+  assert.equal(bound[1]?.imageAssetId, undefined);
 });
 
 test("deck themes include Presenton + ppt-master gallery palettes", () => {

@@ -537,6 +537,115 @@ export type SlideShapeSpec = {
   fill?: string;
 };
 
+export type DeckAssetSource = "upload" | "web";
+
+/** Local image used when generating a deck (bytes stay on-device). */
+export type DeckAsset = {
+  id: string;
+  source: DeckAssetSource;
+  name: string;
+  mime: string;
+  bytes: Uint8Array;
+  width?: number;
+  height?: number;
+  caption?: string;
+  attribution?: string;
+  license?: string;
+  pageUrl?: string;
+};
+
+/** Layouts that can embed a user or web photo instead of geometric art. */
+export const USER_IMAGE_LAYOUTS = [
+  "cover",
+  "intro",
+  "split_media",
+  "closing",
+] as const satisfies readonly SlideLayoutId[];
+
+export function layoutSupportsUserImage(
+  layout: SlideLayoutId | undefined,
+): boolean {
+  return (
+    layout === "cover" ||
+    layout === "intro" ||
+    layout === "split_media" ||
+    layout === "closing"
+  );
+}
+
+export function createAssetId(): string {
+  return `asset_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 8)}`;
+}
+
+/**
+ * Bind library images to slides. Planner-assigned ids win; leftovers fill
+ * cover → split_media → intro → closing, then extra split_media pages.
+ */
+export function assignAssetsToSlides(
+  slides: SlideSpec[],
+  assets: Array<Pick<DeckAsset, "id">>,
+): SlideSpec[] {
+  const validIds = new Set(assets.map((asset) => asset.id));
+  const next: SlideSpec[] = slides.map((slide) => {
+    const imageAssetId =
+      slide.imageAssetId && validIds.has(slide.imageAssetId)
+        ? slide.imageAssetId
+        : undefined;
+    if (!imageAssetId) {
+      const copy = { ...slide };
+      delete copy.imageAssetId;
+      return copy;
+    }
+    if (!layoutSupportsUserImage(slide.layoutId)) {
+      return { ...slide, imageAssetId, layoutId: "split_media" };
+    }
+    return { ...slide, imageAssetId };
+  });
+
+  const used = new Set(
+    next
+      .map((slide) => slide.imageAssetId)
+      .filter((id): id is string => Boolean(id)),
+  );
+  const remaining = assets
+    .map((asset) => asset.id)
+    .filter((id) => !used.has(id));
+
+  const preferred: SlideLayoutId[] = [
+    "cover",
+    "split_media",
+    "intro",
+    "closing",
+  ];
+  for (const layout of preferred) {
+    if (remaining.length === 0) break;
+    const index = next.findIndex(
+      (slide) => slide.layoutId === layout && !slide.imageAssetId,
+    );
+    if (index >= 0) {
+      next[index] = { ...next[index]!, imageAssetId: remaining.shift() };
+    }
+  }
+
+  for (let i = 0; i < next.length && remaining.length > 0; i++) {
+    if (next[i]!.imageAssetId) continue;
+    const layout = next[i]!.layoutId;
+    next[i] = {
+      ...next[i]!,
+      layoutId: layoutSupportsUserImage(layout) ? layout : "split_media",
+      imageAssetId: remaining.shift(),
+    };
+  }
+
+  return next;
+}
+
+export function imageExtensionForMime(mime: string): "png" | "jpeg" {
+  const lower = mime.toLowerCase();
+  if (lower.includes("jpeg") || lower.includes("jpg")) return "jpeg";
+  return "png";
+}
+
 export type SlideSpec = {
   id: string;
   layoutId?: SlideLayoutId;
@@ -544,6 +653,7 @@ export type SlideSpec = {
   bullets?: string[];
   notes?: string;
   shapes?: SlideShapeSpec[];
+  imageAssetId?: string;
 };
 
 export type GenerationJobStatus =

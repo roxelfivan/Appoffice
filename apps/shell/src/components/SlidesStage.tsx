@@ -9,12 +9,15 @@ import {
   type SlideSpec,
 } from "@apeoffice/shared";
 
+type PreviewAsset = { id: string; previewUrl: string };
+
 type Props = {
   locale: Locale;
   path: string | null;
   slides: SlideSpec[];
   themeId?: DeckThemeId;
   style?: Partial<DeckStyleTokens>;
+  assets?: PreviewAsset[];
 };
 
 function cssHex(value: string): string {
@@ -25,7 +28,14 @@ const ON_ACCENT_LAYOUTS = new Set<SlideLayoutId>(["section", "cover"]);
 
 const CARDISH = new Set<SlideLayoutId>(["cards", "mosaic", "timeline"]);
 
-export function SlidesStage({ locale, path, slides, themeId, style }: Props) {
+export function SlidesStage({
+  locale,
+  path,
+  slides,
+  themeId,
+  style,
+  assets = [],
+}: Props) {
   const [active, setActive] = useState(0);
   const theme = useMemo(
     () => resolveDeckTheme(themeId, style),
@@ -50,6 +60,9 @@ export function SlidesStage({ locale, path, slides, themeId, style }: Props) {
   const layout: SlideLayoutId = current.layoutId ?? "content";
   const onAccent = ON_ACCENT_LAYOUTS.has(layout);
   const bullets = current.bullets ?? [];
+  const photoUrl = current.imageAssetId
+    ? assets.find((asset) => asset.id === current.imageAssetId)?.previewUrl
+    : undefined;
 
   const fieldBg =
     layout === "section" || layout === "cover" ? theme.primary : theme.background;
@@ -171,7 +184,13 @@ export function SlidesStage({ locale, path, slides, themeId, style }: Props) {
             ))}
           </ul>
           <div className="slides-stage__split-pane">
-            {right.length > 0 ? (
+            {photoUrl && layout === "split_media" ? (
+              <img
+                className="slides-stage__split-photo"
+                src={photoUrl}
+                alt=""
+              />
+            ) : right.length > 0 ? (
               <ul className="slides-stage__bullets">
                 {right.map((bullet, index) => (
                   <li key={`${current.id}-r${index}`}>{bullet}</li>
@@ -218,7 +237,7 @@ export function SlidesStage({ locale, path, slides, themeId, style }: Props) {
       </header>
 
       <div
-        className={`slides-stage__canvas is-${layout}`}
+        className={`slides-stage__canvas is-${layout}${photoUrl ? " has-photo" : ""}`}
         role="region"
         aria-label={t(locale, "slides.stage")}
         style={canvasStyle}
@@ -230,6 +249,9 @@ export function SlidesStage({ locale, path, slides, themeId, style }: Props) {
             total: String(slides.length),
           })}
         </p>
+        {photoUrl && layout !== "split_media" ? (
+          <img className="slides-stage__photo" src={photoUrl} alt="" />
+        ) : null}
         <h3 className="slides-stage__title">{current.title}</h3>
         {renderBody()}
       </div>

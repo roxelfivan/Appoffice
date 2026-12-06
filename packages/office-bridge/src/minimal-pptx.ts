@@ -1,6 +1,8 @@
 import JSZip from "jszip";
 import {
   assignSlideLayouts,
+  imageExtensionForMime,
+  layoutSupportsUserImage,
   resolveDeckTheme,
   type DeckStyleTokens,
   type DeckThemeId,
@@ -11,10 +13,18 @@ import {
   type IllustrationMotif,
 } from "./png.js";
 
+export type SlideImage = {
+  fileName: string;
+  mime: string;
+  bytes: Uint8Array;
+};
+
 export type MinimalSlide = {
   title: string;
   bullets?: string[];
   layoutId?: SlideLayoutId;
+  /** User or web photo; preferred over geometric illustrations. */
+  image?: SlideImage;
 };
 
 export type BuildPptxOptions = {
@@ -169,26 +179,23 @@ function bodyPara(
   </a:p>`;
 }
 
-function contentTypes(slideCount: number, imageCount: number): string {
+function contentTypes(slideCount: number): string {
   const overrides = Array.from({ length: slideCount }, (_, i) => {
     const n = i + 1;
     return `<Override PartName="/ppt/slides/slide${n}.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.slide+xml"/>`;
-  }).join("");
-  const images = Array.from({ length: imageCount }, (_, i) => {
-    const n = i + 1;
-    return `<Override PartName="/ppt/media/image${n}.png" ContentType="image/png"/>`;
   }).join("");
   return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
   <Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>
   <Default Extension="xml" ContentType="application/xml"/>
   <Default Extension="png" ContentType="image/png"/>
+  <Default Extension="jpeg" ContentType="image/jpeg"/>
+  <Default Extension="jpg" ContentType="image/jpeg"/>
   <Override PartName="/ppt/presentation.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.presentation.main+xml"/>
   <Override PartName="/ppt/slideLayouts/slideLayout1.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.slideLayout+xml"/>
   <Override PartName="/ppt/slideMasters/slideMaster1.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.slideMaster+xml"/>
   <Override PartName="/ppt/theme/theme1.xml" ContentType="application/vnd.openxmlformats-officedocument.theme+xml"/>
   ${overrides}
-  ${images}
 </Types>`;
 }
 
@@ -417,7 +424,11 @@ function centeredPara(
   return `<a:p><a:pPr algn="ctr"/>${run(text, { size, bold, color, font })}</a:p>`;
 }
 
-type SlideBuild = { xml: string; imageMotif: IllustrationMotif | null };
+type SlideBuild = {
+  xml: string;
+  imageMotif: IllustrationMotif | null;
+  wantsPicture: boolean;
+};
 
 function slideXml(
   slide: MinimalSlide,
@@ -432,10 +443,16 @@ function slideXml(
   let nextId = 2;
   const id = () => nextId++;
   const accentAt = (i: number) => accents[i % accents.length] ?? theme.primary;
-  const imageMotif = withImage ? motifForLayout(layout) : null;
+  const userImage = Boolean(slide.image) && layoutSupportsUserImage(layout);
+  const imageMotif =
+    !userImage && withImage && layoutSupportsUserImage(layout)
+      ? motifForLayout(layout)
+      : null;
+  const showPicture = userImage || Boolean(imageMotif);
   const finish = (bg: string, shapes: string[]): SlideBuild => ({
     xml: wrapSlide(bg, shapes),
     imageMotif,
+    wantsPicture: showPicture,
   });
 
   switch (layout) {
@@ -443,7 +460,7 @@ function slideXml(
       // Slidev cover + ppt-master dark full-bleed cover field.
       const subtitle = bullets[0] ?? theme.name;
       return finish(theme.primary, [
-        ...(imageMotif
+        ...(showPicture
           ? [
               pictureShape(
                 id(),
@@ -484,7 +501,7 @@ function slideXml(
       const subtitle = bullets[0] ?? theme.name;
       return finish(theme.background, [
         rectShape(id(), "TopRule", 914400, 1143000, 2286000, 91440, theme.primary),
-        ...(imageMotif
+        ...(showPicture
           ? [
               pictureShape(
                 id(),
@@ -830,7 +847,7 @@ function slideXml(
       const rightNote = bullets[bullets.length - 1] ?? theme.name;
       return finish(theme.background, [
         textBox(id(), "Title", 685800, 365760, 5486400, 914400, titlePara(slide.title, 3000, theme.text, font)),
-        ...(imageMotif
+        ...(showPicture
           ? [
               pictureShape(
                 id(),
@@ -862,7 +879,7 @@ function slideXml(
       const cta = bullets[0] ?? "Thank you";
       return finish(theme.background, [
         rectShape(id(), "Hero", 0, 0, SLIDE_W, 4114800, theme.primary),
-        ...(imageMotif
+        ...(showPicture
           ? [
               pictureShape(
                 id(),
@@ -940,16 +957,23 @@ export async function buildMinimalPptx(
   });
 
   const imageSlots = built
-    .map((item, index) => ({ index, motif: item.imageMotif }))
-    .filter((item): item is { index: number; motif: IllustrationMotif } =>
-      Boolean(item.motif),
+    .map((item, index) => ({
+      index,
+      motif: item.imageMotif,
+      image: item.wantsPicture ? slides[index]?.image : undefined,
+    }))
+    .filter(
+      (
+        item,
+      ): item is {
+        index: number;
+        motif: IllustrationMotif | null;
+        image: SlideImage | undefined;
+      } => Boolean(item.image) || Boolean(item.motif),
     );
 
   const zip = new JSZip();
-  zip.file(
-    "[Content_Types].xml",
-    contentTypes(slides.length, imageSlots.length),
-  );
+  zip.file("[Content_Types].xml", contentTypes(slides.length));
   zip.folder("_rels")?.file(".rels", ROOT_RELS);
   const ppt = zip.folder("ppt");
   ppt?.file("presentation.xml", presentationXml(slides.length));
@@ -968,17 +992,34 @@ export async function buildMinimalPptx(
 
   const media = ppt?.folder("media");
   const imageNameBySlide = new Map<number, string>();
+  const usedNames = new Set<string>();
   for (let i = 0; i < imageSlots.length; i++) {
     const slot = imageSlots[i]!;
-    const fileName = `image${i + 1}.png`;
-    const png = await createIllustrationPng(
-      theme.primary,
-      theme.secondary,
-      theme.accent,
-      theme.background,
-      slot.motif,
-    );
-    media?.file(fileName, png);
+    let fileName: string;
+    if (slot.image) {
+      const ext = imageExtensionForMime(slot.image.mime);
+      const base =
+        slot.image.fileName.replace(/[^A-Za-z0-9._-]+/g, "_") ||
+        `image${i + 1}`;
+      fileName = base.toLowerCase().endsWith(`.${ext}`)
+        ? base
+        : `${base}.${ext}`;
+      if (usedNames.has(fileName)) {
+        fileName = `image${i + 1}.${ext}`;
+      }
+      media?.file(fileName, slot.image.bytes);
+    } else {
+      fileName = `image${i + 1}.png`;
+      const png = await createIllustrationPng(
+        theme.primary,
+        theme.secondary,
+        theme.accent,
+        theme.background,
+        slot.motif ?? "orbs",
+      );
+      media?.file(fileName, png);
+    }
+    usedNames.add(fileName);
     imageNameBySlide.set(slot.index, fileName);
   }
 

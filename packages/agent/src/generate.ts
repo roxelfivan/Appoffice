@@ -1,10 +1,13 @@
 import {
+  assignAssetsToSlides,
   assignSlideLayouts,
   createJobId,
+  imageExtensionForMime,
   pickDeckTheme,
   resolveDeckTheme,
   resolveTemplateThemeId,
   type AppSettings,
+  type DeckAsset,
   type DeckOutline,
   type DeckThemeId,
   type GenerationJob,
@@ -30,6 +33,8 @@ export type GenerateOptions = {
   templateId?: string;
   /** Force a theme; wins over template/auto when set. */
   themeId?: DeckThemeId;
+  /** Session library photos to embed (already downloaded locally). */
+  assets?: DeckAsset[];
   /** Persist bytes for the finished deck. Returns the final path. */
   writePptx: (fileName: string, bytes: Uint8Array) => Promise<string>;
   onProgress?: (event: GenerateProgress) => void;
@@ -65,6 +70,11 @@ const tools: ChatTool[] = [
                   minItems: 1,
                   maxItems: 6,
                 },
+                imageAssetId: {
+                  type: "string",
+                  description:
+                    "Optional id from the provided asset catalog. Use each id at most once. Never invent URLs.",
+                },
               },
             },
           },
@@ -77,7 +87,7 @@ const tools: ChatTool[] = [
 type PlannedDeck = {
   title: string;
   audience?: string;
-  slides: Array<{ title: string; bullets: string[] }>;
+  slides: Array<{ title: string; bullets: string[]; imageAssetId?: string }>;
 };
 
 /** Detect whether the user wants Traditional Chinese content. */
@@ -114,11 +124,32 @@ function languageBlock(locale: Locale): string {
   return "LANGUAGE: Write slide titles and bullets in English.";
 }
 
-function systemPrompt(locale: Locale): string {
+function assetCatalogBlock(assets: DeckAsset[]): string {
+  if (assets.length === 0) {
+    return "Do not invent remote image URLs or stock-photo links; the app adds free local geometric illustrations.";
+  }
+  const lines = assets.map((asset) => {
+    const caption = asset.caption || asset.name;
+    const extra = [asset.attribution, asset.license]
+      .filter(Boolean)
+      .join(", ");
+    return extra
+      ? `- ${asset.id}: ${caption} (${extra})`
+      : `- ${asset.id}: ${caption}`;
+  });
+  return [
+    "The user provided a local image library. Assign images with imageAssetId using only these ids; each id at most once.",
+    "Prefer cover, split_media, intro, and closing slides for photos. Never invent remote URLs.",
+    "Asset catalog:",
+    ...lines,
+  ].join(" ");
+}
+
+function systemPrompt(locale: Locale, assets: DeckAsset[]): string {
   return [
     "You are Apeoffice, a local PowerPoint planner.",
     "Plan concise, presentation-ready slides.",
-    "Do not invent remote image URLs or stock-photo links; the app adds free local geometric illustrations.",
+    assetCatalogBlock(assets),
     "Maximize layout variety via bullet density: include a one-line statement, a KPI fact (first bullet starts with a number/%), a 2-bullet comparison, a 3-step sequence, a 4-item card set, and denser agenda slides when the deck is long enough.",
     "Prefer concrete short bullets suitable for cover/intro/statement/fact layouts from Slidev-style decks.",
     "Always call submit_deck_plan exactly once with 3–12 slides.",
@@ -181,7 +212,7 @@ async function planWithProvider(
 ): Promise<PlannedDeck> {
   const config = activeProviderConfig(options.settings);
   const messages: ChatMessage[] = [
-    { role: "system", content: systemPrompt(locale) },
+    { role: "system", content: systemPrompt(locale, options.assets ?? []) },
     {
       role: "user",
       content:
@@ -285,6 +316,7 @@ export async function generateDeck(
     id: `s${index + 1}`,
     title: slide.title,
     bullets: slide.bullets,
+    imageAssetId: slide.imageAssetId,
   }));
 
   emit("auditing", "Checking slide structure…");
@@ -310,6 +342,11 @@ export async function generateDeck(
     ...page,
     layoutId: layouts[index],
   }));
+  const assets = options.assets ?? [];
+  if (assets.length > 0) {
+    pages = assignAssetsToSlides(pages, assets);
+    emit("building", `Placing ${assets.length} library image(s) into the deck…`);
+  }
   outline.slideCount = pages.length;
   outline.slides = pages.map((page) => ({
     id: page.id,
@@ -321,12 +358,26 @@ export async function generateDeck(
   emit("building", "Writing colorful .pptx on disk…");
 
   try {
+    const byId = new Map(assets.map((asset) => [asset.id, asset]));
     const bytes = await buildMinimalPptx(
-      pages.map((slide) => ({
-        title: slide.title,
-        bullets: slide.bullets,
-        layoutId: slide.layoutId,
-      })),
+      pages.map((slide) => {
+        const asset = slide.imageAssetId
+          ? byId.get(slide.imageAssetId)
+          : undefined;
+        const ext = asset ? imageExtensionForMime(asset.mime) : "png";
+        return {
+          title: slide.title,
+          bullets: slide.bullets,
+          layoutId: slide.layoutId,
+          image: asset
+            ? {
+                fileName: `${asset.id}.${ext}`,
+                mime: asset.mime,
+                bytes: asset.bytes,
+              }
+            : undefined,
+        };
+      }),
       {
         themeId,
         style: theme,

@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { generateDeck, toBase64 } from "@apeoffice/agent";
 import { openPptx } from "@apeoffice/pptx-core";
 import {
@@ -11,6 +11,7 @@ import {
   type SlideSpec,
 } from "@apeoffice/shared";
 import { AppShell } from "./components/AppShell";
+import { AssetsPanel, type LibraryAsset } from "./components/AssetsPanel";
 import { SettingsModal } from "./components/SettingsModal";
 import { SlidesStage } from "./components/SlidesStage";
 import { TemplatePicker } from "./components/TemplatePicker";
@@ -37,9 +38,21 @@ export function App() {
   const [openedPath, setOpenedPath] = useState<string | null>(null);
   const [themeId, setThemeId] = useState<DeckThemeId | undefined>();
   const [deckStyle, setDeckStyle] = useState<Partial<DeckStyleTokens> | undefined>();
+  const [mainTab, setMainTab] = useState<"generate" | "assets">("generate");
+  const [assets, setAssets] = useState<LibraryAsset[]>([]);
+  const assetsRef = useRef(assets);
+  assetsRef.current = assets;
 
   const ready = useMemo(() => hasApiKey(settings), [settings]);
   const locale = settings.locale;
+
+  useEffect(() => {
+    return () => {
+      for (const asset of assetsRef.current) {
+        URL.revokeObjectURL(asset.previewUrl);
+      }
+    };
+  }, []);
 
   async function onGenerate() {
     if (!ready || busy || !prompt.trim()) return;
@@ -53,6 +66,7 @@ export function App() {
         prompt: prompt.trim(),
         settings,
         templateId,
+        assets: assets.map(({ previewUrl: _preview, ...asset }) => asset),
         artifactsDir,
         writePptx: async (fileName, bytes) => {
           if (window.apeoffice) {
@@ -137,6 +151,60 @@ export function App() {
               gap: "1rem",
             }}
           >
+            <div
+              className="workspace-tabs"
+              role="tablist"
+              aria-label={`${t(locale, "nav.generate")} / ${t(locale, "nav.assets")}`}
+            >
+              <button
+                type="button"
+                role="tab"
+                id="tab-generate"
+                aria-controls="panel-generate"
+                aria-selected={mainTab === "generate"}
+                className={
+                  mainTab === "generate"
+                    ? "workspace-tabs__tab is-selected"
+                    : "workspace-tabs__tab"
+                }
+                onClick={() => setMainTab("generate")}
+              >
+                {t(locale, "nav.generate")}
+              </button>
+              <button
+                type="button"
+                role="tab"
+                id="tab-assets"
+                aria-controls="panel-assets"
+                aria-selected={mainTab === "assets"}
+                className={
+                  mainTab === "assets"
+                    ? "workspace-tabs__tab is-selected"
+                    : "workspace-tabs__tab"
+                }
+                onClick={() => setMainTab("assets")}
+              >
+                {t(locale, "nav.assets")}
+                {assets.length > 0 ? ` (${assets.length})` : ""}
+              </button>
+            </div>
+
+            {mainTab === "assets" ? (
+              <div id="panel-assets" role="tabpanel" aria-labelledby="tab-assets">
+                <AssetsPanel
+                  locale={locale}
+                  settings={settings}
+                  assets={assets}
+                  onChange={setAssets}
+                />
+              </div>
+            ) : (
+              <div
+                id="panel-generate"
+                role="tabpanel"
+                aria-labelledby="tab-generate"
+                style={{ display: "grid", gap: "1rem" }}
+              >
             <div>
               <h1 className="display" style={{ margin: 0, fontSize: "2rem" }}>
                 {t(locale, "home.title")}
@@ -257,6 +325,8 @@ export function App() {
                 </p>
               ) : null}
             </div>
+              </div>
+            )}
           </section>
 
           <aside
@@ -274,6 +344,10 @@ export function App() {
               slides={slides}
               themeId={themeId}
               style={deckStyle}
+              assets={assets.map((asset) => ({
+                id: asset.id,
+                previewUrl: asset.previewUrl,
+              }))}
             />
           </aside>
         </div>
