@@ -12,7 +12,7 @@
     "build": "tsc -p tsconfig.json --noEmit",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "gen:fixture": "tsx src/gen-fixture.ts",
-    "test": "node --import tsx --test src/minimal-pptx.test.ts"
+    "test": "node --import tsx --test src/minimal-pptx.test.ts src/image-size.test.ts"
   },
   "dependencies": {
     "@apeoffice/shared": "*",
