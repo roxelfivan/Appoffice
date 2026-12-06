@@ -10,6 +10,7 @@
 - Slide preview: CSS grid regions instead of overlapping overlays; cards/panes scale with the 16:9 frame
 - Long decks: later slides use the same planner path (retries, no generic “Next steps (n)” filler); leftover photos no longer rewrite body pages to split_media
 - Body slides stay on readable layouts (content/agenda/cards); photos no longer turn half the deck into split_media
+- Slide shapes: text lives inside filled cards/rows, overflow is clipped, and rows/cards scale to the 16:9 body so wording is not hidden under the next shape
 
 ## 0.0.3 — 2026-12-06
 

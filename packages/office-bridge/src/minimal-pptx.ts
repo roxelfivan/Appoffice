@@ -44,6 +44,9 @@ const GUTTER = 342900; // 0.375"
 const TITLE_Y = 411480;
 const TITLE_H = 822960;
 const BODY_Y = 1371600;
+const BODY_H = SLIDE_H - BODY_Y - MARGIN;
+const MIN_ROW = 457200;
+const INSET = 171450;
 
 function fitBox(
   x: number,
@@ -87,6 +90,51 @@ function colSlots(
     x: margin + i * (w + gap),
     w,
   }));
+}
+
+function stackSlots(
+  count: number,
+  y = BODY_Y,
+  totalH = BODY_H,
+  gap = GUTTER,
+  maxN = 6,
+): Array<{ y: number; h: number }> {
+  let n = Math.max(1, Math.min(count, maxN));
+  while (n > 1 && (totalH - gap * (n - 1)) / n < MIN_ROW) n -= 1;
+  const h = (totalH - gap * (n - 1)) / n;
+  return Array.from({ length: n }, (_, i) => ({
+    y: y + i * (h + gap),
+    h,
+  }));
+}
+
+function gridSlots(
+  count: number,
+  y = BODY_Y,
+  totalH = BODY_H,
+): Array<{ x: number; y: number; w: number; h: number }> {
+  const n = Math.max(1, Math.min(count, 4));
+  const cols = n >= 4 ? 2 : n;
+  const rows = n >= 4 ? 2 : 1;
+  const shown = Math.min(n, cols * rows);
+  const colW = (SLIDE_W - MARGIN * 2 - GUTTER * (cols - 1)) / cols;
+  const rowH = (totalH - GUTTER * (rows - 1)) / rows;
+  return Array.from({ length: shown }, (_, i) => {
+    const c = i % cols;
+    const r = Math.floor(i / cols);
+    return {
+      x: MARGIN + c * (colW + GUTTER),
+      y: y + r * (rowH + GUTTER),
+      w: colW,
+      h: rowH,
+    };
+  });
+}
+
+function bodySize(text: string, base = 1800): number {
+  if (text.length > 80) return Math.max(1200, base - 400);
+  if (text.length > 40) return Math.max(1400, base - 200);
+  return base;
 }
 
 function escapeXml(value: string): string {
@@ -158,16 +206,22 @@ function textBox(
   h: number,
   paragraphs: string,
   anchor: "t" | "ctr" | "b" = "t",
+  opts: { fill?: string; prst?: string } = {},
 ): string {
+  const fillXml = opts.fill ? solidFill(opts.fill) : "<a:noFill/>";
+  const prst = opts.prst ?? "rect";
   return `<p:sp>
     ${nvSp(id, name, true)}
     <p:spPr>
       ${shapeOff(x, y, w, h)}
-      <a:prstGeom prst="rect"><a:avLst/></a:prstGeom>
-      <a:noFill/>
+      <a:prstGeom prst="${prst}"><a:avLst/></a:prstGeom>
+      ${fillXml}
+      <a:ln><a:noFill/></a:ln>
     </p:spPr>
     <p:txBody>
-      <a:bodyPr wrap="square" lIns="114300" tIns="57150" rIns="114300" bIns="57150" anchor="${anchor}"/>
+      <a:bodyPr wrap="square" lIns="${INSET}" tIns="114300" rIns="${INSET}" bIns="114300" anchor="${anchor}" vertOverflow="clip" horzOverflow="clip">
+        <a:normAutofit/>
+      </a:bodyPr>
       <a:lstStyle/>
       ${paragraphs}
     </p:txBody>
@@ -582,19 +636,20 @@ function slideXml(
           MARGIN,
           3657600,
           textW,
-          822960,
-          bodyPara(subtitle, 2200, theme.muted, font),
+          685800,
+          bodyPara(subtitle, 2000, theme.muted, font),
         ),
-        ...bullets.slice(1, 3).map((b, i) =>
-          textBox(
-            id(),
-            `Point${i}`,
-            MARGIN,
-            4686300 + i * 571500,
-            textW,
-            514350,
-            bodyPara(b, 1600, theme.text, font, accentAt(i)),
-          ),
+        ...stackSlots(Math.min(2, Math.max(0, bullets.length - 1)), 4457700, SLIDE_H - 4457700 - MARGIN, GUTTER, 2).map(
+          (row, i) =>
+            textBox(
+              id(),
+              `Point${i}`,
+              MARGIN,
+              row.y,
+              textW,
+              row.h,
+              bodyPara(bullets[i + 1] ?? "", bodySize(bullets[i + 1] ?? "", 1600), theme.text, font, accentAt(i)),
+            ),
         ),
       ]);
     }
@@ -853,8 +908,6 @@ function slideXml(
       const left = bullets.slice(0, mid);
       const right = bullets.slice(mid);
       const slots = colSlots(2);
-      const cardY = BODY_Y;
-      const cardH = SLIDE_H - cardY - MARGIN;
       return finish(theme.background, [
         rectShape(id(), "Top", 0, 0, SLIDE_W, 228600, theme.primary),
         textBox(
@@ -864,23 +917,25 @@ function slideXml(
           TITLE_Y,
           SLIDE_W - MARGIN * 2,
           TITLE_H,
-          titlePara(slide.title, 3000, theme.text, font),
+          titlePara(slide.title, 2800, theme.text, font),
         ),
-        ...slots.flatMap((slot, col) => [
-          rectShape(id(), col === 0 ? "LeftCard" : "RightCard", slot.x, cardY, slot.w, cardH, theme.surface, "roundRect"),
-          rectShape(id(), col === 0 ? "LeftAccent" : "RightAccent", slot.x, cardY, slot.w, 171450, accentAt(col)),
+        ...slots.map((slot, col) =>
           textBox(
             id(),
             col === 0 ? "LeftBody" : "RightBody",
-            slot.x + 171450,
-            cardY + 342900,
-            slot.w - 342900,
-            cardH - 457200,
+            slot.x,
+            BODY_Y,
+            slot.w,
+            BODY_H,
             (col === 0 ? left : right)
-              .map((b, i) => bodyPara(b, 1800, theme.text, font, accentAt(i + col * 2)))
+              .map((b, i) =>
+                bodyPara(b, bodySize(b), theme.text, font, accentAt(i + col * 2)),
+              )
               .join("") || `<a:p/>`,
+            "t",
+            { fill: theme.surface, prst: "roundRect" },
           ),
-        ]),
+        ),
       ]);
     }
     case "comparison": {
@@ -888,11 +943,9 @@ function slideXml(
       const right = bullets[1] ?? "Option B";
       const gap = 1371600;
       const slots = colSlots(2, MARGIN, gap);
-      const cardY = BODY_Y;
-      const cardH = SLIDE_H - cardY - MARGIN;
-      const vsW = 914400;
+      const vsW = 800100;
       const vsX = slots[0]!.x + slots[0]!.w + (gap - vsW) / 2;
-      const vsY = cardY + cardH / 2 - vsW / 2;
+      const vsY = BODY_Y + BODY_H / 2 - vsW / 2;
       return finish(theme.background, [
         textBox(
           id(),
@@ -901,11 +954,30 @@ function slideXml(
           TITLE_Y,
           SLIDE_W - MARGIN * 2,
           TITLE_H,
-          titlePara(slide.title, 3000, theme.text, font),
+          titlePara(slide.title, 2800, theme.text, font),
         ),
-        rectShape(id(), "Left", slots[0]!.x, cardY, slots[0]!.w, cardH, theme.primary, "roundRect"),
-        rectShape(id(), "Right", slots[1]!.x, cardY, slots[1]!.w, cardH, theme.secondary, "roundRect"),
-        rectShape(id(), "Vs", vsX, vsY, vsW, vsW, theme.accent, "ellipse"),
+        textBox(
+          id(),
+          "LeftText",
+          slots[0]!.x,
+          BODY_Y,
+          slots[0]!.w,
+          BODY_H,
+          centeredPara(left, bodySize(left, 2200), theme.textOnAccent, font, true),
+          "ctr",
+          { fill: theme.primary, prst: "roundRect" },
+        ),
+        textBox(
+          id(),
+          "RightText",
+          slots[1]!.x,
+          BODY_Y,
+          slots[1]!.w,
+          BODY_H,
+          centeredPara(right, bodySize(right, 2200), theme.textOnAccent, font, true),
+          "ctr",
+          { fill: theme.secondary, prst: "roundRect" },
+        ),
         textBox(
           id(),
           "VsText",
@@ -913,38 +985,19 @@ function slideXml(
           vsY,
           vsW,
           vsW,
-          centeredPara("VS", 1800, theme.textOnAccent, font, true),
+          centeredPara("VS", 1600, theme.textOnAccent, font, true),
           "ctr",
-        ),
-        textBox(
-          id(),
-          "LeftText",
-          slots[0]!.x + 171450,
-          cardY + 457200,
-          slots[0]!.w - 342900,
-          cardH - 914400,
-          centeredPara(left, 2400, theme.textOnAccent, font, true),
-          "ctr",
-        ),
-        textBox(
-          id(),
-          "RightText",
-          slots[1]!.x + 171450,
-          cardY + 457200,
-          slots[1]!.w - 342900,
-          cardH - 914400,
-          centeredPara(right, 2400, theme.textOnAccent, font, true),
-          "ctr",
+          { fill: theme.accent, prst: "ellipse" },
         ),
       ]);
     }
     case "timeline": {
-      const steps = bullets.slice(0, 5);
+      const steps = bullets.slice(0, 4);
       const n = Math.max(steps.length, 1);
       const slots = colSlots(n);
-      const node = 342900;
-      const lineY = 2743200;
-      const cardY = 3314700;
+      const node = 274320;
+      const lineY = BODY_Y;
+      const cardY = BODY_Y + 685800;
       const cardH = SLIDE_H - cardY - MARGIN;
       const shapes: string[] = [
         textBox(
@@ -954,77 +1007,66 @@ function slideXml(
           TITLE_Y,
           SLIDE_W - MARGIN * 2,
           TITLE_H,
-          titlePara(slide.title, 3000, theme.text, font),
+          titlePara(slide.title, 2800, theme.text, font),
         ),
       ];
       if (n > 1) {
         const lineX = slots[0]!.x + slots[0]!.w / 2;
         const lineW = slots[n - 1]!.x + slots[n - 1]!.w / 2 - lineX;
-        shapes.push(rectShape(id(), "Line", lineX, lineY + node / 2 - 45720, lineW, 91440, theme.muted));
+        shapes.push(
+          rectShape(id(), "Line", lineX, lineY + node / 2 - 22860, lineW, 45720, theme.muted),
+        );
       }
       steps.forEach((step, i) => {
         const slot = slots[i]!;
         const nodeX = slot.x + slot.w / 2 - node / 2;
-        shapes.push(
-          textBox(
-            id(),
-            `Num${i}`,
-            nodeX - 114300,
-            2057400,
-            node + 228600,
-            571500,
-            centeredPara(String(i + 1), 1800, theme.text, font, true),
-            "ctr",
-          ),
-        );
         shapes.push(rectShape(id(), `Node${i}`, nodeX, lineY, node, node, accentAt(i), "ellipse"));
-        shapes.push(rectShape(id(), `Card${i}`, slot.x, cardY, slot.w, cardH, theme.surface, "roundRect"));
         shapes.push(
           textBox(
             id(),
             `Step${i}`,
-            slot.x + 114300,
-            cardY + 171450,
-            slot.w - 228600,
-            cardH - 342900,
-            bodyPara(step, 1500, theme.text, font),
+            slot.x,
+            cardY,
+            slot.w,
+            cardH,
+            bodyPara(`${i + 1}. ${step}`, bodySize(step, 1500), theme.text, font),
+            "t",
+            { fill: theme.surface, prst: "roundRect" },
           ),
         );
       });
       return finish(theme.background, shapes);
     }
     case "process": {
-      const steps = bullets.slice(0, 5);
       const rail = 342900;
-      const rowH = 800100;
-      const rowGap = 114300;
+      const x = rail + GUTTER;
+      const w = SLIDE_W - x - MARGIN;
+      const rows = stackSlots(bullets.length);
       const shapes: string[] = [
         rectShape(id(), "Side", 0, 0, rail, SLIDE_H, theme.primary),
         textBox(
           id(),
           "Title",
-          rail + GUTTER,
+          x,
           TITLE_Y,
-          SLIDE_W - rail - GUTTER - MARGIN,
+          w,
           TITLE_H,
-          titlePara(slide.title, 3000, theme.text, font),
+          titlePara(slide.title, 2800, theme.text, font),
         ),
       ];
-      steps.forEach((step, i) => {
-        const y = BODY_Y + i * (rowH + rowGap);
-        const x = rail + GUTTER;
-        const w = SLIDE_W - x - MARGIN;
-        shapes.push(rectShape(id(), `Row${i}`, x, y, w, rowH, accentAt(i), "roundRect"));
+      rows.forEach((row, i) => {
+        const step = bullets[i] ?? "";
         shapes.push(
           textBox(
             id(),
             `RowText${i}`,
-            x + 171450,
-            y,
-            w - 342900,
-            rowH,
-            bodyPara(`${i + 1}. ${step}`, 1800, theme.textOnAccent, font),
+            x,
+            row.y,
+            w,
+            row.h,
+            bodyPara(`${i + 1}. ${step}`, bodySize(step), theme.textOnAccent, font),
             "ctr",
+            { fill: accentAt(i), prst: "roundRect" },
           ),
         );
       });
@@ -1032,9 +1074,7 @@ function slideXml(
     }
     case "cards": {
       const cards = bullets.slice(0, 4);
-      const slots = colSlots(Math.max(cards.length, 1));
-      const cardY = BODY_Y;
-      const cardH = SLIDE_H - cardY - MARGIN;
+      const slots = gridSlots(Math.max(cards.length, 1));
       const shapes: string[] = [
         rectShape(id(), "TopBar", 0, 0, SLIDE_W, 171450, theme.primary),
         textBox(
@@ -1044,21 +1084,22 @@ function slideXml(
           TITLE_Y,
           SLIDE_W - MARGIN * 2,
           TITLE_H,
-          titlePara(slide.title, 3000, theme.text, font),
+          titlePara(slide.title, 2800, theme.text, font),
         ),
       ];
-      cards.forEach((bullet, i) => {
-        const slot = slots[i]!;
-        shapes.push(rectShape(id(), `Card${i}`, slot.x, cardY, slot.w, cardH, accentAt(i), "roundRect"));
+      slots.forEach((slot, i) => {
+        const bullet = cards[i] ?? "";
         shapes.push(
           textBox(
             id(),
             `CardText${i}`,
-            slot.x + 171450,
-            cardY + 228600,
-            slot.w - 342900,
-            cardH - 457200,
-            bodyPara(bullet, 1600, theme.textOnAccent, font),
+            slot.x,
+            slot.y,
+            slot.w,
+            slot.h,
+            bodyPara(bullet, bodySize(bullet, 1600), theme.textOnAccent, font),
+            "t",
+            { fill: accentAt(i), prst: "roundRect" },
           ),
         );
       });
@@ -1067,16 +1108,7 @@ function slideXml(
     case "mosaic": {
       const tiles = bullets.slice(0, 4);
       while (tiles.length < 4) tiles.push("");
-      const gridY = BODY_Y;
-      const gridH = SLIDE_H - gridY - MARGIN;
-      const tileH = (gridH - GUTTER) / 2;
-      const tileW = (SLIDE_W - MARGIN * 2 - GUTTER) / 2;
-      const positions = [
-        [MARGIN, gridY],
-        [MARGIN + tileW + GUTTER, gridY],
-        [MARGIN, gridY + tileH + GUTTER],
-        [MARGIN + tileW + GUTTER, gridY + tileH + GUTTER],
-      ] as const;
+      const slots = gridSlots(4);
       const shapes: string[] = [
         textBox(
           id(),
@@ -1085,81 +1117,65 @@ function slideXml(
           TITLE_Y,
           SLIDE_W - MARGIN * 2,
           TITLE_H,
-          titlePara(slide.title, 3000, theme.text, font),
+          titlePara(slide.title, 2800, theme.text, font),
         ),
       ];
-      tiles.forEach((tile, i) => {
-        const [x, y] = positions[i]!;
-        shapes.push(rectShape(id(), `Tile${i}`, x, y, tileW, tileH, accentAt(i), "roundRect"));
-        if (tile) {
-          shapes.push(
-            textBox(
-              id(),
-              `TileText${i}`,
-              x + 171450,
-              y + 228600,
-              tileW - 342900,
-              tileH - 457200,
-              bodyPara(tile, 1800, theme.textOnAccent, font),
-              "ctr",
-            ),
-          );
-        }
+      slots.forEach((slot, i) => {
+        const tile = tiles[i] ?? "";
+        shapes.push(
+          textBox(
+            id(),
+            `TileText${i}`,
+            slot.x,
+            slot.y,
+            slot.w,
+            slot.h,
+            tile ? bodyPara(tile, bodySize(tile, 1600), theme.textOnAccent, font) : "<a:p/>",
+            "ctr",
+            { fill: accentAt(i), prst: "roundRect" },
+          ),
+        );
       });
       return finish(theme.background, shapes);
     }
     case "agenda": {
-      const items = bullets.slice(0, 6);
-      const headerH = 1143000;
-      const rowH = 685800;
-      const rowGap = 114300;
+      const headerH = 1028700;
+      const listY = headerH + GUTTER;
+      const listH = SLIDE_H - listY - MARGIN;
+      const rows = stackSlots(bullets.length, listY, listH);
       const shapes: string[] = [
-        rectShape(id(), "Header", 0, 0, SLIDE_W, headerH, theme.primary),
         textBox(
           id(),
           "Title",
-          MARGIN,
-          228600,
-          SLIDE_W - MARGIN * 2,
-          685800,
-          titlePara(slide.title, 3000, theme.textOnAccent, font),
+          0,
+          0,
+          SLIDE_W,
+          headerH,
+          titlePara(slide.title, 2800, theme.textOnAccent, font),
+          "ctr",
+          { fill: theme.primary },
         ),
       ];
-      items.forEach((item, i) => {
-        const y = headerH + 228600 + i * (rowH + rowGap);
-        const num = 685800;
-        shapes.push(rectShape(id(), `Num${i}`, MARGIN, y, num, rowH, accentAt(i), "roundRect"));
-        shapes.push(
-          textBox(
-            id(),
-            `NumText${i}`,
-            MARGIN,
-            y,
-            num,
-            rowH,
-            centeredPara(String(i + 1), 1800, theme.textOnAccent, font, true),
-            "ctr",
-          ),
-        );
+      rows.forEach((row, i) => {
+        const item = bullets[i] ?? "";
         shapes.push(
           textBox(
             id(),
             `Item${i}`,
-            MARGIN + num + GUTTER,
-            y,
-            SLIDE_W - MARGIN * 2 - num - GUTTER,
-            rowH,
-            bodyPara(item, 2000, theme.text, font),
+            MARGIN,
+            row.y,
+            SLIDE_W - MARGIN * 2,
+            row.h,
+            bodyPara(`${i + 1}. ${item}`, bodySize(item), theme.text, font),
             "ctr",
+            { fill: theme.surface, prst: "roundRect" },
           ),
         );
       });
       return finish(theme.background, shapes);
     }
     case "checklist": {
-      const items = bullets.slice(0, 6);
-      const rowH = 685800;
-      const rowGap = 114300;
+      const rows = stackSlots(bullets.length);
       const shapes: string[] = [
         textBox(
           id(),
@@ -1168,38 +1184,31 @@ function slideXml(
           TITLE_Y,
           SLIDE_W - MARGIN * 2,
           TITLE_H,
-          titlePara(slide.title, 3000, theme.text, font),
+          titlePara(slide.title, 2800, theme.text, font),
         ),
-        rectShape(id(), "Underline", MARGIN, TITLE_Y + TITLE_H - 57150, 2286000, 91440, theme.accent),
+        rectShape(
+          id(),
+          "Underline",
+          MARGIN,
+          TITLE_Y + TITLE_H + 22860,
+          2286000,
+          68580,
+          theme.accent,
+        ),
       ];
-      items.forEach((item, i) => {
-        const y = BODY_Y + i * (rowH + rowGap);
-        const check = 342900;
-        shapes.push(
-          rectShape(id(), `Row${i}`, MARGIN, y, SLIDE_W - MARGIN * 2, rowH, theme.surface, "roundRect"),
-        );
-        shapes.push(
-          rectShape(
-            id(),
-            `Check${i}`,
-            MARGIN + 171450,
-            y + (rowH - check) / 2,
-            check,
-            check,
-            accentAt(i),
-            "ellipse",
-          ),
-        );
+      rows.forEach((row, i) => {
+        const item = bullets[i] ?? "";
         shapes.push(
           textBox(
             id(),
             `Item${i}`,
-            MARGIN + 171450 + check + GUTTER,
-            y,
-            SLIDE_W - MARGIN * 2 - check - GUTTER - 342900,
-            rowH,
-            bodyPara(item, 1800, theme.text, font),
+            MARGIN,
+            row.y,
+            SLIDE_W - MARGIN * 2,
+            row.h,
+            bodyPara(`${i + 1}. ${item}`, bodySize(item), theme.text, font),
             "ctr",
+            { fill: theme.surface, prst: "roundRect" },
           ),
         );
       });
@@ -1208,8 +1217,9 @@ function slideXml(
     case "banner": {
       const lead = bullets[0] ?? "";
       const rest = bullets.slice(1, 3);
-      const bandY = 1943100;
-      const bandH = 2286000;
+      const bandY = BODY_Y;
+      const restH = rest.length > 0 ? 914400 : 0;
+      const bandH = BODY_H - restH - (rest.length > 0 ? GUTTER : 0);
       return finish(theme.background, [
         textBox(
           id(),
@@ -1218,29 +1228,28 @@ function slideXml(
           TITLE_Y,
           SLIDE_W - MARGIN * 2,
           TITLE_H,
-          titlePara(slide.title, 3000, theme.text, font),
+          titlePara(slide.title, 2800, theme.text, font),
         ),
-        rectShape(id(), "Banner", 0, bandY, SLIDE_W, bandH, theme.primary),
-        rectShape(id(), "Stripe", 0, bandY, SLIDE_W, 171450, theme.secondary),
         textBox(
           id(),
           "Lead",
-          MARGIN,
-          bandY + 342900,
-          SLIDE_W - MARGIN * 2,
-          bandH - 514350,
-          centeredPara(lead, 2800, theme.textOnAccent, font, true),
+          0,
+          bandY,
+          SLIDE_W,
+          bandH,
+          centeredPara(lead, bodySize(lead, 2600), theme.textOnAccent, font, true),
           "ctr",
+          { fill: theme.primary },
         ),
         ...rest.map((b, i) =>
           textBox(
             id(),
             `Rest${i}`,
             MARGIN,
-            bandY + bandH + 228600 + i * 571500,
+            bandY + bandH + GUTTER + i * (restH / rest.length),
             SLIDE_W - MARGIN * 2,
-            514350,
-            bodyPara(b, 1800, theme.text, font, accentAt(i)),
+            restH / rest.length - 22860,
+            bodyPara(b, bodySize(b), theme.text, font, accentAt(i)),
           ),
         ),
       ]);
@@ -1363,47 +1372,35 @@ function slideXml(
     default: {
       const accent = accentAt(index);
       const rail = 342900;
-      const panelY = BODY_Y;
-      const panelH = SLIDE_H - panelY - MARGIN;
+      const x = rail + GUTTER;
+      const w = SLIDE_W - x - MARGIN;
       return finish(theme.background, [
         rectShape(id(), "Rail", 0, 0, rail, SLIDE_H, accent),
-        rectShape(
-          id(),
-          "Panel",
-          rail + GUTTER,
-          panelY,
-          SLIDE_W - rail - GUTTER - MARGIN,
-          panelH,
-          theme.surface,
-          "roundRect",
-        ),
         textBox(
           id(),
           "Title",
-          rail + GUTTER,
+          x,
           TITLE_Y,
-          SLIDE_W - rail - GUTTER - MARGIN,
+          w,
           TITLE_H,
-          titlePara(slide.title, 3000, theme.text, font),
+          titlePara(slide.title, 2800, theme.text, font),
         ),
-        rectShape(
-          id(),
-          "Underline",
-          rail + GUTTER,
-          TITLE_Y + TITLE_H - 57150,
-          2286000,
-          91440,
-          theme.accent,
-        ),
+        rectShape(id(), "Underline", x, TITLE_Y + TITLE_H + 22860, 2286000, 68580, theme.accent),
         textBox(
           id(),
           "Body",
-          rail + GUTTER + 171450,
-          panelY + 171450,
-          SLIDE_W - rail - GUTTER - MARGIN - 342900,
-          panelH - 342900,
-          bullets.map((bullet, i) => bodyPara(bullet, 2000, theme.text, font, accentAt(i))).join("") ||
-            `<a:p><a:endParaRPr lang="en-US"/></a:p>`,
+          x,
+          BODY_Y,
+          w,
+          BODY_H,
+          bullets
+            .slice(0, 6)
+            .map((bullet, i) =>
+              bodyPara(bullet, bodySize(bullet, 1800), theme.text, font, accentAt(i)),
+            )
+            .join("") || `<a:p><a:endParaRPr lang="${activeTextLang}"/></a:p>`,
+          "t",
+          { fill: theme.surface, prst: "roundRect" },
         ),
       ]);
     }

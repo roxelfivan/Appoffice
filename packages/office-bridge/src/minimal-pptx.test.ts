@@ -103,6 +103,38 @@ test("buildMinimalPptx embeds a user JPEG instead of a motif PNG", async () => {
   assert.ok(slide?.includes("<p:pic>"));
 });
 
+function namedBoxes(
+  xml: string,
+): Array<{ name: string; x: number; y: number; w: number; h: number; text: boolean }> {
+  const boxes = [];
+  const parts = xml.split(/<p:sp[\s>]/).slice(1);
+  for (const part of parts) {
+    const name = /<p:cNvPr id="\d+" name="([^"]+)"/.exec(part)?.[1] ?? "";
+    const off = /<a:off x="(-?\d+)" y="(-?\d+)"\/>\s*<a:ext cx="(-?\d+)" cy="(-?\d+)"\/>/.exec(
+      part,
+    );
+    if (!off) continue;
+    boxes.push({
+      name,
+      x: Number(off[1]),
+      y: Number(off[2]),
+      w: Number(off[3]),
+      h: Number(off[4]),
+      text: part.includes("<a:t>"),
+    });
+  }
+  return boxes;
+}
+
+function overlapArea(
+  a: { x: number; y: number; w: number; h: number },
+  b: { x: number; y: number; w: number; h: number },
+): number {
+  const ix = Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x);
+  const iy = Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y);
+  return ix > 0 && iy > 0 ? ix * iy : 0;
+}
+
 test("every layout keeps shapes inside the 16:9 slide", async () => {
   const slides = SLIDE_LAYOUTS.map((layoutId) => ({
     title: `Layout ${layoutId}`,
@@ -128,6 +160,35 @@ test("every layout keeps shapes inside the 16:9 slide", async () => {
         box.y + box.h <= SLIDE_H,
         `${slides[i]?.layoutId} overflow y ${box.y + box.h}`,
       );
+    }
+  }
+});
+
+test("text boxes clip overflow and do not cover sibling text", async () => {
+  const longZh =
+    "各組舉卡：我們設55°C，因為照顧者徒手試洗嬰兒洗澡水時需要明確的安全線，並且用溫度計讀數作為證據而不是猜測";
+  const slides = SLIDE_LAYOUTS.map((layoutId) => ({
+    title: `很長的標題：${layoutId} 智能溫度警報器課程`,
+    layoutId,
+    bullets: [longZh, longZh, "第三點也相當長需要換行", "第四張卡片內容", "第五", "第六"],
+  }));
+  const bytes = await buildMinimalPptx(slides, { themeId: "sunset", locale: "zh-Hant" });
+  const zip = await JSZip.loadAsync(bytes);
+  for (let i = 0; i < slides.length; i++) {
+    const layout = slides[i]?.layoutId ?? "";
+    const xml = await zip.file(`ppt/slides/slide${i + 1}.xml`)?.async("string");
+    assert.ok(xml);
+    assert.ok(xml.includes('vertOverflow="clip"'), `${layout} missing clip`);
+    const texts = namedBoxes(xml).filter((box) => box.text);
+    for (let a = 0; a < texts.length; a++) {
+      for (let b = a + 1; b < texts.length; b++) {
+        const area = overlapArea(texts[a]!, texts[b]!);
+        assert.equal(
+          area,
+          0,
+          `${layout} text overlap ${texts[a]?.name}/${texts[b]?.name} area=${area}`,
+        );
+      }
     }
   }
 });
