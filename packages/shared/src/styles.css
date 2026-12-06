@@ -460,11 +460,19 @@ a {
 }
 
 .slides-stage__canvas.is-cover .slides-stage__photo {
-  top: 12%;
+  top: 10%;
   right: 6%;
-  width: 38%;
-  height: 62%;
+  width: 36%;
+  height: 58%;
   border-radius: 0.6rem;
+  z-index: 0;
+}
+
+.slides-stage__canvas.is-cover .slides-stage__title,
+.slides-stage__canvas.is-cover .slides-stage__index,
+.slides-stage__canvas.is-cover .slides-stage__bullets {
+  max-width: 54%;
+  z-index: 2;
 }
 
 .slides-stage__canvas.is-intro .slides-stage__photo,
@@ -598,7 +606,7 @@ a {
 }
 
 .slides-stage__canvas.is-title_split {
-  padding-left: 42%;
+  padding: 1.25rem 1.4rem 1.25rem 42%;
 }
 
 .slides-stage__canvas.is-title_split::before {
@@ -607,6 +615,23 @@ a {
   inset: 0 auto 0 0;
   width: 38%;
   background: var(--slide-primary);
+}
+
+.slides-stage__canvas.is-title_split .slides-stage__title,
+.slides-stage__canvas.is-title_split .slides-stage__index {
+  position: absolute;
+  left: 1.25rem;
+  width: 32%;
+  color: var(--slide-on-accent);
+  z-index: 2;
+}
+
+.slides-stage__canvas.is-title_split .slides-stage__index {
+  top: 1rem;
+}
+
+.slides-stage__canvas.is-title_split .slides-stage__title {
+  top: 32%;
 }
 
 .slides-stage__canvas.is-section {
@@ -626,16 +651,32 @@ a {
 .slides-stage__canvas.is-banner::after {
   content: "";
   position: absolute;
-  inset: 32% 0 38% 0;
+  inset: 30% 0 38% 0;
   background: var(--slide-primary);
   z-index: 0;
+}
+
+.slides-stage__canvas.is-banner .slides-stage__title,
+.slides-stage__canvas.is-banner .slides-stage__index {
+  z-index: 2;
+}
+
+.slides-stage__canvas.is-banner .slides-stage__bullets,
+.slides-stage__canvas.is-banner .slides-stage__statement {
+  position: relative;
+  z-index: 1;
 }
 
 .slides-stage__canvas.is-split_media::after {
   content: "";
   position: absolute;
-  inset: 0 0 0 58%;
+  inset: 0 0 0 54%;
   background: var(--slide-primary);
+}
+
+.slides-stage__canvas.is-split_media .slides-stage__title,
+.slides-stage__canvas.is-split_media .slides-stage__index {
+  max-width: 48%;
 }
 
 .slides-stage__canvas.is-closing::before,

@@ -36,8 +36,58 @@ export type BuildPptxOptions = {
   illustrations?: boolean;
 };
 
+/** Widescreen 16:9 (13.333" × 7.5"). */
 const SLIDE_W = 12192000;
 const SLIDE_H = 6858000;
+const MARGIN = 685800; // 0.75"
+const GUTTER = 342900; // 0.375"
+const TITLE_Y = 411480;
+const TITLE_H = 822960;
+const BODY_Y = 1371600;
+
+function fitBox(
+  x: number,
+  y: number,
+  w: number,
+  h: number,
+): [number, number, number, number] {
+  let nx = Math.round(x);
+  let ny = Math.round(y);
+  let nw = Math.round(w);
+  let nh = Math.round(h);
+  if (nw < 0) {
+    nx += nw;
+    nw = -nw;
+  }
+  if (nh < 0) {
+    ny += nh;
+    nh = -nh;
+  }
+  if (nx < 0) {
+    nw += nx;
+    nx = 0;
+  }
+  if (ny < 0) {
+    nh += ny;
+    ny = 0;
+  }
+  if (nx + nw > SLIDE_W) nw = SLIDE_W - nx;
+  if (ny + nh > SLIDE_H) nh = SLIDE_H - ny;
+  return [nx, ny, Math.max(0, nw), Math.max(0, nh)];
+}
+
+function colSlots(
+  count: number,
+  margin = MARGIN,
+  gap = GUTTER,
+): Array<{ x: number; w: number }> {
+  const n = Math.max(1, count);
+  const w = (SLIDE_W - margin * 2 - gap * (n - 1)) / n;
+  return Array.from({ length: n }, (_, i) => ({
+    x: margin + i * (w + gap),
+    w,
+  }));
+}
 
 function escapeXml(value: string): string {
   return value
@@ -57,9 +107,10 @@ function solidFill(color: string): string {
 }
 
 function shapeOff(x: number, y: number, w: number, h: number): string {
+  const [fx, fy, fw, fh] = fitBox(x, y, w, h);
   return `<a:xfrm>
-    <a:off x="${Math.round(x)}" y="${Math.round(y)}"/>
-    <a:ext cx="${Math.round(w)}" cy="${Math.round(h)}"/>
+    <a:off x="${fx}" y="${fy}"/>
+    <a:ext cx="${fw}" cy="${fh}"/>
   </a:xfrm>`;
 }
 
@@ -106,6 +157,7 @@ function textBox(
   w: number,
   h: number,
   paragraphs: string,
+  anchor: "t" | "ctr" | "b" = "t",
 ): string {
   return `<p:sp>
     ${nvSp(id, name, true)}
@@ -115,7 +167,7 @@ function textBox(
       <a:noFill/>
     </p:spPr>
     <p:txBody>
-      <a:bodyPr wrap="square" anchor="t"/>
+      <a:bodyPr wrap="square" lIns="114300" tIns="57150" rIns="114300" bIns="57150" anchor="${anchor}"/>
       <a:lstStyle/>
       ${paragraphs}
     </p:txBody>
@@ -222,7 +274,7 @@ function pictureShape(
   return `<p:pic>
     <p:nvPicPr>
       <p:cNvPr id="${id}" name="${escapeXml(name)}"/>
-      <p:cNvPicPr><a:picLocks noChangeAspect="1"/></p:cNvPicPr>
+      <p:cNvPicPr><a:picLocks noChangeAspect="0"/></p:cNvPicPr>
       <p:nvPr/>
     </p:nvPicPr>
     <p:blipFill>
@@ -457,50 +509,51 @@ function slideXml(
 
   switch (layout) {
     case "cover": {
-      // Slidev cover + ppt-master dark full-bleed cover field.
       const subtitle = bullets[0] ?? theme.name;
+      const mediaX = 6629400;
+      const mediaW = SLIDE_W - mediaX - MARGIN;
+      const mediaH = 4572000;
       return finish(theme.primary, [
         ...(showPicture
-          ? [
-              pictureShape(
-                id(),
-                "Illustration",
-                "rId2",
-                6858000,
-                914400,
-                4572000,
-                4114800,
-              ),
-            ]
+          ? [pictureShape(id(), "Illustration", "rId2", mediaX, MARGIN, mediaW, mediaH)]
           : [
-              rectShape(id(), "Orb", 9601200, 685800, 1828800, 1828800, theme.accent, "ellipse"),
+              rectShape(
+                id(),
+                "Orb",
+                SLIDE_W - MARGIN - 1828800,
+                MARGIN,
+                1828800,
+                1828800,
+                theme.accent,
+                "ellipse",
+              ),
             ]),
-        rectShape(id(), "BottomBand", 0, SLIDE_H - 1143000, SLIDE_W, 1143000, theme.secondary),
+        rectShape(id(), "BottomBand", 0, SLIDE_H - 914400, SLIDE_W, 914400, theme.secondary),
         textBox(
           id(),
           "Title",
-          914400,
-          2057400,
+          MARGIN,
+          1943100,
           5486400,
-          2514600,
-          titlePara(slide.title, 5200, theme.textOnAccent, font),
+          2286000,
+          titlePara(slide.title, 4400, theme.textOnAccent, font),
         ),
         textBox(
           id(),
           "Subtitle",
-          914400,
-          4800600,
+          MARGIN,
+          4343400,
           5486400,
-          800000,
+          685800,
           bodyPara(subtitle, 2000, theme.textOnAccent, font),
         ),
       ]);
     }
     case "intro": {
-      // Slidev intro: oversized title + short supporting line.
       const subtitle = bullets[0] ?? theme.name;
+      const textW = showPicture ? 6858000 : SLIDE_W - MARGIN * 2;
       return finish(theme.background, [
-        rectShape(id(), "TopRule", 914400, 1143000, 2286000, 91440, theme.primary),
+        rectShape(id(), "TopRule", MARGIN, 1005840, 2286000, 91440, theme.primary),
         ...(showPicture
           ? [
               pictureShape(
@@ -508,7 +561,7 @@ function slideXml(
                 "Illustration",
                 "rId2",
                 8229600,
-                1371600,
+                BODY_Y,
                 3200400,
                 4114800,
               ),
@@ -517,92 +570,105 @@ function slideXml(
         textBox(
           id(),
           "Title",
-          914400,
-          1600200,
-          6858000,
-          2743200,
-          titlePara(slide.title, 5200, theme.text, font),
+          MARGIN,
+          BODY_Y,
+          textW,
+          2057400,
+          titlePara(slide.title, 4400, theme.text, font),
         ),
         textBox(
           id(),
           "Subtitle",
-          914400,
-          4572000,
-          6858000,
-          1143000,
-          bodyPara(subtitle, 2400, theme.muted, font),
+          MARGIN,
+          3657600,
+          textW,
+          822960,
+          bodyPara(subtitle, 2200, theme.muted, font),
         ),
         ...bullets.slice(1, 3).map((b, i) =>
           textBox(
             id(),
             `Point${i}`,
-            914400,
-            5715000 + i * 400000,
-            6858000,
-            400000,
+            MARGIN,
+            4686300 + i * 571500,
+            textW,
+            514350,
             bodyPara(b, 1600, theme.text, font, accentAt(i)),
           ),
         ),
       ]);
     }
     case "statement": {
-      // Slidev statement: one centered idea, sparse field.
       const line = bullets[0] ?? slide.title;
+      const dot = 457200;
       return finish(theme.background, [
-        rectShape(id(), "AccentDot", 5715000, 914400, 685800, 685800, theme.accent, "ellipse"),
+        rectShape(
+          id(),
+          "AccentDot",
+          (SLIDE_W - dot) / 2,
+          800100,
+          dot,
+          dot,
+          theme.accent,
+          "ellipse",
+        ),
         textBox(
           id(),
           "Statement",
-          1143000,
-          2286000,
-          9906000,
+          MARGIN,
+          1943100,
+          SLIDE_W - MARGIN * 2,
           2743200,
-          titlePara(line, 4000, theme.text, font, "ctr"),
+          titlePara(line, 3600, theme.text, font, "ctr"),
+          "ctr",
         ),
         textBox(
           id(),
           "Attr",
-          1143000,
+          MARGIN,
           5486400,
-          9906000,
+          SLIDE_W - MARGIN * 2,
           685800,
           centeredPara(slide.title, 1600, theme.muted, font),
+          "ctr",
         ),
       ]);
     }
     case "fact": {
-      // Slidev fact: giant centered metric.
       const hero = bullets[0] ?? "100%";
       const support = bullets[1] ?? slide.title;
       return finish(theme.background, [
         textBox(
           id(),
           "Hero",
-          685800,
-          1371600,
-          10820400,
-          3200400,
-          centeredPara(hero, 8000, theme.primary, font, true),
+          MARGIN,
+          1028700,
+          SLIDE_W - MARGIN * 2,
+          2971800,
+          centeredPara(hero, 7200, theme.primary, font, true),
+          "ctr",
         ),
         textBox(
           id(),
           "Support",
-          1371600,
-          4800600,
-          9448800,
-          1143000,
+          MARGIN,
+          4229100,
+          SLIDE_W - MARGIN * 2,
+          822960,
           centeredPara(support, 2400, theme.text, font, true),
+          "ctr",
         ),
         ...(bullets[2]
           ? [
               textBox(
                 id(),
                 "Extra",
-                1371600,
-                5943600,
-                9448800,
-                457200,
+                MARGIN,
+                5257800,
+                SLIDE_W - MARGIN * 2,
+                685800,
                 centeredPara(bullets[2], 1600, theme.muted, font),
+                "ctr",
               ),
             ]
           : []),
@@ -610,147 +676,355 @@ function slideXml(
     }
     case "title": {
       const subtitle = bullets[0] ?? theme.name;
+      const rail = 457200;
+      const orb = 1371600;
       return finish(theme.background, [
-        rectShape(id(), "AccentRail", 0, 0, 914400, SLIDE_H, theme.primary),
-        rectShape(id(), "AccentBand", 914400, 0, SLIDE_W - 914400, 457200, theme.secondary),
-        rectShape(id(), "Orb", 10058400, 4572000, 1524000, 1524000, accentAt(2), "ellipse"),
-        rectShape(id(), "Orb2", 9144000, 5486400, 914400, 914400, accentAt(1), "ellipse"),
-        textBox(id(), "Title", 1371600, 2286000, 9144000, 2286000, titlePara(slide.title, 4800, theme.text, font)),
-        textBox(id(), "Subtitle", 1371600, 4572000, 8229600, 1143000, bodyPara(subtitle, 2000, theme.muted, font)),
+        rectShape(id(), "AccentRail", 0, 0, rail, SLIDE_H, theme.primary),
+        rectShape(id(), "AccentBand", rail, 0, SLIDE_W - rail, 274320, theme.secondary),
+        rectShape(
+          id(),
+          "Orb",
+          SLIDE_W - MARGIN - orb,
+          SLIDE_H - MARGIN - orb,
+          orb,
+          orb,
+          accentAt(2),
+          "ellipse",
+        ),
+        textBox(
+          id(),
+          "Title",
+          rail + MARGIN,
+          2057400,
+          8229600,
+          1600200,
+          titlePara(slide.title, 4000, theme.text, font),
+        ),
+        textBox(
+          id(),
+          "Subtitle",
+          rail + MARGIN,
+          3886200,
+          7315200,
+          914400,
+          bodyPara(subtitle, 2000, theme.muted, font),
+        ),
       ]);
     }
     case "title_split": {
       const subtitle = bullets[0] ?? theme.name;
+      const leftW = 5486400;
+      const rightX = leftW + GUTTER;
+      const rightW = SLIDE_W - rightX - MARGIN;
       return finish(theme.surface, [
-        rectShape(id(), "LeftPanel", 0, 0, 5486400, SLIDE_H, theme.primary),
-        rectShape(id(), "Slash", 4800600, 0, 1371600, SLIDE_H, theme.secondary),
-        rectShape(id(), "Dot", 914400, 5486400, 685800, 685800, theme.accent, "ellipse"),
-        textBox(id(), "Brand", 685800, 2286000, 4114800, 2286000, titlePara(slide.title, 4000, theme.textOnAccent, font)),
-        textBox(id(), "Sub", 6400800, 2743200, 5029200, 2286000, bodyPara(subtitle, 2200, theme.text, font)),
+        rectShape(id(), "LeftPanel", 0, 0, leftW, SLIDE_H, theme.primary),
+        rectShape(id(), "Dot", MARGIN, SLIDE_H - MARGIN - 457200, 457200, 457200, theme.accent, "ellipse"),
+        textBox(
+          id(),
+          "Brand",
+          MARGIN,
+          2057400,
+          leftW - MARGIN * 2,
+          2286000,
+          titlePara(slide.title, 3600, theme.textOnAccent, font),
+        ),
+        textBox(
+          id(),
+          "Sub",
+          rightX,
+          2057400,
+          rightW,
+          1371600,
+          bodyPara(subtitle, 2200, theme.text, font),
+        ),
         ...bullets.slice(1, 3).map((b, i) =>
-          textBox(id(), `Extra${i}`, 6400800, 4572000 + i * 457200, 5029200, 400000, bodyPara(b, 1600, theme.muted, font, accentAt(i))),
+          textBox(
+            id(),
+            `Extra${i}`,
+            rightX,
+            3657600 + i * 685800,
+            rightW,
+            571500,
+            bodyPara(b, 1600, theme.muted, font, accentAt(i)),
+          ),
         ),
       ]);
     }
     case "section":
       return finish(theme.primary, [
-        rectShape(id(), "AccentStripe", 0, SLIDE_H - 685800, SLIDE_W, 685800, theme.secondary),
-        rectShape(id(), "Dot", 457200, 457200, 457200, 457200, theme.accent, "ellipse"),
-        textBox(id(), "Title", 914400, 2286000, 10363200, 2286000, titlePara(slide.title, 4400, theme.textOnAccent, font, "ctr")),
+        rectShape(id(), "AccentStripe", 0, SLIDE_H - 457200, SLIDE_W, 457200, theme.secondary),
+        rectShape(id(), "Dot", MARGIN, MARGIN, 342900, 342900, theme.accent, "ellipse"),
+        textBox(
+          id(),
+          "Title",
+          MARGIN,
+          2057400,
+          SLIDE_W - MARGIN * 2,
+          1714500,
+          titlePara(slide.title, 4000, theme.textOnAccent, font, "ctr"),
+          "ctr",
+        ),
         ...(bullets[0]
-          ? [textBox(id(), "Body", 1371600, 4114800, 9448800, 1143000, centeredPara(bullets[0], 2000, theme.textOnAccent, font))]
+          ? [
+              textBox(
+                id(),
+                "Body",
+                MARGIN,
+                4000500,
+                SLIDE_W - MARGIN * 2,
+                914400,
+                centeredPara(bullets[0], 2000, theme.textOnAccent, font),
+                "ctr",
+              ),
+            ]
           : []),
       ]);
     case "big_number": {
       const hero = bullets[0] ?? "100%";
       const support = bullets.slice(1, 3);
+      const leftW = 4572000;
+      const rightX = leftW + GUTTER;
+      const rightW = SLIDE_W - rightX - MARGIN;
       return finish(theme.background, [
-        rectShape(id(), "Block", 0, 0, 4572000, SLIDE_H, theme.primary),
-        rectShape(id(), "Ribbon", 4572000, 5486400, SLIDE_W - 4572000, 1371600, theme.secondary),
-        textBox(id(), "Title", 5029200, 685800, 6400800, 914400, titlePara(slide.title, 2800, theme.text, font)),
-        textBox(id(), "Hero", 457200, 2057400, 3657600, 2743200, centeredPara(hero, 7200, theme.textOnAccent, font, true)),
+        rectShape(id(), "Block", 0, 0, leftW, SLIDE_H, theme.primary),
+        rectShape(id(), "Ribbon", leftW, SLIDE_H - 457200, SLIDE_W - leftW, 457200, theme.secondary),
+        textBox(
+          id(),
+          "Title",
+          rightX,
+          TITLE_Y,
+          rightW,
+          TITLE_H,
+          titlePara(slide.title, 2600, theme.text, font),
+        ),
+        textBox(
+          id(),
+          "Hero",
+          342900,
+          1943100,
+          leftW - 685800,
+          2971800,
+          centeredPara(hero, 6400, theme.textOnAccent, font, true),
+          "ctr",
+        ),
         ...support.map((b, i) =>
-          textBox(id(), `Support${i}`, 5029200, 2057400 + i * 1143000, 6400800, 914400, bodyPara(b, 2000, theme.text, font, accentAt(i))),
+          textBox(
+            id(),
+            `Support${i}`,
+            rightX,
+            BODY_Y + i * 1143000,
+            rightW,
+            1028700,
+            bodyPara(b, 2000, theme.text, font, accentAt(i)),
+          ),
         ),
       ]);
     }
     case "quote": {
       const quote = bullets[0] ?? slide.title;
+      const barX = MARGIN;
+      const barW = 228600;
+      const textX = barX + barW + GUTTER;
+      const textW = SLIDE_W - textX - MARGIN;
       return finish(theme.background, [
-        rectShape(id(), "Bar", 914400, 1714500, 274320, 3429000, theme.primary),
-        rectShape(id(), "Chip", 914400, 914400, 1371600, 457200, theme.accent, "roundRect"),
-        textBox(id(), "Mark", 1371600, 2057400, 9601200, 914400, titlePara("“", 7200, theme.primary, font)),
-        textBox(id(), "Quote", 1600200, 2743200, 9601200, 2286000, bodyPara(quote, 2800, theme.text, font)),
-        textBox(id(), "Attr", 1600200, 5486400, 9601200, 685800, bodyPara(slide.title, 1800, theme.muted, font)),
+        rectShape(id(), "Bar", barX, BODY_Y, barW, 4114800, theme.primary),
+        textBox(
+          id(),
+          "Quote",
+          textX,
+          BODY_Y,
+          textW,
+          3657600,
+          bodyPara(quote, 2800, theme.text, font),
+        ),
+        textBox(
+          id(),
+          "Attr",
+          textX,
+          5257800,
+          textW,
+          685800,
+          bodyPara(slide.title, 1800, theme.muted, font),
+        ),
       ]);
     }
     case "two_column": {
       const mid = Math.ceil(bullets.length / 2) || 1;
       const left = bullets.slice(0, mid);
       const right = bullets.slice(mid);
+      const slots = colSlots(2);
+      const cardY = BODY_Y;
+      const cardH = SLIDE_H - cardY - MARGIN;
       return finish(theme.background, [
-        rectShape(id(), "Top", 0, 0, SLIDE_W, 274320, theme.primary),
-        textBox(id(), "Title", 685800, 457200, 10820400, 914400, titlePara(slide.title, 3200, theme.text, font)),
-        rectShape(id(), "LeftCard", 685800, 1714500, 5029200, 4114800, theme.surface, "roundRect"),
-        rectShape(id(), "LeftAccent", 685800, 1714500, 5029200, 228600, accentAt(0)),
-        rectShape(id(), "RightCard", 6400800, 1714500, 5029200, 4114800, theme.surface, "roundRect"),
-        rectShape(id(), "RightAccent", 6400800, 1714500, 5029200, 228600, accentAt(1)),
+        rectShape(id(), "Top", 0, 0, SLIDE_W, 228600, theme.primary),
         textBox(
           id(),
-          "LeftBody",
-          914400,
-          2286000,
-          4572000,
-          3200400,
-          left.map((b, i) => bodyPara(b, 1800, theme.text, font, accentAt(i))).join("") || `<a:p/>`,
+          "Title",
+          MARGIN,
+          TITLE_Y,
+          SLIDE_W - MARGIN * 2,
+          TITLE_H,
+          titlePara(slide.title, 3000, theme.text, font),
         ),
-        textBox(
-          id(),
-          "RightBody",
-          6629400,
-          2286000,
-          4572000,
-          3200400,
-          right.map((b, i) => bodyPara(b, 1800, theme.text, font, accentAt(i + 2))).join("") || `<a:p/>`,
-        ),
+        ...slots.flatMap((slot, col) => [
+          rectShape(id(), col === 0 ? "LeftCard" : "RightCard", slot.x, cardY, slot.w, cardH, theme.surface, "roundRect"),
+          rectShape(id(), col === 0 ? "LeftAccent" : "RightAccent", slot.x, cardY, slot.w, 171450, accentAt(col)),
+          textBox(
+            id(),
+            col === 0 ? "LeftBody" : "RightBody",
+            slot.x + 171450,
+            cardY + 342900,
+            slot.w - 342900,
+            cardH - 457200,
+            (col === 0 ? left : right)
+              .map((b, i) => bodyPara(b, 1800, theme.text, font, accentAt(i + col * 2)))
+              .join("") || `<a:p/>`,
+          ),
+        ]),
       ]);
     }
     case "comparison": {
       const left = bullets[0] ?? "Option A";
       const right = bullets[1] ?? "Option B";
+      const gap = 1371600;
+      const slots = colSlots(2, MARGIN, gap);
+      const cardY = BODY_Y;
+      const cardH = SLIDE_H - cardY - MARGIN;
+      const vsW = 914400;
+      const vsX = slots[0]!.x + slots[0]!.w + (gap - vsW) / 2;
+      const vsY = cardY + cardH / 2 - vsW / 2;
       return finish(theme.background, [
-        textBox(id(), "Title", 685800, 457200, 10820400, 914400, titlePara(slide.title, 3200, theme.text, font)),
-        rectShape(id(), "Left", 685800, 1714500, 5029200, 4114800, theme.primary, "roundRect"),
-        rectShape(id(), "Right", 6400800, 1714500, 5029200, 4114800, theme.secondary, "roundRect"),
-        rectShape(id(), "Vs", 5486400, 3429000, 1143000, 914400, theme.accent, "ellipse"),
-        textBox(id(), "VsText", 5486400, 3657600, 1143000, 457200, centeredPara("VS", 2000, theme.textOnAccent, font, true)),
-        textBox(id(), "LeftText", 914400, 2743200, 4572000, 2286000, centeredPara(left, 2400, theme.textOnAccent, font, true)),
-        textBox(id(), "RightText", 6629400, 2743200, 4572000, 2286000, centeredPara(right, 2400, theme.textOnAccent, font, true)),
+        textBox(
+          id(),
+          "Title",
+          MARGIN,
+          TITLE_Y,
+          SLIDE_W - MARGIN * 2,
+          TITLE_H,
+          titlePara(slide.title, 3000, theme.text, font),
+        ),
+        rectShape(id(), "Left", slots[0]!.x, cardY, slots[0]!.w, cardH, theme.primary, "roundRect"),
+        rectShape(id(), "Right", slots[1]!.x, cardY, slots[1]!.w, cardH, theme.secondary, "roundRect"),
+        rectShape(id(), "Vs", vsX, vsY, vsW, vsW, theme.accent, "ellipse"),
+        textBox(
+          id(),
+          "VsText",
+          vsX,
+          vsY,
+          vsW,
+          vsW,
+          centeredPara("VS", 1800, theme.textOnAccent, font, true),
+          "ctr",
+        ),
+        textBox(
+          id(),
+          "LeftText",
+          slots[0]!.x + 171450,
+          cardY + 457200,
+          slots[0]!.w - 342900,
+          cardH - 914400,
+          centeredPara(left, 2400, theme.textOnAccent, font, true),
+          "ctr",
+        ),
+        textBox(
+          id(),
+          "RightText",
+          slots[1]!.x + 171450,
+          cardY + 457200,
+          slots[1]!.w - 342900,
+          cardH - 914400,
+          centeredPara(right, 2400, theme.textOnAccent, font, true),
+          "ctr",
+        ),
       ]);
     }
     case "timeline": {
       const steps = bullets.slice(0, 5);
-      const margin = 685800;
-      const gap = 228600;
-      const stepW =
-        (SLIDE_W - margin * 2 - gap * Math.max(steps.length - 1, 0)) /
-        Math.max(steps.length, 1);
+      const n = Math.max(steps.length, 1);
+      const slots = colSlots(n);
+      const node = 342900;
+      const lineY = 2743200;
+      const cardY = 3314700;
+      const cardH = SLIDE_H - cardY - MARGIN;
       const shapes: string[] = [
-        textBox(id(), "Title", margin, 457200, SLIDE_W - margin * 2, 914400, titlePara(slide.title, 3200, theme.text, font)),
-        rectShape(id(), "Line", margin + stepW / 2, 3200400, SLIDE_W - margin * 2 - stepW, 91440, theme.muted),
+        textBox(
+          id(),
+          "Title",
+          MARGIN,
+          TITLE_Y,
+          SLIDE_W - MARGIN * 2,
+          TITLE_H,
+          titlePara(slide.title, 3000, theme.text, font),
+        ),
       ];
+      if (n > 1) {
+        const lineX = slots[0]!.x + slots[0]!.w / 2;
+        const lineW = slots[n - 1]!.x + slots[n - 1]!.w / 2 - lineX;
+        shapes.push(rectShape(id(), "Line", lineX, lineY + node / 2 - 45720, lineW, 91440, theme.muted));
+      }
       steps.forEach((step, i) => {
-        const x = margin + i * (stepW + gap);
-        shapes.push(rectShape(id(), `Node${i}`, x + stepW / 2 - 228600, 2971800, 457200, 457200, accentAt(i), "ellipse"));
-        shapes.push(rectShape(id(), `Card${i}`, x, 3886200, stepW, 2057400, theme.surface, "roundRect"));
+        const slot = slots[i]!;
+        const nodeX = slot.x + slot.w / 2 - node / 2;
         shapes.push(
-          textBox(id(), `Step${i}`, x + 114300, 4114800, stepW - 228600, 1600200, bodyPara(step, 1500, theme.text, font)),
+          textBox(
+            id(),
+            `Num${i}`,
+            nodeX - 114300,
+            2057400,
+            node + 228600,
+            571500,
+            centeredPara(String(i + 1), 1800, theme.text, font, true),
+            "ctr",
+          ),
         );
+        shapes.push(rectShape(id(), `Node${i}`, nodeX, lineY, node, node, accentAt(i), "ellipse"));
+        shapes.push(rectShape(id(), `Card${i}`, slot.x, cardY, slot.w, cardH, theme.surface, "roundRect"));
         shapes.push(
-          textBox(id(), `Num${i}`, x + stepW / 2 - 228600, 2286000, 457200, 457200, centeredPara(String(i + 1), 1800, theme.text, font, true)),
+          textBox(
+            id(),
+            `Step${i}`,
+            slot.x + 114300,
+            cardY + 171450,
+            slot.w - 228600,
+            cardH - 342900,
+            bodyPara(step, 1500, theme.text, font),
+          ),
         );
       });
       return finish(theme.background, shapes);
     }
     case "process": {
       const steps = bullets.slice(0, 5);
+      const rail = 342900;
+      const rowH = 800100;
+      const rowGap = 114300;
       const shapes: string[] = [
-        rectShape(id(), "Side", 0, 0, 685800, SLIDE_H, theme.primary),
-        textBox(id(), "Title", 1143000, 365760, 10287000, 914400, titlePara(slide.title, 3200, theme.text, font)),
+        rectShape(id(), "Side", 0, 0, rail, SLIDE_H, theme.primary),
+        textBox(
+          id(),
+          "Title",
+          rail + GUTTER,
+          TITLE_Y,
+          SLIDE_W - rail - GUTTER - MARGIN,
+          TITLE_H,
+          titlePara(slide.title, 3000, theme.text, font),
+        ),
       ];
       steps.forEach((step, i) => {
-        const y = 1371600 + i * 1005840;
-        const x = 1143000 + (i % 2) * 457200;
-        shapes.push(rectShape(id(), `Row${i}`, x, y, 9601200, 822960, accentAt(i), "roundRect"));
+        const y = BODY_Y + i * (rowH + rowGap);
+        const x = rail + GUTTER;
+        const w = SLIDE_W - x - MARGIN;
+        shapes.push(rectShape(id(), `Row${i}`, x, y, w, rowH, accentAt(i), "roundRect"));
         shapes.push(
           textBox(
             id(),
             `RowText${i}`,
-            x + 228600,
-            y + 171450,
-            9144000,
-            548640,
+            x + 171450,
+            y,
+            w - 342900,
+            rowH,
             bodyPara(`${i + 1}. ${step}`, 1800, theme.textOnAccent, font),
+            "ctr",
           ),
         );
       });
@@ -758,20 +1032,34 @@ function slideXml(
     }
     case "cards": {
       const cards = bullets.slice(0, 4);
-      const gap = 228600;
-      const margin = 685800;
-      const cardW =
-        (SLIDE_W - margin * 2 - gap * Math.max(cards.length - 1, 0)) /
-        Math.max(cards.length, 1);
+      const slots = colSlots(Math.max(cards.length, 1));
+      const cardY = BODY_Y;
+      const cardH = SLIDE_H - cardY - MARGIN;
       const shapes: string[] = [
-        rectShape(id(), "TopBar", 0, 0, SLIDE_W, 274320, theme.primary),
-        textBox(id(), "Title", margin, 457200, SLIDE_W - margin * 2, 1143000, titlePara(slide.title, 3200, theme.text, font)),
+        rectShape(id(), "TopBar", 0, 0, SLIDE_W, 171450, theme.primary),
+        textBox(
+          id(),
+          "Title",
+          MARGIN,
+          TITLE_Y,
+          SLIDE_W - MARGIN * 2,
+          TITLE_H,
+          titlePara(slide.title, 3000, theme.text, font),
+        ),
       ];
       cards.forEach((bullet, i) => {
-        const x = margin + i * (cardW + gap);
-        shapes.push(rectShape(id(), `Card${i}`, x, 2057400, cardW, 3657600, accentAt(i), "roundRect"));
+        const slot = slots[i]!;
+        shapes.push(rectShape(id(), `Card${i}`, slot.x, cardY, slot.w, cardH, accentAt(i), "roundRect"));
         shapes.push(
-          textBox(id(), `CardText${i}`, x + 137160, 2286000, cardW - 274320, 3200400, bodyPara(bullet, 1600, theme.textOnAccent, font)),
+          textBox(
+            id(),
+            `CardText${i}`,
+            slot.x + 171450,
+            cardY + 228600,
+            slot.w - 342900,
+            cardH - 457200,
+            bodyPara(bullet, 1600, theme.textOnAccent, font),
+          ),
         );
       });
       return finish(theme.background, shapes);
@@ -779,21 +1067,42 @@ function slideXml(
     case "mosaic": {
       const tiles = bullets.slice(0, 4);
       while (tiles.length < 4) tiles.push("");
+      const gridY = BODY_Y;
+      const gridH = SLIDE_H - gridY - MARGIN;
+      const tileH = (gridH - GUTTER) / 2;
+      const tileW = (SLIDE_W - MARGIN * 2 - GUTTER) / 2;
       const positions = [
-        [685800, 1371600],
-        [6400800, 1371600],
-        [685800, 4114800],
-        [6400800, 4114800],
+        [MARGIN, gridY],
+        [MARGIN + tileW + GUTTER, gridY],
+        [MARGIN, gridY + tileH + GUTTER],
+        [MARGIN + tileW + GUTTER, gridY + tileH + GUTTER],
       ] as const;
       const shapes: string[] = [
-        textBox(id(), "Title", 685800, 365760, 10820400, 800000, titlePara(slide.title, 3000, theme.text, font)),
+        textBox(
+          id(),
+          "Title",
+          MARGIN,
+          TITLE_Y,
+          SLIDE_W - MARGIN * 2,
+          TITLE_H,
+          titlePara(slide.title, 3000, theme.text, font),
+        ),
       ];
       tiles.forEach((tile, i) => {
         const [x, y] = positions[i]!;
-        shapes.push(rectShape(id(), `Tile${i}`, x, y, 5029200, 2286000, accentAt(i), "roundRect"));
+        shapes.push(rectShape(id(), `Tile${i}`, x, y, tileW, tileH, accentAt(i), "roundRect"));
         if (tile) {
           shapes.push(
-            textBox(id(), `TileText${i}`, x + 228600, y + 457200, 4572000, 1371600, bodyPara(tile, 1800, theme.textOnAccent, font)),
+            textBox(
+              id(),
+              `TileText${i}`,
+              x + 171450,
+              y + 228600,
+              tileW - 342900,
+              tileH - 457200,
+              bodyPara(tile, 1800, theme.textOnAccent, font),
+              "ctr",
+            ),
           );
         }
       });
@@ -801,121 +1110,298 @@ function slideXml(
     }
     case "agenda": {
       const items = bullets.slice(0, 6);
+      const headerH = 1143000;
+      const rowH = 685800;
+      const rowGap = 114300;
       const shapes: string[] = [
-        rectShape(id(), "Header", 0, 0, SLIDE_W, 1371600, theme.primary),
-        textBox(id(), "Title", 685800, 365760, 10820400, 800000, titlePara(slide.title, 3200, theme.textOnAccent, font)),
+        rectShape(id(), "Header", 0, 0, SLIDE_W, headerH, theme.primary),
+        textBox(
+          id(),
+          "Title",
+          MARGIN,
+          228600,
+          SLIDE_W - MARGIN * 2,
+          685800,
+          titlePara(slide.title, 3000, theme.textOnAccent, font),
+        ),
       ];
       items.forEach((item, i) => {
-        const y = 1714500 + i * 800100;
-        shapes.push(rectShape(id(), `Num${i}`, 685800, y, 685800, 685800, accentAt(i), "roundRect"));
+        const y = headerH + 228600 + i * (rowH + rowGap);
+        const num = 685800;
+        shapes.push(rectShape(id(), `Num${i}`, MARGIN, y, num, rowH, accentAt(i), "roundRect"));
         shapes.push(
-          textBox(id(), `NumText${i}`, 685800, y + 114300, 685800, 457200, centeredPara(String(i + 1), 1800, theme.textOnAccent, font, true)),
+          textBox(
+            id(),
+            `NumText${i}`,
+            MARGIN,
+            y,
+            num,
+            rowH,
+            centeredPara(String(i + 1), 1800, theme.textOnAccent, font, true),
+            "ctr",
+          ),
         );
-        shapes.push(textBox(id(), `Item${i}`, 1600200, y + 114300, 9601200, 457200, bodyPara(item, 2000, theme.text, font)));
+        shapes.push(
+          textBox(
+            id(),
+            `Item${i}`,
+            MARGIN + num + GUTTER,
+            y,
+            SLIDE_W - MARGIN * 2 - num - GUTTER,
+            rowH,
+            bodyPara(item, 2000, theme.text, font),
+            "ctr",
+          ),
+        );
       });
       return finish(theme.background, shapes);
     }
     case "checklist": {
       const items = bullets.slice(0, 6);
+      const rowH = 685800;
+      const rowGap = 114300;
       const shapes: string[] = [
-        textBox(id(), "Title", 685800, 365760, 10820400, 914400, titlePara(slide.title, 3200, theme.text, font)),
-        rectShape(id(), "Underline", 685800, 1143000, 2286000, 91440, theme.accent),
+        textBox(
+          id(),
+          "Title",
+          MARGIN,
+          TITLE_Y,
+          SLIDE_W - MARGIN * 2,
+          TITLE_H,
+          titlePara(slide.title, 3000, theme.text, font),
+        ),
+        rectShape(id(), "Underline", MARGIN, TITLE_Y + TITLE_H - 57150, 2286000, 91440, theme.accent),
       ];
       items.forEach((item, i) => {
-        const y = 1485900 + i * 822960;
-        shapes.push(rectShape(id(), `Row${i}`, 685800, y, 10820400, 685800, theme.surface, "roundRect"));
-        shapes.push(rectShape(id(), `Check${i}`, 914400, y + 171450, 342900, 342900, accentAt(i), "ellipse"));
-        shapes.push(textBox(id(), `Item${i}`, 1485900, y + 171450, 9601200, 400000, bodyPara(item, 1800, theme.text, font)));
+        const y = BODY_Y + i * (rowH + rowGap);
+        const check = 342900;
+        shapes.push(
+          rectShape(id(), `Row${i}`, MARGIN, y, SLIDE_W - MARGIN * 2, rowH, theme.surface, "roundRect"),
+        );
+        shapes.push(
+          rectShape(
+            id(),
+            `Check${i}`,
+            MARGIN + 171450,
+            y + (rowH - check) / 2,
+            check,
+            check,
+            accentAt(i),
+            "ellipse",
+          ),
+        );
+        shapes.push(
+          textBox(
+            id(),
+            `Item${i}`,
+            MARGIN + 171450 + check + GUTTER,
+            y,
+            SLIDE_W - MARGIN * 2 - check - GUTTER - 342900,
+            rowH,
+            bodyPara(item, 1800, theme.text, font),
+            "ctr",
+          ),
+        );
       });
       return finish(theme.background, shapes);
     }
     case "banner": {
       const lead = bullets[0] ?? "";
-      const rest = bullets.slice(1, 4);
+      const rest = bullets.slice(1, 3);
+      const bandY = 1943100;
+      const bandH = 2286000;
       return finish(theme.background, [
-        textBox(id(), "Title", 685800, 457200, 10820400, 914400, titlePara(slide.title, 3200, theme.text, font)),
-        rectShape(id(), "Banner", 0, 2057400, SLIDE_W, 2286000, theme.primary),
-        rectShape(id(), "Stripe", 0, 2057400, SLIDE_W, 228600, theme.secondary),
-        textBox(id(), "Lead", 914400, 2514600, 10363200, 1371600, centeredPara(lead, 3200, theme.textOnAccent, font, true)),
+        textBox(
+          id(),
+          "Title",
+          MARGIN,
+          TITLE_Y,
+          SLIDE_W - MARGIN * 2,
+          TITLE_H,
+          titlePara(slide.title, 3000, theme.text, font),
+        ),
+        rectShape(id(), "Banner", 0, bandY, SLIDE_W, bandH, theme.primary),
+        rectShape(id(), "Stripe", 0, bandY, SLIDE_W, 171450, theme.secondary),
+        textBox(
+          id(),
+          "Lead",
+          MARGIN,
+          bandY + 342900,
+          SLIDE_W - MARGIN * 2,
+          bandH - 514350,
+          centeredPara(lead, 2800, theme.textOnAccent, font, true),
+          "ctr",
+        ),
         ...rest.map((b, i) =>
-          textBox(id(), `Rest${i}`, 914400, 4572000 + i * 457200, 10363200, 400000, bodyPara(b, 1800, theme.text, font, accentAt(i))),
+          textBox(
+            id(),
+            `Rest${i}`,
+            MARGIN,
+            bandY + bandH + 228600 + i * 571500,
+            SLIDE_W - MARGIN * 2,
+            514350,
+            bodyPara(b, 1800, theme.text, font, accentAt(i)),
+          ),
         ),
       ]);
     }
     case "split_media": {
-      const left = bullets.slice(0, Math.ceil(bullets.length / 2) || 1);
-      const rightNote = bullets[bullets.length - 1] ?? theme.name;
+      const left = bullets.slice(0, Math.max(1, bullets.length - (bullets.length > 1 ? 1 : 0)));
+      const rightNote = bullets.length > 1 ? bullets[bullets.length - 1]! : theme.name;
+      const mediaX = 6400800;
+      const mediaW = SLIDE_W - mediaX;
+      const textW = mediaX - MARGIN - GUTTER;
+      const labelH = 914400;
       return finish(theme.background, [
-        textBox(id(), "Title", 685800, 365760, 5486400, 914400, titlePara(slide.title, 3000, theme.text, font)),
+        textBox(
+          id(),
+          "Title",
+          MARGIN,
+          TITLE_Y,
+          textW,
+          TITLE_H,
+          titlePara(slide.title, 2800, theme.text, font),
+        ),
         ...(showPicture
-          ? [
-              pictureShape(
-                id(),
-                "Illustration",
-                "rId2",
-                6858000,
-                0,
-                5334000,
-                SLIDE_H,
-              ),
-            ]
+          ? [pictureShape(id(), "Illustration", "rId2", mediaX, 0, mediaW, SLIDE_H)]
           : [
-              rectShape(id(), "Media", 6858000, 0, 5334000, SLIDE_H, theme.primary),
-              rectShape(id(), "MediaOrb", 8229600, 4114800, 2286000, 2286000, theme.secondary, "ellipse"),
+              rectShape(id(), "Media", mediaX, 0, mediaW, SLIDE_H, theme.primary),
+              rectShape(
+                id(),
+                "MediaOrb",
+                mediaX + mediaW - 2286000 - MARGIN,
+                SLIDE_H - 2286000 - MARGIN,
+                2286000,
+                2286000,
+                theme.secondary,
+                "ellipse",
+              ),
             ]),
-        textBox(id(), "MediaLabel", 7315200, 5486400, 4114800, 800000, centeredPara(rightNote, 1800, theme.textOnAccent, font, true)),
+        rectShape(id(), "LabelBar", mediaX, SLIDE_H - labelH, mediaW, labelH, theme.secondary),
+        textBox(
+          id(),
+          "MediaLabel",
+          mediaX + 171450,
+          SLIDE_H - labelH,
+          mediaW - 342900,
+          labelH,
+          centeredPara(rightNote, 1600, theme.textOnAccent, font, true),
+          "ctr",
+        ),
         textBox(
           id(),
           "Body",
-          685800,
-          1485900,
-          5486400,
-          4572000,
+          MARGIN,
+          BODY_Y,
+          textW,
+          SLIDE_H - BODY_Y - MARGIN,
           left.map((b, i) => bodyPara(b, 2000, theme.text, font, accentAt(i))).join("") || `<a:p/>`,
         ),
       ]);
     }
     case "closing": {
       const cta = bullets[0] ?? "Thank you";
+      const heroH = 3657600;
+      const pic = 2743200;
       return finish(theme.background, [
-        rectShape(id(), "Hero", 0, 0, SLIDE_W, 4114800, theme.primary),
+        rectShape(id(), "Hero", 0, 0, SLIDE_W, heroH, theme.primary),
         ...(showPicture
           ? [
               pictureShape(
                 id(),
                 "Illustration",
                 "rId2",
-                8229600,
-                457200,
-                3200400,
-                3200400,
+                SLIDE_W - MARGIN - pic,
+                (heroH - pic) / 2,
+                pic,
+                pic,
               ),
             ]
           : [
-              rectShape(id(), "AccentCorner", SLIDE_W - 2286000, 0, 2286000, 2286000, theme.secondary),
+              rectShape(
+                id(),
+                "AccentCorner",
+                SLIDE_W - 2057400,
+                0,
+                2057400,
+                2057400,
+                theme.secondary,
+              ),
             ]),
-        textBox(id(), "Title", 914400, 1371600, 6858000, 1714500, titlePara(slide.title, 4000, theme.textOnAccent, font)),
-        textBox(id(), "CTA", 914400, 4800600, 9144000, 1143000, titlePara(cta, 2400, theme.text, font)),
+        textBox(
+          id(),
+          "Title",
+          MARGIN,
+          1371600,
+          6400800,
+          1714500,
+          titlePara(slide.title, 3600, theme.textOnAccent, font),
+        ),
+        textBox(
+          id(),
+          "CTA",
+          MARGIN,
+          heroH + 228600,
+          9601200,
+          685800,
+          titlePara(cta, 2400, theme.text, font),
+        ),
         ...bullets.slice(1, 3).map((bullet, i) =>
-          textBox(id(), `Point${i}`, 914400, 5486400 + i * 457200, 9144000, 400000, bodyPara(bullet, 1600, theme.muted, font, accentAt(i))),
+          textBox(
+            id(),
+            `Point${i}`,
+            MARGIN,
+            heroH + 1028700 + i * 514350,
+            9601200,
+            457200,
+            bodyPara(bullet, 1600, theme.muted, font, accentAt(i)),
+          ),
         ),
       ]);
     }
     case "content":
     default: {
       const accent = accentAt(index);
+      const rail = 342900;
+      const panelY = BODY_Y;
+      const panelH = SLIDE_H - panelY - MARGIN;
       return finish(theme.background, [
-        rectShape(id(), "Rail", 0, 0, 457200, SLIDE_H, accent),
-        rectShape(id(), "Panel", 685800, 1371600, 10820400, 4800600, theme.surface, "roundRect"),
-        rectShape(id(), "Underline", 685800, 1143000, 2743200, 91440, theme.accent),
-        textBox(id(), "Title", 685800, 365760, 10820400, 914400, titlePara(slide.title, 3200, theme.text, font)),
+        rectShape(id(), "Rail", 0, 0, rail, SLIDE_H, accent),
+        rectShape(
+          id(),
+          "Panel",
+          rail + GUTTER,
+          panelY,
+          SLIDE_W - rail - GUTTER - MARGIN,
+          panelH,
+          theme.surface,
+          "roundRect",
+        ),
+        textBox(
+          id(),
+          "Title",
+          rail + GUTTER,
+          TITLE_Y,
+          SLIDE_W - rail - GUTTER - MARGIN,
+          TITLE_H,
+          titlePara(slide.title, 3000, theme.text, font),
+        ),
+        rectShape(
+          id(),
+          "Underline",
+          rail + GUTTER,
+          TITLE_Y + TITLE_H - 57150,
+          2286000,
+          91440,
+          theme.accent,
+        ),
         textBox(
           id(),
           "Body",
-          914400,
-          1600200,
-          10058400,
-          4343400,
+          rail + GUTTER + 171450,
+          panelY + 171450,
+          SLIDE_W - rail - GUTTER - MARGIN - 342900,
+          panelH - 342900,
           bullets.map((bullet, i) => bodyPara(bullet, 2000, theme.text, font, accentAt(i))).join("") ||
             `<a:p><a:endParaRPr lang="en-US"/></a:p>`,
         ),
