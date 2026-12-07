@@ -4,7 +4,6 @@ import {
   createAssetId,
   imageExtensionForMime,
   t,
-  type AppSettings,
   type DeckAsset,
   type Locale,
 } from "@apeoffice/shared";
@@ -13,7 +12,6 @@ export type LibraryAsset = DeckAsset & { previewUrl: string };
 
 type Props = {
   locale: Locale;
-  settings: AppSettings;
   assets: LibraryAsset[];
   onChange: (assets: LibraryAsset[]) => void;
 };

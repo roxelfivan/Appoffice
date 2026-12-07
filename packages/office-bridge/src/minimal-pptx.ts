@@ -383,12 +383,15 @@ function motifForLayout(layout: SlideLayoutId): IllustrationMotif | null {
     case "closing":
       return "orbs";
     case "split_media":
+    case "picture_caption":
       return "waves";
     case "intro":
     case "banner":
+    case "kpi_row":
       return "bars";
     case "section":
     case "title_split":
+    case "matrix":
       return "grid";
     default:
       return null;
@@ -733,6 +736,31 @@ function slideXml(
           "ctr",
         ),
         ...sidePhotoShapes(id, sidePhoto, photoW, photoH),
+      ]);
+    }
+    case "hero_statement": {
+      // presentation_core 10_hero_statement — full-field claim page
+      const line = bullets[0] ?? slide.title;
+      return finish(theme.primary, [
+        rectShape(id(), "AccentBar", MARGIN, 1600200, 1371600, 114300, theme.accent),
+        textBox(
+          id(),
+          "Hero",
+          MARGIN,
+          1943100,
+          SLIDE_W - MARGIN * 2,
+          2971800,
+          titlePara(line, 4000, theme.textOnAccent, font),
+        ),
+        textBox(
+          id(),
+          "Attr",
+          MARGIN,
+          5257800,
+          SLIDE_W - MARGIN * 2,
+          685800,
+          bodyPara(slide.title, 1800, theme.textOnAccent, font),
+        ),
       ]);
     }
     case "fact": {
@@ -1164,6 +1192,252 @@ function slideXml(
       });
       shapes.push(...sidePhotoShapes(id, sidePhoto, photoW, photoH));
       return finish(theme.background, shapes);
+    }
+    case "kpi_row": {
+      // report_core 07_kpi_row / presentation_core 13_kpi_dashboard
+      const kpis = bullets.slice(0, 4);
+      const slots = colSlots(Math.max(kpis.length, 1), MARGIN, GUTTER, textRight(sidePhoto));
+      const shapes: string[] = [
+        textBox(
+          id(),
+          "Title",
+          MARGIN,
+          TITLE_Y,
+          textRight(sidePhoto) - MARGIN,
+          TITLE_H,
+          titlePara(slide.title, 2800, theme.text, font),
+        ),
+      ];
+      slots.forEach((slot, i) => {
+        const value = kpis[i] ?? "";
+        shapes.push(
+          rectShape(id(), `KpiBg${i}`, slot.x, BODY_Y, slot.w, BODY_H, theme.surface, "roundRect"),
+          rectShape(id(), `KpiRule${i}`, slot.x, BODY_Y, slot.w, 91440, accentAt(i)),
+          textBox(
+            id(),
+            `Kpi${i}`,
+            slot.x + INSET,
+            BODY_Y + 457200,
+            slot.w - INSET * 2,
+            BODY_H - 685800,
+            centeredPara(value, bodySize(value, 2800), theme.text, font, true),
+            "ctr",
+          ),
+        );
+      });
+      shapes.push(...sidePhotoShapes(id, sidePhoto, photoW, photoH));
+      return finish(theme.background, shapes);
+    }
+    case "three_block": {
+      // report_core 06_three_block
+      const items = bullets.slice(0, 3);
+      while (items.length < 3) items.push("");
+      const slots = colSlots(3);
+      const shapes: string[] = [
+        textBox(
+          id(),
+          "Title",
+          MARGIN,
+          TITLE_Y,
+          SLIDE_W - MARGIN * 2,
+          TITLE_H,
+          titlePara(slide.title, 2800, theme.text, font),
+        ),
+      ];
+      slots.forEach((slot, i) => {
+        const item = items[i] ?? "";
+        shapes.push(
+          rectShape(id(), `Block${i}`, slot.x, BODY_Y, slot.w, BODY_H, theme.surface, "roundRect"),
+          rectShape(id(), `BlockAccent${i}`, slot.x, BODY_Y, slot.w, 114300, accentAt(i)),
+          textBox(
+            id(),
+            `BlockText${i}`,
+            slot.x + INSET,
+            BODY_Y + 342900,
+            slot.w - INSET * 2,
+            BODY_H - 457200,
+            bodyPara(item, bodySize(item, 1800), theme.text, font),
+          ),
+        );
+      });
+      return finish(theme.background, shapes);
+    }
+    case "matrix": {
+      // report_core 11_matrix_2x2
+      const cells = bullets.slice(0, 4);
+      while (cells.length < 4) cells.push("");
+      const slots = gridSlots(4);
+      const shapes: string[] = [
+        textBox(
+          id(),
+          "Title",
+          MARGIN,
+          TITLE_Y,
+          SLIDE_W - MARGIN * 2,
+          TITLE_H,
+          titlePara(slide.title, 2800, theme.text, font),
+        ),
+      ];
+      slots.forEach((slot, i) => {
+        const cell = cells[i] ?? "";
+        shapes.push(
+          rectShape(id(), `Cell${i}`, slot.x, slot.y, slot.w, slot.h, theme.surface),
+          rectShape(id(), `CellEdge${i}`, slot.x, slot.y, 91440, slot.h, accentAt(i)),
+          textBox(
+            id(),
+            `CellText${i}`,
+            slot.x + 228600,
+            slot.y + INSET,
+            slot.w - 342900,
+            slot.h - INSET * 2,
+            bodyPara(cell, bodySize(cell, 1800), theme.text, font),
+            "ctr",
+          ),
+        );
+      });
+      return finish(theme.background, shapes);
+    }
+    case "triptych": {
+      // editorial_bleed 07_triptych — three vertical panels
+      const panels = bullets.slice(0, 3);
+      while (panels.length < 3) panels.push("");
+      const slots = colSlots(3, MARGIN, GUTTER / 2);
+      const shapes: string[] = [
+        textBox(
+          id(),
+          "Title",
+          MARGIN,
+          TITLE_Y,
+          SLIDE_W - MARGIN * 2,
+          TITLE_H,
+          titlePara(slide.title, 2800, theme.text, font),
+        ),
+      ];
+      slots.forEach((slot, i) => {
+        const panel = panels[i] ?? "";
+        shapes.push(
+          rectShape(id(), `Panel${i}`, slot.x, BODY_Y, slot.w, BODY_H, accentAt(i)),
+          textBox(
+            id(),
+            `PanelText${i}`,
+            slot.x + INSET,
+            BODY_Y + INSET,
+            slot.w - INSET * 2,
+            BODY_H - INSET * 2,
+            bodyPara(panel, bodySize(panel, 1800), theme.textOnAccent, font),
+            "t",
+          ),
+        );
+      });
+      return finish(theme.background, shapes);
+    }
+    case "data_story": {
+      // presentation_core 15_data_story — insight + supporting list
+      const insight = bullets[0] ?? slide.title;
+      const support = bullets.slice(1, 5);
+      const right = textRight(sidePhoto);
+      const insightW = Math.min(4572000, right - MARGIN);
+      const listX = insightW + MARGIN + GUTTER;
+      const listW = Math.max(2286000, right - listX);
+      const shapes: string[] = [
+        textBox(
+          id(),
+          "Title",
+          MARGIN,
+          TITLE_Y,
+          right - MARGIN,
+          TITLE_H,
+          titlePara(slide.title, 2800, theme.text, font),
+        ),
+        rectShape(id(), "InsightPanel", MARGIN, BODY_Y, insightW, BODY_H, theme.primary, "roundRect"),
+        textBox(
+          id(),
+          "Insight",
+          MARGIN + INSET,
+          BODY_Y + 457200,
+          insightW - INSET * 2,
+          BODY_H - 685800,
+          titlePara(insight, 3200, theme.textOnAccent, font),
+          "ctr",
+        ),
+      ];
+      support.forEach((item, i) => {
+        const rowH = BODY_H / Math.max(support.length, 1);
+        shapes.push(
+          textBox(
+            id(),
+            `Support${i}`,
+            listX,
+            BODY_Y + i * rowH,
+            listW,
+            rowH - 91440,
+            bodyPara(item, bodySize(item, 1800), theme.text, font, accentAt(i)),
+            "ctr",
+            { fill: theme.surface, prst: "roundRect" },
+          ),
+        );
+      });
+      shapes.push(...sidePhotoShapes(id, sidePhoto, photoW, photoH));
+      return finish(theme.background, shapes);
+    }
+    case "picture_caption": {
+      // presentation_core 09_picture_caption — media with caption strip
+      const caption = bullets[0] ?? slide.title;
+      const note = bullets[1] ?? theme.name;
+      const stripH = 1600200;
+      const stripY = SLIDE_H - stripH;
+      const captionY = stripY + 171450;
+      const captionH = 685800;
+      const noteY = captionY + captionH + 114300;
+      const noteH = SLIDE_H - noteY - 171450;
+      return finish(theme.background, [
+        ...(showPicture
+          ? [
+              pictureShape(
+                id(),
+                "Illustration",
+                "rId2",
+                0,
+                0,
+                SLIDE_W,
+                stripY,
+                photoW,
+                photoH,
+              ),
+            ]
+          : [
+              rectShape(id(), "Media", 0, 0, SLIDE_W, stripY, theme.primary),
+              rectShape(
+                id(),
+                "MediaOrb",
+                SLIDE_W - 2743200,
+                stripY / 2 - 914400,
+                1828800,
+                1828800,
+                theme.secondary,
+                "ellipse",
+              ),
+            ]),
+        rectShape(id(), "CaptionStrip", 0, stripY, SLIDE_W, stripH, theme.surface),
+        textBox(
+          id(),
+          "Caption",
+          MARGIN,
+          captionY,
+          SLIDE_W - MARGIN * 2,
+          captionH,
+          titlePara(caption, 2400, theme.text, font),
+        ),
+        textBox(
+          id(),
+          "Note",
+          MARGIN,
+          noteY,
+          SLIDE_W - MARGIN * 2,
+          Math.max(228600, noteH),
+          bodyPara(note, 1600, theme.muted, font),
+        ),
+      ]);
     }
     case "mosaic": {
       const tiles = bullets.slice(0, 4);

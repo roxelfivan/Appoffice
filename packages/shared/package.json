@@ -1,6 +1,6 @@
 {
   "name": "@apeoffice/shared",
-  "version": "0.0.5",
+  "version": "0.0.6",
   "private": true,
   "type": "module",
   "main": "./src/index.ts",
@@ -12,7 +12,7 @@
   "scripts": {
     "build": "tsc -p tsconfig.json --noEmit",
     "typecheck": "tsc -p tsconfig.json --noEmit",
-    "test": "node --import tsx --test src/settings-store.test.ts src/deck.test.ts src/templates.test.ts src/slide-count.test.ts"
+    "test": "node --import tsx --test src/settings-store.test.ts src/deck.test.ts src/templates.test.ts src/slide-count.test.ts src/ppt-file-templates.test.ts src/content-shape.test.ts src/gallery-slide-roster.test.ts src/components.test.ts"
   },
   "devDependencies": {
     "tsx": "^4.20.5",

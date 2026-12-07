@@ -7,15 +7,19 @@ import {
   hasApiKey,
   MAX_SLIDE_COUNT,
   MIN_SLIDE_COUNT,
+  gallerySvgPreviewForExample,
   t,
   type AppSettings,
   type DeckStyleTokens,
   type DeckThemeId,
+  type GallerySvgPreviewSlide,
   type GenerationJob,
+  type PptFileTemplate,
   type SlideSpec,
 } from "@apeoffice/shared";
 import { AppShell } from "./components/AppShell";
 import { AssetsPanel, type LibraryAsset } from "./components/AssetsPanel";
+import { PptTemplatePanel } from "./components/PptTemplatePanel";
 import { SettingsModal } from "./components/SettingsModal";
 import { SlidesStage } from "./components/SlidesStage";
 import { TemplatePicker } from "./components/TemplatePicker";
@@ -43,8 +47,18 @@ export function App() {
   const [openedPath, setOpenedPath] = useState<string | null>(null);
   const [themeId, setThemeId] = useState<DeckThemeId | undefined>();
   const [deckStyle, setDeckStyle] = useState<Partial<DeckStyleTokens> | undefined>();
-  const [mainTab, setMainTab] = useState<"generate" | "assets">("generate");
+  const [mainTab, setMainTab] = useState<"generate" | "assets" | "pptTemplate">(
+    "generate",
+  );
   const [assets, setAssets] = useState<LibraryAsset[]>([]);
+  const [pptTemplate, setPptTemplate] = useState<PptFileTemplate | null>(null);
+  const [pptPreviewSlides, setPptPreviewSlides] = useState<SlideSpec[]>([]);
+  const [pptTemplateBytes, setPptTemplateBytes] = useState<Uint8Array | null>(
+    null,
+  );
+  const [galleryPreview, setGalleryPreview] = useState<
+    GallerySvgPreviewSlide[] | null
+  >(null);
   const assetsRef = useRef(assets);
   assetsRef.current = assets;
 
@@ -67,10 +81,72 @@ export function App() {
     try {
       const artifactsDir =
         (await window.apeoffice?.artifactsDir()) ?? "artifacts";
+      const colorPresetId = templateId;
+
+      let availableTemplateIds: string[] = [];
+      if (window.apeoffice?.listPptTemplateFiles) {
+        const files = await window.apeoffice.listPptTemplateFiles();
+        availableTemplateIds = files.map((name) =>
+          name.replace(/\.pptx$/i, ""),
+        );
+      } else {
+        try {
+          const response = await fetch("/ppt_template/manifest.json");
+          if (response.ok) {
+            const manifest = (await response.json()) as {
+              templates?: Array<{ id?: string; fileName?: string }>;
+            };
+            availableTemplateIds = (manifest.templates ?? [])
+              .map((row) => row.id ?? row.fileName?.replace(/\.pptx$/i, ""))
+              .filter((id): id is string => Boolean(id));
+          }
+        } catch {
+          availableTemplateIds = [];
+        }
+      }
+
+      const byteCache = new Map<string, Uint8Array>();
+      const loadTemplateBytes = async (templateIdKey: string) => {
+        const hit = byteCache.get(templateIdKey);
+        if (hit) return hit;
+        const fileName = templateIdKey.endsWith(".pptx")
+          ? templateIdKey
+          : `${templateIdKey}.pptx`;
+        try {
+          let buffer: Uint8Array | null = null;
+          if (window.apeoffice?.readPptTemplateFile) {
+            const base64 = await window.apeoffice.readPptTemplateFile(fileName);
+            buffer = base64ToBytes(base64);
+          } else {
+            const response = await fetch(
+              `/ppt_template/${encodeURIComponent(fileName)}`,
+            );
+            if (!response.ok) return null;
+            buffer = new Uint8Array(await response.arrayBuffer());
+          }
+          // Truncated gallery downloads (PK header, no EOCD) must not reach JSZip.
+          if (
+            !buffer ||
+            buffer.byteLength < 22 ||
+            buffer[0] !== 0x50 ||
+            buffer[1] !== 0x4b
+          ) {
+            return null;
+          }
+          byteCache.set(templateIdKey, buffer);
+          return buffer;
+        } catch (error) {
+          return null;
+        }
+      };
+
       const result = await generateDeck({
         prompt: prompt.trim(),
         settings,
-        templateId,
+        templateId: colorPresetId,
+        themeId: undefined,
+        availableTemplateIds,
+        loadTemplateBytes,
         slideCount: clampSlideCount(slideCount),
         assets: assets.map(({ previewUrl: _preview, ...asset }) => asset),
         artifactsDir,
@@ -103,6 +179,7 @@ export function App() {
         setSlides(result.pages ?? []);
         setThemeId(result.outline?.themeId);
         setDeckStyle(result.outline?.style);
+        setGalleryPreview(null);
       }
     } catch (error) {
       const message = error instanceof Error ? error.message : String(error);
@@ -127,6 +204,7 @@ export function App() {
     setSlides(opened.slides);
     setThemeId(undefined);
     setDeckStyle(undefined);
+    setGalleryPreview(null);
   }
 
   async function onOpenLocalFile(file: File) {
@@ -136,6 +214,7 @@ export function App() {
     setSlides(opened.slides);
     setThemeId(undefined);
     setDeckStyle(undefined);
+    setGalleryPreview(null);
   }
 
   return (
@@ -160,7 +239,7 @@ export function App() {
             <div
               className="workspace-tabs"
               role="tablist"
-              aria-label={`${t(locale, "nav.generate")} / ${t(locale, "nav.assets")}`}
+              aria-label={`${t(locale, "nav.generate")} / ${t(locale, "nav.pptTemplate")} / ${t(locale, "nav.assets")}`}
             >
               <button
                 type="button"
@@ -176,6 +255,21 @@ export function App() {
                 onClick={() => setMainTab("generate")}
               >
                 {t(locale, "nav.generate")}
+              </button>
+              <button
+                type="button"
+                role="tab"
+                id="tab-ppt-template"
+                aria-controls="panel-ppt-template"
+                aria-selected={mainTab === "pptTemplate"}
+                className={
+                  mainTab === "pptTemplate"
+                    ? "workspace-tabs__tab is-selected"
+                    : "workspace-tabs__tab"
+                }
+                onClick={() => setMainTab("pptTemplate")}
+              >
+                {t(locale, "nav.pptTemplate")}
               </button>
               <button
                 type="button"
@@ -199,9 +293,36 @@ export function App() {
               <div id="panel-assets" role="tabpanel" aria-labelledby="tab-assets">
                 <AssetsPanel
                   locale={locale}
-                  settings={settings}
                   assets={assets}
                   onChange={setAssets}
+                />
+              </div>
+            ) : mainTab === "pptTemplate" ? (
+              <div
+                id="panel-ppt-template"
+                role="tabpanel"
+                aria-labelledby="tab-ppt-template"
+              >
+                <PptTemplatePanel
+                  locale={locale}
+                  selectedId={pptTemplate?.id ?? null}
+                  onSelect={(template, preview, pptxBytes) => {
+                    setPptTemplate(template);
+                    setPptPreviewSlides(preview ?? []);
+                    setPptTemplateBytes(pptxBytes ?? null);
+                    if (template && preview) {
+                      setOpenedPath(template.fileName);
+                      setSlides(preview);
+                      // Browse-only: preview gallery SVG; do not drive Brand or generate.
+                      const svgPreview = gallerySvgPreviewForExample(template.id);
+                      setGalleryPreview(svgPreview.length > 0 ? svgPreview : null);
+                    }
+                    if (!template) {
+                      setPptPreviewSlides([]);
+                      setPptTemplateBytes(null);
+                      setGalleryPreview(null);
+                    }
+                  }}
                 />
               </div>
             ) : (
@@ -223,7 +344,9 @@ export function App() {
             <TemplatePicker
               locale={locale}
               value={templateId}
-              onChange={setTemplateId}
+              onChange={(next) => {
+                setTemplateId(next);
+              }}
             />
 
             <label style={{ display: "grid", gap: "0.4rem", maxWidth: "12rem" }}>
@@ -375,6 +498,7 @@ export function App() {
               slides={slides}
               themeId={themeId}
               style={deckStyle}
+              galleryPreview={galleryPreview}
               assets={assets.map((asset) => ({
                 id: asset.id,
                 previewUrl: asset.previewUrl,

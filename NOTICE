@@ -15,6 +15,16 @@ logos, or paid assets were copied.
    and the template example bank. No trademarked firm brand kits or paid
    assets were copied.
 
+   The **PPT template** tab additionally ships metadata derived from that
+   gallery — the template manifest, per-deck thumbnails, and slide-role
+   indexes (`ppt_template/manifest.json`, `ppt_template/thumbs/*.webp`,
+   `ppt_template/examples-slides.json`, `ppt_template/components-index.json`)
+   — so the gallery can be browsed and previewed offline. The large example
+   `.pptx` files themselves are **not** committed; run
+   `npm run sync:ppt-templates` to download them locally from the upstream
+   repository. Gallery decks are MIT-licensed; see the upstream repository
+   for per-deck attribution.
+
 2) Slidev (MIT)
    https://github.com/slidevjs/slidev
    https://github.com/slidevjs/themes

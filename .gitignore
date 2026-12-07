@@ -15,3 +15,7 @@ userData/
 artifacts/
 *.pptx
 !fixtures/**/*.pptx
+ppt_template/*.pptx
+ppt_template/*.partial
+!ppt_template/manifest.json
+!ppt_template/README.md

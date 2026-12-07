@@ -21,6 +21,10 @@ export type ApeofficeApi = {
   readBytes: (filePath: string) => Promise<string>;
   writeBytes: (filePath: string, base64: string) => Promise<string>;
   artifactsDir: () => Promise<string>;
+  pptTemplateDir: () => Promise<string>;
+  listPptTemplateFiles: () => Promise<string[]>;
+  /** Returns base64 of ppt_template/{fileName}. */
+  readPptTemplateFile: (fileName: string) => Promise<string>;
   revealInFolder: (targetPath: string) => Promise<void>;
   fetchBytes: (url: string) => Promise<FetchedBytes>;
   searchGoogleImages: (
@@ -39,6 +43,10 @@ const api: ApeofficeApi = {
   writeBytes: (filePath, base64) =>
     ipcRenderer.invoke("fs:writeBytes", filePath, base64),
   artifactsDir: () => ipcRenderer.invoke("path:artifactsDir"),
+  pptTemplateDir: () => ipcRenderer.invoke("path:pptTemplateDir"),
+  listPptTemplateFiles: () => ipcRenderer.invoke("pptTemplate:listFiles"),
+  readPptTemplateFile: (fileName) =>
+    ipcRenderer.invoke("pptTemplate:readFile", fileName),
   revealInFolder: (targetPath) => ipcRenderer.invoke("shell:reveal", targetPath),
   fetchBytes: (url) => ipcRenderer.invoke("net:fetchBytes", url),
   searchGoogleImages: (query, count) =>

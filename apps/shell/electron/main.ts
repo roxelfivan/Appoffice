@@ -85,7 +85,7 @@ ipcMain.handle("net:fetchBytes", async (_event, url: string) => {
   const response = await fetch(parsed.toString(), {
     headers: {
       "User-Agent":
-        "Apeoffice/0.0.5 (https://github.com/roxelfivan/Appoffice)",
+        "Apeoffice/0.0.6 (https://github.com/roxelfivan/Appoffice)",
       Accept: "image/*,application/json;q=0.9,*/*;q=0.1",
     },
   });
@@ -133,6 +133,52 @@ ipcMain.handle("path:artifactsDir", async () => {
   const dir = path.join(app.getPath("userData"), "artifacts");
   await fs.mkdir(dir, { recursive: true });
   return dir;
+});
+
+/** Candidate locations for the local ppt_template gallery (dev repo root, packaged app). */
+function pptTemplateDirCandidates(): string[] {
+  return [
+    path.resolve(process.env.APP_ROOT ?? "", "..", "..", "ppt_template"),
+    path.resolve(process.env.APP_ROOT ?? "", "..", "ppt_template"),
+    path.resolve(app.getAppPath(), "ppt_template"),
+    path.resolve(process.cwd(), "ppt_template"),
+  ];
+}
+
+async function existingPptTemplateDir(): Promise<string | null> {
+  for (const candidate of pptTemplateDirCandidates()) {
+    try {
+      const stat = await fs.stat(candidate);
+      if (stat.isDirectory()) return candidate;
+    } catch {
+      /* try next */
+    }
+  }
+  return null;
+}
+
+ipcMain.handle("path:pptTemplateDir", async () => {
+  return (await existingPptTemplateDir()) ?? pptTemplateDirCandidates()[0]!;
+});
+
+ipcMain.handle("pptTemplate:listFiles", async () => {
+  const dir = await existingPptTemplateDir();
+  if (!dir) return [] as string[];
+  const entries = await fs.readdir(dir);
+  return entries.filter((name) => name.toLowerCase().endsWith(".pptx")).sort();
+});
+
+/** Read a gallery PPTX by file name (e.g. ppt169_sqlite_everywhere.pptx). */
+ipcMain.handle("pptTemplate:readFile", async (_event, fileName: string) => {
+  const dir = await existingPptTemplateDir();
+  if (!dir) throw new Error("ppt_template directory not found");
+  const base = path.basename(String(fileName ?? ""));
+  if (!base.toLowerCase().endsWith(".pptx")) {
+    throw new Error("Invalid PPT template file name");
+  }
+  const full = path.join(dir, base);
+  const bytes = await fs.readFile(full);
+  return Buffer.from(bytes).toString("base64");
 });
 
 ipcMain.handle("shell:reveal", async (_event, targetPath: string) => {

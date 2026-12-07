@@ -328,6 +328,78 @@ export const DECK_TEMPLATES: DeckTemplatePreset[] = [
     L("Strict pixel grid, limited palette.", "像素網格與限色。"),
     ["design", "culture"],
   ),
+  pmLook(
+    "pm_bronze",
+    L("Bronze Kiosk", "青銅金線"),
+    L("Dark museum field, gold + verdigris.", "展廳暗場＋金線青銅。"),
+    ["culture", "design"],
+  ),
+  pmLook(
+    "pm_majlis",
+    L("Majlis Editorial", "Majlis 編輯"),
+    L("Warm sand paper, copper rules.", "暖沙紙面＋銅尺線。"),
+    ["culture"],
+  ),
+  pmLook(
+    "pm_depth",
+    L("Depth Record", "水深紀錄"),
+    L("Salt-paper editorial, sea horizon.", "鹽紙編輯＋海平面。"),
+    ["culture", "data"],
+  ),
+  pmLook(
+    "pm_deepspace",
+    L("Deep Space", "深空儀表"),
+    L("Near-black sky, signal-blue orbits.", "近黑天場＋信號藍軌道。"),
+    ["technology", "education"],
+  ),
+  pmLook(
+    "pm_bloomberg",
+    L("Bloomberg Editorial", "Bloomberg 編輯"),
+    L("Dark graphite finance briefing.", "深石墨財經簡報。"),
+    ["data", "business"],
+  ),
+  pmLook(
+    "pm_scale",
+    L("Scale & Evidence", "刻度與證據"),
+    L("Warm paper data journalism.", "暖紙數據新聞。"),
+    ["data", "education"],
+  ),
+  pmLook(
+    "pm_architecture",
+    L("Architecture Editorial", "建築編輯"),
+    L("Rice-paper field, brass accents.", "宣紙場＋銅金強調。"),
+    ["design", "culture"],
+  ),
+  pmLook(
+    "pm_bleed",
+    L("Editorial Bleed", "出血大圖"),
+    L("Full-bleed photo, container orange.", "滿版攝影＋貨櫃橙。"),
+    ["design", "business"],
+  ),
+  pmLook(
+    "pm_sports",
+    L("Sports Data Dark", "運動數據暗場"),
+    L("Neon metrics on night pitch.", "夜場螢光數據。"),
+    ["data", "design"],
+  ),
+  pmLook(
+    "pm_municipal",
+    L("Municipal Info", "市政資訊"),
+    L("Clear civic teal + status accents.", "市政青綠＋狀態色。"),
+    ["education", "business"],
+  ),
+  pmLook(
+    "pm_desert",
+    L("Desert Archive", "沙漠檔案"),
+    L("Parchment archive, bronze seals.", "羊皮紙檔案＋銅印。"),
+    ["culture", "education"],
+  ),
+  pmLook(
+    "pm_copperplate",
+    L("Copperplate", "銅版雕刻"),
+    L("Engraved red ink on cream stock.", "奶油紙上的銅版紅墨。"),
+    ["culture", "education"],
+  ),
 ];
 
 export const TEMPLATE_CATEGORIES: Array<{

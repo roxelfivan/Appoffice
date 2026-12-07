@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.0.6 — 2026-12-07
+
+- Header shows **v0.0.6** at the top left
+- New **PPT template** tab: browse the local ppt-master gallery on disk, preview a deck slide-by-slide (SVG stage + filmstrip), and use the chosen file as a real style/rhythm reference
+- Generated decks are now **built from the selected reference deck** — slide prototypes are matched by content shape (not raw index), so cover, KPI, dense and section pages come from the template you picked
+- Reference slides are **recoloured to your brand palette** and the template theme colours are baked into the output
+- Text is **fitted to each shape's real capacity** (estimated from the template's own placeholder geometry) instead of overflowing or being clipped
+- New typed **Slide Component schema** (cover, section, agenda, kpi_row, chart, timeline, process, comparison, matrix_2x2, table, cards, split_media, statement, quote, closing) with a deterministic compiler — weak models pick a semantic component and TypeScript handles every coordinate
+- Native **charts** (bar, line, donut, waterfall) rendered as real DrawingML, plus a new component compiler for slides
+- Planner split into a fast **outline pass** then a **component pass**, so long decks plan reliably instead of truncating tool JSON
+- **Gallery roster** across all 16:9 examples — prototypes are picked globally and bound by shape, letting one deck mix slides from several template files
+- Incomplete/truncated gallery downloads are **detected and skipped** instead of crashing the build
+- Removed the unused OfficeCLI experiment path; the local OOXML builder is the only engine
+- Gallery thumbnails and manifests ship in the repo (`ppt_template/`); the large `.pptx` files stay local — run `npm run sync:ppt-templates` to fetch them
+
 ## 0.0.5 — 2026-12-06
 
 - Header shows **v0.0.5** at the top left

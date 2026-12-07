@@ -5,10 +5,13 @@ import {
   t,
   type DeckStyleTokens,
   type DeckThemeId,
+  type GallerySvgPreviewSlide,
   type Locale,
   type SlideLayoutId,
   type SlideSpec,
 } from "@apeoffice/shared";
+
+import { ComponentPreview } from "./ComponentPreview";
 
 type PreviewAsset = { id: string; previewUrl: string };
 
@@ -19,14 +22,29 @@ type Props = {
   themeId?: DeckThemeId;
   style?: Partial<DeckStyleTokens>;
   assets?: PreviewAsset[];
+  /** ppt-master svg_final preview (viewer.html), preferred over text layouts. */
+  galleryPreview?: GallerySvgPreviewSlide[] | null;
 };
 
 function cssHex(value: string): string {
   return value.startsWith("#") ? value : `#${value}`;
 }
 
-const ON_ACCENT_LAYOUTS = new Set<SlideLayoutId>(["section", "cover", "agenda"]);
-const CARDISH = new Set<SlideLayoutId>(["cards", "mosaic", "timeline"]);
+const ON_ACCENT_LAYOUTS = new Set<SlideLayoutId>([
+  "section",
+  "cover",
+  "agenda",
+  "hero_statement",
+]);
+const CARDISH = new Set<SlideLayoutId>([
+  "cards",
+  "mosaic",
+  "timeline",
+  "triptych",
+  "three_block",
+  "matrix",
+  "kpi_row",
+]);
 
 export function SlidesStage({
   locale,
@@ -35,6 +53,7 @@ export function SlidesStage({
   themeId,
   style,
   assets = [],
+  galleryPreview = null,
 }: Props) {
   const [active, setActive] = useState(0);
   const theme = useMemo(
@@ -44,7 +63,86 @@ export function SlidesStage({
 
   useEffect(() => {
     setActive(0);
-  }, [path, slides]);
+  }, [path, slides, galleryPreview]);
+
+  useEffect(() => {
+    const first = galleryPreview?.[0]?.svgUrl;
+    if (!first) return;
+  }, [galleryPreview]);
+
+  if (galleryPreview && galleryPreview.length > 0) {
+    const safeIndex = Math.min(active, galleryPreview.length - 1);
+    const current = galleryPreview[safeIndex]!;
+    return (
+      <div className="slides-stage slides-stage--gallery">
+        <header className="slides-stage__header">
+          <h2 className="display slides-stage__heading">
+            {t(locale, "pptTemplate.preview")}
+          </h2>
+          {path ? <p className="slides-stage__path">{path}</p> : null}
+          <p className="slides-stage__theme">
+            {t(locale, "pptTemplate.slides", {
+              count: String(galleryPreview.length),
+            })}
+            {current.role ? ` · ${current.role}` : ""}
+          </p>
+        </header>
+
+        <div
+          className="slides-stage__svg-frame"
+          role="region"
+          aria-label={t(locale, "slides.stage")}
+        >
+          <object
+            key={current.svgUrl}
+            data={current.svgUrl}
+            type="image/svg+xml"
+            className="slides-stage__svg"
+            aria-label={current.title}
+          >
+            <img src={current.svgUrl} alt={current.title} />
+          </object>
+          <p className="slides-stage__index">
+            {t(locale, "slides.of", {
+              current: String(safeIndex + 1),
+              total: String(galleryPreview.length),
+            })}
+          </p>
+          <h3 className="slides-stage__title">{current.title}</h3>
+        </div>
+
+        <div
+          className="slides-filmstrip"
+          role="listbox"
+          aria-label={t(locale, "slides.filmstrip")}
+        >
+          {galleryPreview.map((slide, index) => {
+            const selected = index === safeIndex;
+            return (
+              <button
+                key={`${slide.svgUrl}-${index}`}
+                type="button"
+                role="option"
+                aria-selected={selected}
+                className={
+                  selected
+                    ? "slides-filmstrip__thumb is-active"
+                    : "slides-filmstrip__thumb"
+                }
+                onClick={() => setActive(index)}
+              >
+                <span className="slides-filmstrip__swatch" aria-hidden="true">
+                  <img src={slide.svgUrl} alt="" loading="lazy" />
+                </span>
+                <span className="slides-filmstrip__num">{index + 1}</span>
+                <span className="slides-filmstrip__label">{slide.title}</span>
+              </button>
+            );
+          })}
+        </div>
+      </div>
+    );
+  }
 
   if (slides.length === 0) {
     return (
@@ -111,7 +209,21 @@ export function SlidesStage({
   }
 
   function renderBody() {
-    if ((layout === "fact" || layout === "big_number") && bullets[0]) {
+    if (
+      current.component &&
+      (current.component.type === "chart" ||
+        current.component.type === "table" ||
+        current.component.type === "kpi_row" ||
+        current.component.type === "timeline" ||
+        current.component.type === "matrix_2x2")
+    ) {
+      return <ComponentPreview component={current.component} theme={theme} />;
+    }
+
+    if (
+      (layout === "fact" || layout === "big_number" || layout === "kpi_row") &&
+      bullets[0]
+    ) {
       return (
         <div className={`slides-stage__bignum is-${layout}`}>
           <p className="slides-stage__hero-num">{bullets[0]}</p>
@@ -120,10 +232,23 @@ export function SlidesStage({
       );
     }
 
-    if (layout === "statement") {
+    if (layout === "statement" || layout === "hero_statement") {
       return (
         <p className="slides-stage__statement">{bullets[0] ?? current.title}</p>
       );
+    }
+
+    if (layout === "data_story" && bullets[0]) {
+      return (
+        <div className="slides-stage__bignum is-data_story">
+          <p className="slides-stage__hero-num">{bullets[0]}</p>
+          {bulletList(bullets.slice(1), "b")}
+        </div>
+      );
+    }
+
+    if (layout === "picture_caption") {
+      return bulletList(bullets.slice(0, 2), "cap");
     }
 
     if (layout === "comparison") {
@@ -267,7 +392,12 @@ export function SlidesStage({
         <h2 className="display slides-stage__heading">{t(locale, "slides.title")}</h2>
         {path ? <p className="slides-stage__path">{path}</p> : null}
         <p className="slides-stage__theme">
-          {theme.name} · {layout}
+          {theme.name} ·{" "}
+          {current.component
+            ? current.component.type === "chart"
+              ? `chart (${current.component.chartType})`
+              : current.component.type
+            : layout}
         </p>
       </header>
 
