@@ -15,7 +15,7 @@ test("template bank includes Presenton free + ppt-master styles/looks", () => {
   const presenton = DECK_TEMPLATES.filter((item) => item.source === "presenton");
   const master = DECK_TEMPLATES.filter((item) => item.source === "ppt-master");
   assert.equal(presenton.length, 7);
-  assert.ok(master.length >= 30, `expected ≥30 ppt-master presets, got ${master.length}`);
+  assert.ok(master.length >= 40, `expected ≥40 ppt-master presets, got ${master.length}`);
   for (const item of DECK_TEMPLATES) {
     if (item.auto) continue;
     assert.ok(item.themeId in DECK_THEMES, item.themeId);
@@ -25,7 +25,7 @@ test("template bank includes Presenton free + ppt-master styles/looks", () => {
 test("ppt-master example bank indexes the public gallery", () => {
   assert.equal(pptMasterExampleCount(), 72);
   assert.equal(PPT_MASTER_EXAMPLES.length, 72);
-  assert.ok(Object.keys(PPT_MASTER_THEMES).length >= 30);
+  assert.ok(Object.keys(PPT_MASTER_THEMES).length >= 40);
 });
 
 test("category filters keep Auto and matching sources", () => {

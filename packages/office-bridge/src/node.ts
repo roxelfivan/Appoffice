@@ -1,26 +1,30 @@
 import {
+  buildComponentPptx,
+  type BuildComponentPptxOptions,
+  type CompiledSlideInput,
+} from "./compiler/build-component-pptx.js";
+import {
   buildMinimalPptx,
   type BuildPptxOptions,
   type MinimalSlide,
 } from "./minimal-pptx.js";
-import { isOfficeCliAvailable, runOfficeCli } from "./officecli.js";
 
 export type CreateDeckInput = {
   outputPath: string;
   slides: MinimalSlide[];
-  preferOfficeCli?: boolean;
-  theme?: BuildPptxOptions;
+  components?: CompiledSlideInput[];
+  theme?: BuildPptxOptions & BuildComponentPptxOptions;
 };
 
 export type CreateDeckResult = {
   outputPath: string;
-  engine: "officecli" | "minimal";
-  bytes?: Uint8Array;
+  engine: "minimal" | "components";
+  bytes: Uint8Array;
 };
 
-export { isOfficeCliAvailable, runOfficeCli };
-export { buildMinimalPptx, type MinimalSlide };
+export { buildMinimalPptx, buildComponentPptx, type MinimalSlide, type CompiledSlideInput };
 
+/** Write a themed .pptx via the local OOXML builder. */
 export async function createDeck(
   input: CreateDeckInput,
 ): Promise<CreateDeckResult> {
@@ -28,33 +32,10 @@ export async function createDeck(
   const path = await import("node:path");
   await mkdir(path.dirname(input.outputPath), { recursive: true });
 
-  if (input.preferOfficeCli) {
-    const available = await isOfficeCliAvailable();
-    if (available) {
-      const create = await runOfficeCli(["create", input.outputPath]);
-      if (!create.ok) {
-        throw new Error(
-          `officecli create failed: ${create.stderr || create.stdout}`,
-        );
-      }
-      for (const slide of input.slides) {
-        const addSlide = await runOfficeCli([
-          "add",
-          input.outputPath,
-          "/",
-          "--type",
-          "slide",
-          "--prop",
-          `title=${slide.title}`,
-        ]);
-        if (!addSlide.ok) {
-          throw new Error(
-            `officecli add slide failed: ${addSlide.stderr || addSlide.stdout}`,
-          );
-        }
-      }
-      return { outputPath: input.outputPath, engine: "officecli" };
-    }
+  if (input.components && input.components.length > 0) {
+    const bytes = await buildComponentPptx(input.components, input.theme);
+    await writeFile(input.outputPath, bytes);
+    return { outputPath: input.outputPath, engine: "components", bytes };
   }
 
   const bytes = await buildMinimalPptx(input.slides, input.theme);

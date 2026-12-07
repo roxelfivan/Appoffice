@@ -1,5 +1,6 @@
 /** Shared generation contracts for the local PPT pipeline. */
 
+import type { SlideComponent } from "./components.js";
 import type { DeckStyleTokens } from "./deck-tokens.js";
 import { PPT_MASTER_EXAMPLES, PPT_MASTER_STYLE_MAP } from "./ppt-master-examples.js";
 import { PPT_MASTER_THEMES } from "./ppt-master-themes.js";
@@ -19,18 +20,25 @@ export const SLIDE_LAYOUTS = [
   "intro",
   "section",
   "statement",
+  "hero_statement",
   "fact",
   "big_number",
+  "kpi_row",
   "quote",
   "two_column",
   "comparison",
+  "three_block",
+  "matrix",
   "timeline",
   "process",
   "cards",
+  "triptych",
   "mosaic",
   "agenda",
   "checklist",
+  "data_story",
   "banner",
+  "picture_caption",
   "split_media",
   "content",
   "closing",
@@ -61,13 +69,15 @@ function candidatesForSlide(
   const n = bullets.length;
   const looksNumeric = n >= 1 && /^[\d$€£¥%+\-.]/.test(bullets[0]!.trim());
 
-  // Keep mid-deck pages on layouts the preview can render without stacked
-  // panes (no mosaic / split_media / timeline / process / comparison).
-  if (looksNumeric && n <= 3) return ["fact", "content"];
-  if (n <= 1) return ["statement", "content", "section"];
-  if (n === 2) return ["two_column", "content"];
-  if (n <= 4) return ["content", "cards", "checklist"];
-  return ["agenda", "content", "checklist"];
+  // Prefer presentation_core / report_core / editorial_bleed page roles from
+  // https://hugohe3.github.io/ppt-master-examples/ while staying readable.
+  if (looksNumeric && n <= 3) return ["fact", "kpi_row", "big_number", "content"];
+  if (n <= 1) return ["hero_statement", "statement", "content", "section"];
+  if (n === 2) return ["two_column", "comparison", "content"];
+  if (n === 3) return ["three_block", "triptych", "cards", "content"];
+  if (n === 4) return ["matrix", "cards", "data_story", "content"];
+  if (n <= 5) return ["data_story", "checklist", "content"];
+  return ["agenda", "data_story", "content", "checklist"];
 }
 
 function pickPreferringFresh(
@@ -426,13 +436,162 @@ export function resolveDeckTheme(
 }
 
 /**
+ * Map ppt-master gallery role slugs (examples.json `slides[].title`) to layouts.
+ * Matches how viewer.html indexes pages — by role, not raw PPTX text runs.
+ */
+export function layoutFromGalleryRole(
+  role: string | undefined,
+  index: number,
+  total: number,
+): SlideLayoutId | null {
+  const r = (role ?? "").trim().toLowerCase();
+  if (!r) return null;
+  if (index === 0 || /^(cover|封面|title|opening)$/i.test(r)) return "cover";
+  if (
+    index === total - 1 ||
+    /^(closing|ending|conclusion|结语|結尾|结尾|epilogue|sources|appendix|致谢)$/i.test(
+      r,
+    )
+  ) {
+    return "closing";
+  }
+  if (/(agenda|toc|contents|overview|导览|導覽|目录|目錄|roadmap)/i.test(r)) {
+    return "agenda";
+  }
+  if (/(timeline|gantt|甘特|时间线|時間線)/i.test(r)) return "timeline";
+  if (/(process|steps|stages|步骤|步驟|流程)/i.test(r)) return "process";
+  if (/(comparison|versus|\bvs\b|对比|對比|比较|比較)/i.test(r)) {
+    return "comparison";
+  }
+  if (/(quote|citation|引文|金句)/i.test(r)) return "quote";
+  if (/(kpi|metric|scorecard|数字|數字|数据|數據|chart|table)/i.test(r)) {
+    return "kpi_row";
+  }
+  if (/(matrix|grid|四宫|矩阵|矩陣)/i.test(r)) return "matrix";
+  if (/(architecture|stack|diagram|layer|topology|blueprint)/i.test(r)) {
+    return "data_story";
+  }
+  if (/(takeaway|summary|recommendation|checklist|when to use)/i.test(r)) {
+    return "hero_statement";
+  }
+  if (/(people|team|roster|索引)/i.test(r)) return "three_block";
+  return null;
+}
+
+/**
+ * Infer a layout role from a reference PPTX page (title + bullets), using
+ * gallery rhythm cues rather than only the generated page's bullet count.
+ */
+export function inferLayoutFromReferenceSlide(
+  slide: { title: string; bullets?: string[]; role?: string },
+  index: number,
+  total: number,
+): SlideLayoutId {
+  const fromRole = layoutFromGalleryRole(slide.role, index, total);
+  if (fromRole) return fromRole;
+
+  if (index === 0) return "cover";
+  if (index === total - 1 && total > 1) return "closing";
+
+  const title = slide.title.toLowerCase();
+  const bullets = slide.bullets ?? [];
+  const n = bullets.length;
+  const first = bullets[0]?.trim() ?? "";
+  const looksNumeric = n >= 1 && /^[\d$€£¥%+\-.]/.test(first);
+
+  if (/(agenda|目录|目錄|contents|toc|roadmap)/i.test(title)) return "agenda";
+  if (/(quote|引|“|”|「|」)/i.test(title) || (n === 1 && first.length > 40)) {
+    return "quote";
+  }
+  if (/(vs|versus|对比|對比|比较|比較)/i.test(title) || n === 2) {
+    return "comparison";
+  }
+  if (/(timeline|时间线|時間線|process|步骤|步驟)/i.test(title)) {
+    return n >= 4 ? "timeline" : "process";
+  }
+  if (/(kpi|metric|scorecard|记分|記分|数据|數據|数字|數字)/i.test(title) || looksNumeric) {
+    return n >= 3 ? "kpi_row" : "fact";
+  }
+  if (n <= 1) return "hero_statement";
+  if (n === 3) return "three_block";
+  if (n === 4) return "matrix";
+  if (n >= 5) return "data_story";
+  return "content";
+}
+
+function resampleReferenceLayouts(
+  reference: Array<{ title: string; bullets?: string[]; role?: string }>,
+  targetCount: number,
+): SlideLayoutId[] {
+  const refLayouts = reference.map((slide, index) =>
+    inferLayoutFromReferenceSlide(slide, index, reference.length),
+  );
+  if (refLayouts.length === 0) return [];
+  if (refLayouts.length === targetCount) return refLayouts;
+  return Array.from({ length: targetCount }, (_, index) => {
+    if (index === 0) return "cover";
+    if (index === targetCount - 1 && targetCount > 1) return "closing";
+    const mapped =
+      reference.length <= 2
+        ? 0
+        : Math.round(((index + 1) / (targetCount + 1)) * (reference.length - 1));
+    const clamped = Math.min(reference.length - 1, Math.max(0, mapped));
+    const layout = refLayouts[clamped]!;
+    if (layout === "cover" || layout === "closing") {
+      return candidatesForSlide(
+        reference[clamped] ?? { title: "", bullets: [] },
+        Math.min(clamped, reference.length - 1),
+        reference.length,
+      )[0]!;
+    }
+    return layout;
+  });
+}
+
+/**
  * Assign varied layouts (Hermes rule: content pages must not all look the same).
- * Prefers unused layouts from density-matched pools so mid-deck pages diverge.
+ * When a PPT-template reference is present, mirror that deck's page rhythm.
  */
 export function assignSlideLayouts(
   slides: Array<{ title: string; bullets?: string[] }>,
+  options?: {
+    referenceSlides?: Array<{ title: string; bullets?: string[]; role?: string }>;
+  },
 ): SlideLayoutId[] {
   const total = slides.length;
+  const reference = options?.referenceSlides ?? [];
+  if (reference.length > 0) {
+    const mirrored = resampleReferenceLayouts(reference, total);
+    // Blend: keep mirrored role, but if generated bullets strongly disagree,
+    // prefer a density-compatible sibling from the same family.
+    return slides.map((slide, index) => {
+      const hinted = mirrored[index]!;
+      const pool = candidatesForSlide(slide, index, total);
+      if (pool.includes(hinted)) return hinted;
+      if (index === 0) return "cover";
+      if (index === total - 1 && total > 1) return "closing";
+      // Keep the reference hint when it is a deliberate gallery role.
+      if (
+        [
+          "hero_statement",
+          "kpi_row",
+          "three_block",
+          "matrix",
+          "data_story",
+          "comparison",
+          "timeline",
+          "process",
+          "quote",
+          "fact",
+          "agenda",
+        ].includes(hinted)
+      ) {
+        return hinted;
+      }
+      return pool[0]!;
+    });
+  }
+
   const used = new Set<SlideLayoutId>();
   return slides.map((slide, index) => {
     const pool = candidatesForSlide(slide, index, total);
@@ -488,6 +647,14 @@ export function pickDeckTheme(prompt: string): DeckThemeId {
     return "pm_technical";
   }
   if (/(swiss|minimal)/.test(lower)) return "pm_swiss";
+  if (/(bloomberg|finance briefing|capital market)/.test(lower)) {
+    return "pm_bloomberg";
+  }
+  if (/(bronze|sanxingdui|三星堆|museum kiosk)/.test(lower)) return "pm_bronze";
+  if (/(deep.?space|beidou|北斗|orbit)/.test(lower)) return "pm_deepspace";
+  if (/(architecture|pritzker|concrete)/.test(lower)) return "pm_architecture";
+  if (/(editorial bleed|container|shipping|满幅)/.test(lower)) return "pm_bleed";
+  if (/(sports|marathon|race|athlete)/.test(lower)) return "pm_sports";
   if (/(memphis|pop\b)/.test(lower)) return "pm_memphis";
   if (/(chalkboard|classroom)/.test(lower)) return "pm_chalk";
   if (/(standard|report|business|corporate|company)/.test(lower)) {
@@ -549,17 +716,22 @@ export const USER_IMAGE_LAYOUTS = [
   "cover",
   "intro",
   "split_media",
+  "picture_caption",
   "closing",
   "content",
   "checklist",
   "agenda",
   "two_column",
   "statement",
+  "hero_statement",
   "fact",
+  "kpi_row",
   "quote",
   "section",
   "title",
   "cards",
+  "three_block",
+  "data_story",
 ] as const satisfies readonly SlideLayoutId[];
 
 export function layoutSupportsUserImage(
@@ -682,6 +854,8 @@ export type SlideSpec = {
   notes?: string;
   shapes?: SlideShapeSpec[];
   imageAssetId?: string;
+  /** Typed semantic component payload (chart, timeline, table, slotted shell, etc.). */
+  component?: SlideComponent;
 };
 
 export type GenerationJobStatus =

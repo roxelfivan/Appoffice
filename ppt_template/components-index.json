@@ -1,0 +1,6702 @@
+{
+  "version": 1,
+  "aspectRatio": "16:9",
+  "slideSizeEmu": {
+    "cx": 12192000,
+    "cy": 6858000
+  },
+  "scannedDecks": 54,
+  "scannedSlides": 814,
+  "excludedNon169": [
+    "a4_four_day_week_decision_memo",
+    "a4_tea_six_classes",
+    "banner_autumn_solar_terms",
+    "custom_1920x600_autumn_web_banner",
+    "moments_midautumn_moon_quick",
+    "ppt43_fourier_transform_formulas_zh",
+    "ppt43_sleep_science_explainer",
+    "ppt43_wave_interference_diffraction",
+    "story_art_of_war_reading_cards",
+    "story_autumn_solar_terms",
+    "wechat_tea_header_set",
+    "wechat_typst_series_banners",
+    "xiaohongshu_first_aid_kit_zh",
+    "xiaohongshu_song_diancha"
+  ],
+  "shellCountsByType": {
+    "cover": 44,
+    "section": 17,
+    "closing": 17,
+    "split_media": 24,
+    "quote": 3,
+    "statement": 4
+  },
+  "archetypeCounts": {
+    "cards": 517,
+    "chart": 253,
+    "table": 5,
+    "process": 13,
+    "timeline": 9,
+    "agenda": 10,
+    "comparison": 6,
+    "matrix_2x2": 1
+  },
+  "shells": [
+    {
+      "id": "ppt169_china_telecom_2025#0",
+      "templateId": "ppt169_china_telecom_2025",
+      "slideIndex": 0,
+      "componentType": "cover",
+      "galleryRole": "cover",
+      "tone": "light",
+      "hasCarrierSlots": true,
+      "slots": [
+        {
+          "role": "title",
+          "shapeIndex": 0,
+          "name": "cover-title-slot Placeholder Carrier",
+          "fontPt": 32,
+          "maxChars": 22,
+          "x": 1012698,
+          "y": 1584008,
+          "w": 5943303,
+          "h": 616077
+        },
+        {
+          "role": "subtitle",
+          "shapeIndex": 1,
+          "name": "cover-subtitle-slot Placeholder Carrier",
+          "fontPt": 16,
+          "maxChars": 43,
+          "x": 1020699,
+          "y": 2287429,
+          "w": 5759373,
+          "h": 308039
+        }
+      ],
+      "clearShapeIndexes": [
+        2,
+        3
+      ],
+      "pictureSlots": []
+    },
+    {
+      "id": "ppt169_china_telecom_2025#10",
+      "templateId": "ppt169_china_telecom_2025",
+      "slideIndex": 10,
+      "componentType": "section",
+      "galleryRole": "section frontiers",
+      "tone": "light",
+      "hasCarrierSlots": true,
+      "slots": [
+        {
+          "role": "number",
+          "shapeIndex": 0,
+          "name": "section-number-slot Placeholder Carrier",
+          "fontPt": 84,
+          "maxChars": 8,
+          "x": 895350,
+          "y": 1398270,
+          "w": 1344183,
+          "h": 1619250
+        },
+        {
+          "role": "title",
+          "shapeIndex": 1,
+          "name": "section-title-slot Placeholder Carrier",
+          "fontPt": 32,
+          "maxChars": 20,
+          "x": 898398,
+          "y": 2688908,
+          "w": 5519250,
+          "h": 616077
+        },
+        {
+          "role": "subtitle",
+          "shapeIndex": 2,
+          "name": "section-subtitle-slot Placeholder Carrier",
+          "fontPt": 14,
+          "maxChars": 47,
+          "x": 907542,
+          "y": 3416618,
+          "w": 5454030,
+          "h": 264033
+        }
+      ],
+      "clearShapeIndexes": [],
+      "pictureSlots": []
+    },
+    {
+      "id": "ppt169_china_telecom_2025#13",
+      "templateId": "ppt169_china_telecom_2025",
+      "slideIndex": 13,
+      "componentType": "closing",
+      "galleryRole": "closing",
+      "tone": "light",
+      "hasCarrierSlots": true,
+      "slots": [
+        {
+          "role": "title",
+          "shapeIndex": 0,
+          "name": "closing-title-slot Placeholder Carrier",
+          "fontPt": 30,
+          "maxChars": 19,
+          "x": 899160,
+          "y": 2286000,
+          "w": 4734596,
+          "h": 586740
+        },
+        {
+          "role": "subtitle",
+          "shapeIndex": 1,
+          "name": "closing-subtitle-slot Placeholder Carrier",
+          "fontPt": 14,
+          "maxChars": 45,
+          "x": 907542,
+          "y": 2978468,
+          "w": 5236769,
+          "h": 264033
+        },
+        {
+          "role": "contact",
+          "shapeIndex": 2,
+          "name": "closing-contact-slot Placeholder Carrier",
+          "fontPt": 14,
+          "maxChars": 45,
+          "x": 907542,
+          "y": 3854768,
+          "w": 5220481,
+          "h": 264033
+        },
+        {
+          "role": "number",
+          "shapeIndex": 3,
+          "name": "closing-slide-number-slot Placeholder Carrier",
+          "fontPt": 10,
+          "maxChars": 8,
+          "x": 11356127,
+          "y": 6352699,
+          "w": 155026,
+          "h": 190690
+        }
+      ],
+      "clearShapeIndexes": [],
+      "pictureSlots": []
+    },
+    {
+      "id": "ppt169_china_telecom_2025#2",
+      "templateId": "ppt169_china_telecom_2025",
+      "slideIndex": 2,
+      "componentType": "section",
+      "galleryRole": "section foundation",
+      "tone": "light",
+      "hasCarrierSlots": true,
+      "slots": [
+        {
+          "role": "number",
+          "shapeIndex": 0,
+          "name": "section-number-slot Placeholder Carrier",
+          "fontPt": 84,
+          "maxChars": 8,
+          "x": 895350,
+          "y": 1398270,
+          "w": 1344183,
+          "h": 1619250
+        },
+        {
+          "role": "title",
+          "shapeIndex": 1,
+          "name": "section-title-slot Placeholder Carrier",
+          "fontPt": 32,
+          "maxChars": 12,
+          "x": 898398,
+          "y": 2688908,
+          "w": 3424428,
+          "h": 616077
+        },
+        {
+          "role": "subtitle",
+          "shapeIndex": 2,
+          "name": "section-subtitle-slot Placeholder Carrier",
+          "fontPt": 14,
+          "maxChars": 43,
+          "x": 907542,
+          "y": 3416618,
+          "w": 5020570,
+          "h": 264033
+        }
+      ],
+      "clearShapeIndexes": [],
+      "pictureSlots": []
+    },
+    {
+      "id": "ppt169_china_telecom_2025#5",
+      "templateId": "ppt169_china_telecom_2025",
+      "slideIndex": 5,
+      "componentType": "section",
+      "galleryRole": "section emerging",
+      "tone": "light",
+      "hasCarrierSlots": true,
+      "slots": [
+        {
+          "role": "number",
+          "shapeIndex": 0,
+          "name": "section-number-slot Placeholder Carrier",
+          "fontPt": 84,
+          "maxChars": 8,
+          "x": 895350,
+          "y": 1398270,
+          "w": 1344183,
+          "h": 1619250
+        },
+        {
+          "role": "title",
+          "shapeIndex": 1,
+          "name": "section-title-slot Placeholder Carrier",
+          "fontPt": 32,
+          "maxChars": 16,
+          "x": 898398,
+          "y": 2688908,
+          "w": 4272534,
+          "h": 616077
+        },
+        {
+          "role": "subtitle",
+          "shapeIndex": 2,
+          "name": "section-subtitle-slot Placeholder Carrier",
+          "fontPt": 14,
+          "maxChars": 36,
+          "x": 907542,
+          "y": 3416618,
+          "w": 4228643,
+          "h": 264033
+        }
+      ],
+      "clearShapeIndexes": [],
+      "pictureSlots": []
+    },
+    {
+      "id": "ppt169_china_telecom_2025#7",
+      "templateId": "ppt169_china_telecom_2025",
+      "slideIndex": 7,
+      "componentType": "section",
+      "galleryRole": "section intelligence",
+      "tone": "light",
+      "hasCarrierSlots": true,
+      "slots": [
+        {
+          "role": "number",
+          "shapeIndex": 0,
+          "name": "section-number-slot Placeholder Carrier",
+          "fontPt": 84,
+          "maxChars": 8,
+          "x": 895350,
+          "y": 1398270,
+          "w": 1344183,
+          "h": 1619250
+        },
+        {
+          "role": "title",
+          "shapeIndex": 1,
+          "name": "section-title-slot Placeholder Carrier",
+          "fontPt": 32,
+          "maxChars": 22,
+          "x": 898398,
+          "y": 2688908,
+          "w": 5901538,
+          "h": 616077
+        },
+        {
+          "role": "subtitle",
+          "shapeIndex": 2,
+          "name": "section-subtitle-slot Placeholder Carrier",
+          "fontPt": 14,
+          "maxChars": 46,
+          "x": 907542,
+          "y": 3416618,
+          "w": 5371186,
+          "h": 264033
+        }
+      ],
+      "clearShapeIndexes": [],
+      "pictureSlots": []
+    },
+    {
+      "id": "ppt169_container_shipping_editorial#0",
+      "templateId": "ppt169_container_shipping_editorial",
+      "slideIndex": 0,
+      "componentType": "cover",
+      "galleryRole": "cover",
+      "tone": "light",
+      "hasCarrierSlots": true,
+      "slots": [
+        {
+          "role": "title",
+          "shapeIndex": 1,
+          "name": "hero-full-title-slot Placeholder Carrier",
+          "fontPt": 48,
+          "maxChars": 14,
+          "x": 742950,
+          "y": 4396740,
+          "w": 5853684,
+          "h": 933450
+        },
+        {
+          "role": "subtitle",
+          "shapeIndex": 2,
+          "name": "hero-full-subtitle-slot Placeholder Carrier",
+          "fontPt": 23,
+          "maxChars": 33,
+          "x": 750570,
+          "y": 5529262,
+          "w": 6316218,
+          "h": 440055
+        }
+      ],
+      "clearShapeIndexes": [
+        3
+      ],
+      "pictureSlots": [
+        {
+          "picIndex": 0,
+          "name": "hero-full-picture-slot Placeholder Carrier",
+          "embed": "rId2",
+          "x": 0,
+          "y": 0,
+          "w": 12192000,
+          "h": 6858000
+        }
+      ]
+    },
+    {
+      "id": "ppt169_container_shipping_editorial#1",
+      "templateId": "ppt169_container_shipping_editorial",
+      "slideIndex": 1,
+      "componentType": "section",
+      "galleryRole": "chapter one",
+      "tone": "light",
+      "hasCarrierSlots": true,
+      "slots": [
+        {
+          "role": "number",
+          "shapeIndex": 1,
+          "name": "chapter-full-number-slot Placeholder Carrier",
+          "fontPt": 42,
+          "maxChars": 8,
+          "x": 742950,
+          "y": 2232660,
+          "w": 745790,
+          "h": 819150
+        },
+        {
+          "role": "title",
+          "shapeIndex": 2,
+          "name": "chapter-full-title-slot Placeholder Carrier",
+          "fontPt": 39,
+          "maxChars": 13,
+          "x": 742950,
+          "y": 3408045,
+          "w": 4238244,
+          "h": 762000
+        },
+        {
+          "role": "subtitle",
+          "shapeIndex": 3,
+          "name": "chapter-full-desc-slot Placeholder Carrier",
+          "fontPt": 18,
+          "maxChars": 38,
+          "x": 752856,
+          "y": 4472940,
+          "w": 5732374,
+          "h": 352044
+        },
+        {
+          "role": "lead",
+          "shapeIndex": 4,
+          "name": "TextBox 11",
+          "fontPt": 15,
+          "maxChars": 10,
+          "x": 754380,
+          "y": 1743075,
+          "w": 1314602,
+          "h": 293370
+        }
+      ],
+      "clearShapeIndexes": [],
+      "pictureSlots": [
+        {
+          "picIndex": 0,
+          "name": "chapter-full-picture-slot Placeholder Carrier",
+          "embed": "rId2",
+          "x": 0,
+          "y": 0,
+          "w": 12192000,
+          "h": 6858000
+        }
+      ]
+    },
+    {
+      "id": "ppt169_container_shipping_editorial#10",
+      "templateId": "ppt169_container_shipping_editorial",
+      "slideIndex": 10,
+      "componentType": "split_media",
+      "galleryRole": "cost and scale",
+      "tone": "light",
+      "hasCarrierSlots": true,
+      "slots": [
+        {
+          "role": "title",
+          "shapeIndex": 5,
+          "name": "grid-caption-two-slot Placeholder Carrier",
+          "fontPt": 15,
+          "maxChars": 62,
+          "x": 6393180,
+          "y": 2657475,
+          "w": 3958590,
+          "h": 560070
+        },
+        {
+          "role": "body",
+          "shapeIndex": 4,
+          "name": "grid-caption-one-slot Placeholder Carrier",
+          "fontPt": 15,
+          "maxChars": 48,
+          "x": 297180,
+          "y": 2657475,
+          "w": 3004185,
+          "h": 560070
+        }
+      ],
+      "clearShapeIndexes": [
+        7,
+        6,
+        8
+      ],
+      "pictureSlots": [
+        {
+          "picIndex": 0,
+          "name": "grid-picture-one-slot Placeholder Carrier",
+          "embed": "rId2",
+          "x": 0,
+          "y": 0,
+          "w": 6096000,
+          "h": 3429000
+        },
+        {
+          "picIndex": 1,
+          "name": "grid-picture-two-slot Placeholder Carrier",
+          "embed": "rId3",
+          "x": 6096000,
+          "y": 0,
+          "w": 6096000,
+          "h": 3429000
+        },
+        {
+          "picIndex": 2,
+          "name": "grid-picture-three-slot Placeholder Carrier",
+          "embed": "rId4",
+          "x": 0,
+          "y": 3429000,
+          "w": 6096000,
+          "h": 3429000
+        },
+        {
+          "picIndex": 3,
+          "name": "grid-picture-four-slot Placeholder Carrier",
+          "embed": "rId5",
+          "x": 6096000,
+          "y": 3429000,
+          "w": 6096000,
+          "h": 3429000
+        }
+      ]
+    },
+    {
+      "id": "ppt169_container_shipping_editorial#11",
+      "templateId": "ppt169_container_shipping_editorial",
+      "slideIndex": 11,
+      "componentType": "closing",
+      "galleryRole": "next box",
+      "tone": "light",
+      "hasCarrierSlots": true,
+      "slots": [
+        {
+          "role": "cta",
+          "shapeIndex": 2,
+          "name": "closing-full-message-slot Placeholder Carrier",
+          "fontPt": 48,
+          "maxChars": 18,
+          "x": 742950,
+          "y": 4511040,
+          "w": 7288439,
+          "h": 933450
+        },
+        {
+          "role": "contact",
+          "shapeIndex": 3,
+          "name": "closing-full-contact-slot Placeholder Carrier",
+          "fontPt": 18,
+          "maxChars": 35,
+          "x": 752856,
+          "y": 5539740,
+          "w": 5287061,
+          "h": 352044
+        },
+        {
+          "role": "contact",
+          "shapeIndex": 1,
+          "name": "TextBox 6",
+          "fontPt": 15,
+          "maxChars": 52,
+          "x": 754380,
+          "y": 3933825,
+          "w": 6526530,
+          "h": 293370
+        },
+        {
+          "role": "contact",
+          "shapeIndex": 4,
+          "name": "TextBox 12",
+          "fontPt": 12,
+          "maxChars": 30,
+          "x": 755904,
+          "y": 5871210,
+          "w": 3027538,
+          "h": 234696
+        }
+      ],
+      "clearShapeIndexes": [],
+      "pictureSlots": [
+        {
+          "picIndex": 0,
+          "name": "closing-full-picture-slot Placeholder Carrier",
+          "embed": "rId2",
+          "x": 0,
+          "y": 0,
+          "w": 12192000,
+          "h": 6858000
+        }
+      ]
+    },
+    {
+      "id": "ppt169_container_shipping_editorial#2",
+      "templateId": "ppt169_container_shipping_editorial",
+      "slideIndex": 2,
+      "componentType": "split_media",
+      "galleryRole": "old world",
+      "tone": "light",
+      "hasCarrierSlots": true,
+      "slots": [
+        {
+          "role": "title",
+          "shapeIndex": 0,
+          "name": "split-bleed-title-slot Placeholder Carrier",
+          "fontPt": 30,
+          "maxChars": 14,
+          "x": 6842760,
+          "y": 2343150,
+          "w": 3708197,
+          "h": 586740
+        },
+        {
+          "role": "body",
+          "shapeIndex": 1,
+          "name": "split-bleed-body-slot Placeholder Carrier",
+          "fontPt": 18,
+          "maxChars": 120,
+          "x": 6848856,
+          "y": 3253740,
+          "w": 3070098,
+          "h": 1799844
+        }
+      ],
+      "clearShapeIndexes": [
+        2,
+        3
+      ],
+      "pictureSlots": [
+        {
+          "picIndex": 0,
+          "name": "split-bleed-picture-slot Placeholder Carrier",
+          "embed": "rId2",
+          "x": 0,
+          "y": 0,
+          "w": 6096000,
+          "h": 6858000
+        }
+      ]
+    },
+    {
+      "id": "ppt169_container_shipping_editorial#3",
+      "templateId": "ppt169_container_shipping_editorial",
+      "slideIndex": 3,
+      "componentType": "split_media",
+      "galleryRole": "ideal x",
+      "tone": "light",
+      "hasCarrierSlots": true,
+      "slots": [
+        {
+          "role": "title",
+          "shapeIndex": 0,
+          "name": "split-bleed-reverse-title-slot Placeholder Carrier",
+          "fontPt": 30,
+          "maxChars": 14,
+          "x": 746760,
+          "y": 2343150,
+          "w": 3619195,
+          "h": 586740
+        },
+        {
+          "role": "body",
+          "shapeIndex": 1,
+          "name": "split-bleed-reverse-body-slot Placeholder Carrier",
+          "fontPt": 18,
+          "maxChars": 126,
+          "x": 752856,
+          "y": 3253740,
+          "w": 3207258,
+          "h": 1799844
+        }
+      ],
+      "clearShapeIndexes": [
+        2,
+        3
+      ],
+      "pictureSlots": [
+        {
+          "picIndex": 0,
+          "name": "split-bleed-reverse-picture-slot Placeholder Carrier",
+          "embed": "rId2",
+          "x": 6096000,
+          "y": 0,
+          "w": 6096000,
+          "h": 6858000
+        }
+      ]
+    },
+    {
+      "id": "ppt169_container_shipping_editorial#4",
+      "templateId": "ppt169_container_shipping_editorial",
+      "slideIndex": 4,
+      "componentType": "quote",
+      "galleryRole": "unquantifiable",
+      "tone": "light",
+      "hasCarrierSlots": true,
+      "slots": [
+        {
+          "role": "quote",
+          "shapeIndex": 1,
+          "name": "quote-text-slot Placeholder Carrier",
+          "fontPt": 33,
+          "maxChars": 48,
+          "x": 2814971,
+          "y": 2920365,
+          "w": 6562058,
+          "h": 1169289
+        },
+        {
+          "role": "attribution",
+          "shapeIndex": 2,
+          "name": "quote-attribution-slot Placeholder Carrier",
+          "fontPt": 15,
+          "maxChars": 50,
+          "x": 2985135,
+          "y": 4829175,
+          "w": 6221730,
+          "h": 293370
+        },
+        {
+          "role": "attribution",
+          "shapeIndex": 3,
+          "name": "TextBox 9",
+          "fontPt": 15,
+          "maxChars": 10,
+          "x": 5438699,
+          "y": 2009775,
+          "w": 1314602,
+          "h": 293370
+        }
+      ],
+      "clearShapeIndexes": [],
+      "pictureSlots": [
+        {
+          "picIndex": 0,
+          "name": "quote-picture-slot Placeholder Carrier",
+          "embed": "rId2",
+          "x": 0,
+          "y": 0,
+          "w": 12192000,
+          "h": 6858000
+        }
+      ]
+    },
+    {
+      "id": "ppt169_container_shipping_editorial#5",
+      "templateId": "ppt169_container_shipping_editorial",
+      "slideIndex": 5,
+      "componentType": "statement",
+      "galleryRole": "not the box",
+      "tone": "light",
+      "hasCarrierSlots": true,
+      "slots": [
+        {
+          "role": "statement",
+          "shapeIndex": 4,
+          "name": "full-statement-message-slot Placeholder Carrier",
+          "fontPt": 48,
+          "maxChars": 36,
+          "x": 742950,
+          "y": 3291840,
+          "w": 7353300,
+          "h": 1695450
+        },
+        {
+          "role": "support",
+          "shapeIndex": 5,
+          "name": "full-statement-support-slot Placeholder Carrier",
+          "fontPt": 18,
+          "maxChars": 39,
+          "x": 752856,
+          "y": 5463540,
+          "w": 5800954,
+          "h": 352044
+        },
+        {
+          "role": "support",
+          "shapeIndex": 0,
+          "name": "TextBox 4",
+          "fontPt": 15,
+          "maxChars": 57,
+          "x": 754380,
+          "y": 1266825,
+          "w": 7110984,
+          "h": 293370
+        },
+        {
+          "role": "support",
+          "shapeIndex": 3,
+          "name": "TextBox 9",
+          "fontPt": 15,
+          "maxChars": 8,
+          "x": 10858500,
+          "y": 1295400,
+          "w": 419100,
+          "h": 293370
+        },
+        {
+          "role": "support",
+          "shapeIndex": 1,
+          "name": "TextBox 6",
+          "fontPt": 12,
+          "maxChars": 34,
+          "x": 755904,
+          "y": 1565910,
+          "w": 3450481,
+          "h": 234696
+        }
+      ],
+      "clearShapeIndexes": [],
+      "pictureSlots": []
+    },
+    {
+      "id": "ppt169_container_shipping_editorial#6",
+      "templateId": "ppt169_container_shipping_editorial",
+      "slideIndex": 6,
+      "componentType": "section",
+      "galleryRole": "chapter two",
+      "tone": "light",
+      "hasCarrierSlots": true,
+      "slots": [
+        {
+          "role": "number",
+          "shapeIndex": 1,
+          "name": "chapter-full-number-slot Placeholder Carrier",
+          "fontPt": 42,
+          "maxChars": 8,
+          "x": 742950,
+          "y": 2232660,
+          "w": 745790,
+          "h": 819150
+        },
+        {
+          "role": "title",
+          "shapeIndex": 2,
+          "name": "chapter-full-title-slot Placeholder Carrier",
+          "fontPt": 39,
+          "maxChars": 16,
+          "x": 742950,
+          "y": 3408045,
+          "w": 5288280,
+          "h": 762000
+        },
+        {
+          "role": "subtitle",
+          "shapeIndex": 3,
+          "name": "chapter-full-desc-slot Placeholder Carrier",
+          "fontPt": 18,
+          "maxChars": 35,
+          "x": 752856,
+          "y": 4472940,
+          "w": 5247742,
+          "h": 352044
+        },
+        {
+          "role": "lead",
+          "shapeIndex": 4,
+          "name": "TextBox 11",
+          "fontPt": 15,
+          "maxChars": 13,
+          "x": 754380,
+          "y": 1743075,
+          "w": 1726540,
+          "h": 293370
+        }
+      ],
+      "clearShapeIndexes": [],
+      "pictureSlots": [
+        {
+          "picIndex": 0,
+          "name": "chapter-full-picture-slot Placeholder Carrier",
+          "embed": "rId2",
+          "x": 0,
+          "y": 0,
+          "w": 12192000,
+          "h": 6858000
+        }
+      ]
+    },
+    {
+      "id": "ppt169_container_shipping_editorial#8",
+      "templateId": "ppt169_container_shipping_editorial",
+      "slideIndex": 8,
+      "componentType": "split_media",
+      "galleryRole": "war to asia",
+      "tone": "light",
+      "hasCarrierSlots": true,
+      "slots": [
+        {
+          "role": "title",
+          "shapeIndex": 1,
+          "name": "hero-side-title-slot Placeholder Carrier",
+          "fontPt": 30,
+          "maxChars": 14,
+          "x": 746760,
+          "y": 2533650,
+          "w": 3665220,
+          "h": 586740
+        },
+        {
+          "role": "body",
+          "shapeIndex": 2,
+          "name": "hero-side-body-slot Placeholder Carrier",
+          "fontPt": 18,
+          "maxChars": 180,
+          "x": 752856,
+          "y": 3520440,
+          "w": 4601718,
+          "h": 1799844
+        }
+      ],
+      "clearShapeIndexes": [
+        3,
+        4
+      ],
+      "pictureSlots": [
+        {
+          "picIndex": 0,
+          "name": "hero-side-picture-slot Placeholder Carrier",
+          "embed": "rId2",
+          "x": 0,
+          "y": 0,
+          "w": 12192000,
+          "h": 6858000
+        }
+      ]
+    },
+    {
+      "id": "ppt169_container_shipping_editorial#9",
+      "templateId": "ppt169_container_shipping_editorial",
+      "slideIndex": 9,
+      "componentType": "statement",
+      "galleryRole": "the number",
+      "tone": "light",
+      "hasCarrierSlots": true,
+      "slots": [
+        {
+          "role": "statement",
+          "shapeIndex": 3,
+          "name": "full-statement-message-slot Placeholder Carrier",
+          "fontPt": 113,
+          "maxChars": 8,
+          "x": 742950,
+          "y": 3224212,
+          "w": 5390449,
+          "h": 2162175
+        },
+        {
+          "role": "support",
+          "shapeIndex": 4,
+          "name": "full-statement-support-slot Placeholder Carrier",
+          "fontPt": 18,
+          "maxChars": 33,
+          "x": 752856,
+          "y": 5463540,
+          "w": 4988052,
+          "h": 352044
+        },
+        {
+          "role": "support",
+          "shapeIndex": 0,
+          "name": "TextBox 4",
+          "fontPt": 15,
+          "maxChars": 90,
+          "x": 754380,
+          "y": 1266825,
+          "w": 5663565,
+          "h": 560070
+        },
+        {
+          "role": "support",
+          "shapeIndex": 2,
+          "name": "TextBox 7",
+          "fontPt": 15,
+          "maxChars": 8,
+          "x": 10858500,
+          "y": 1295400,
+          "w": 419100,
+          "h": 293370
+        },
+        {
+          "role": "support",
+          "shapeIndex": 5,
+          "name": "TextBox 13",
+          "fontPt": 12,
+          "maxChars": 75,
+          "x": 755904,
+          "y": 5852160,
+          "w": 7435776,
+          "h": 234696
+        }
+      ],
+      "clearShapeIndexes": [],
+      "pictureSlots": []
+    },
+    {
+      "id": "ppt169_apollo_photo_essay#0",
+      "templateId": "ppt169_apollo_photo_essay",
+      "slideIndex": 0,
+      "componentType": "cover",
+      "galleryRole": "cover",
+      "tone": "dark",
+      "hasCarrierSlots": false,
+      "slots": [
+        {
+          "role": "title",
+          "shapeIndex": 3,
+          "name": "TextBox 8",
+          "fontPt": 59,
+          "maxChars": 21,
+          "x": 666750,
+          "y": 2225992,
+          "w": 3752850,
+          "h": 2886075
+        },
+        {
+          "role": "subtitle",
+          "shapeIndex": 4,
+          "name": "TextBox 10",
+          "fontPt": 23,
+          "maxChars": 42,
+          "x": 666750,
+          "y": 5045392,
+          "w": 2742438,
+          "h": 1133475
+        }
+      ],
+      "clearShapeIndexes": [
+        5,
+        2,
+        6
+      ],
+      "pictureSlots": [
+        {
+          "picIndex": 0,
+          "name": "Image 2",
+          "embed": "rId2",
+          "x": 0,
+          "y": 0,
+          "w": 12192000,
+          "h": 6858000
+        }
+      ]
+    },
+    {
+      "id": "ppt169_apollo_photo_essay#11",
+      "templateId": "ppt169_apollo_photo_essay",
+      "slideIndex": 11,
+      "componentType": "split_media",
+      "galleryRole": "blue marble",
+      "tone": "dark",
+      "hasCarrierSlots": false,
+      "slots": [
+        {
+          "role": "title",
+          "shapeIndex": 3,
+          "name": "TextBox 8",
+          "fontPt": 41,
+          "maxChars": 24,
+          "x": 666750,
+          "y": 1372552,
+          "w": 4152900,
+          "h": 1476375
+        },
+        {
+          "role": "body",
+          "shapeIndex": 4,
+          "name": "TextBox 10",
+          "fontPt": 23,
+          "maxChars": 26,
+          "x": 674370,
+          "y": 2900362,
+          "w": 2594610,
+          "h": 821055
+        }
+      ],
+      "clearShapeIndexes": [
+        5,
+        2,
+        7,
+        6
+      ],
+      "pictureSlots": [
+        {
+          "picIndex": 0,
+          "name": "Image 2",
+          "embed": "rId2",
+          "x": 5334000,
+          "y": 285750,
+          "w": 7239000,
+          "h": 7239000
+        }
+      ]
+    },
+    {
+      "id": "ppt169_apollo_photo_essay#12",
+      "templateId": "ppt169_apollo_photo_essay",
+      "slideIndex": 12,
+      "componentType": "closing",
+      "galleryRole": "sources",
+      "tone": "dark",
+      "hasCarrierSlots": false,
+      "slots": [
+        {
+          "role": "title",
+          "shapeIndex": 2,
+          "name": "TextBox 5",
+          "fontPt": 41,
+          "maxChars": 12,
+          "x": 666750,
+          "y": 1372552,
+          "w": 4070604,
+          "h": 790575
+        },
+        {
+          "role": "cta",
+          "shapeIndex": 6,
+          "name": "TextBox 13",
+          "fontPt": 17,
+          "maxChars": 130,
+          "x": 677418,
+          "y": 2774632,
+          "w": 3694366,
+          "h": 1465707
+        },
+        {
+          "role": "contact",
+          "shapeIndex": 7,
+          "name": "TextBox 15",
+          "fontPt": 17,
+          "maxChars": 78,
+          "x": 677418,
+          "y": 4451032,
+          "w": 5569839,
+          "h": 608457
+        },
+        {
+          "role": "contact",
+          "shapeIndex": 4,
+          "name": "TextBox 9",
+          "fontPt": 17,
+          "maxChars": 25,
+          "x": 7630363,
+          "y": 5727382,
+          "w": 3560674,
+          "h": 322707
+        },
+        {
+          "role": "contact",
+          "shapeIndex": 5,
+          "name": "TextBox 11",
+          "fontPt": 17,
+          "maxChars": 14,
+          "x": 677418,
+          "y": 2355532,
+          "w": 2015871,
+          "h": 322707
+        },
+        {
+          "role": "contact",
+          "shapeIndex": 1,
+          "name": "TextBox 3",
+          "fontPt": 17,
+          "maxChars": 11,
+          "x": 1363218,
+          "y": 717232,
+          "w": 1552442,
+          "h": 322707
+        },
+        {
+          "role": "contact",
+          "shapeIndex": 8,
+          "name": "TextBox 17",
+          "fontPt": 14,
+          "maxChars": 102,
+          "x": 678942,
+          "y": 5359718,
+          "w": 3991356,
+          "h": 721233
+        }
+      ],
+      "clearShapeIndexes": [
+        9
+      ],
+      "pictureSlots": [
+        {
+          "picIndex": 0,
+          "name": "Image 7",
+          "embed": "rId2",
+          "x": 7600950,
+          "y": 1809750,
+          "w": 3619500,
+          "h": 3619500
+        }
+      ]
+    },
+    {
+      "id": "ppt169_apollo_photo_essay#4",
+      "templateId": "ppt169_apollo_photo_essay",
+      "slideIndex": 4,
+      "componentType": "split_media",
+      "galleryRole": "visor",
+      "tone": "dark",
+      "hasCarrierSlots": false,
+      "slots": [
+        {
+          "role": "title",
+          "shapeIndex": 3,
+          "name": "TextBox 8",
+          "fontPt": 41,
+          "maxChars": 25,
+          "x": 666750,
+          "y": 4515802,
+          "w": 8679180,
+          "h": 790575
+        },
+        {
+          "role": "body",
+          "shapeIndex": 4,
+          "name": "TextBox 10",
+          "fontPt": 23,
+          "maxChars": 87,
+          "x": 674370,
+          "y": 5472112,
+          "w": 5669994,
+          "h": 1202055
+        }
+      ],
+      "clearShapeIndexes": [
+        2,
+        8,
+        7
+      ],
+      "pictureSlots": [
+        {
+          "picIndex": 0,
+          "name": "Image 2",
+          "embed": "rId2",
+          "x": 0,
+          "y": 0,
+          "w": 12192000,
+          "h": 6858000
+        }
+      ]
+    },
+    {
+      "id": "ppt169_apollo_photo_essay#5",
+      "templateId": "ppt169_apollo_photo_essay",
+      "slideIndex": 5,
+      "componentType": "split_media",
+      "galleryRole": "bootprint",
+      "tone": "dark",
+      "hasCarrierSlots": false,
+      "slots": [
+        {
+          "role": "title",
+          "shapeIndex": 3,
+          "name": "TextBox 8",
+          "fontPt": 41,
+          "maxChars": 27,
+          "x": 666750,
+          "y": 1372552,
+          "w": 9255252,
+          "h": 790575
+        },
+        {
+          "role": "body",
+          "shapeIndex": 4,
+          "name": "TextBox 10",
+          "fontPt": 23,
+          "maxChars": 28,
+          "x": 674370,
+          "y": 2138362,
+          "w": 5474970,
+          "h": 440055
+        }
+      ],
+      "clearShapeIndexes": [
+        7,
+        8,
+        2,
+        9
+      ],
+      "pictureSlots": [
+        {
+          "picIndex": 0,
+          "name": "Image 2",
+          "embed": "rId2",
+          "x": 0,
+          "y": 0,
+          "w": 12192000,
+          "h": 6858000
+        }
+      ]
+    },
+    {
+      "id": "ppt169_apollo_photo_essay#8",
+      "templateId": "ppt169_apollo_photo_essay",
+      "slideIndex": 8,
+      "componentType": "split_media",
+      "galleryRole": "rover",
+      "tone": "dark",
+      "hasCarrierSlots": false,
+      "slots": [
+        {
+          "role": "title",
+          "shapeIndex": 5,
+          "name": "TextBox 11",
+          "fontPt": 41,
+          "maxChars": 17,
+          "x": 666750,
+          "y": 1277302,
+          "w": 5914034,
+          "h": 790575
+        },
+        {
+          "role": "body",
+          "shapeIndex": 6,
+          "name": "TextBox 13",
+          "fontPt": 23,
+          "maxChars": 84,
+          "x": 674370,
+          "y": 2176462,
+          "w": 7988141,
+          "h": 821055
+        }
+      ],
+      "clearShapeIndexes": [
+        3,
+        8,
+        2,
+        4
+      ],
+      "pictureSlots": [
+        {
+          "picIndex": 0,
+          "name": "Image 2",
+          "embed": "rId2",
+          "x": 0,
+          "y": 0,
+          "w": 12192000,
+          "h": 6858000
+        }
+      ]
+    },
+    {
+      "id": "ppt169_apollo_photo_essay#9",
+      "templateId": "ppt169_apollo_photo_essay",
+      "slideIndex": 9,
+      "componentType": "split_media",
+      "galleryRole": "geologist",
+      "tone": "dark",
+      "hasCarrierSlots": false,
+      "slots": [
+        {
+          "role": "title",
+          "shapeIndex": 5,
+          "name": "TextBox 12",
+          "fontPt": 41,
+          "maxChars": 23,
+          "x": 666750,
+          "y": 1010602,
+          "w": 8103108,
+          "h": 790575
+        },
+        {
+          "role": "body",
+          "shapeIndex": 6,
+          "name": "TextBox 14",
+          "fontPt": 23,
+          "maxChars": 33,
+          "x": 674370,
+          "y": 1700212,
+          "w": 6413944,
+          "h": 440055
+        }
+      ],
+      "clearShapeIndexes": [
+        8,
+        4,
+        9
+      ],
+      "pictureSlots": [
+        {
+          "picIndex": 0,
+          "name": "Image 2",
+          "embed": "rId2",
+          "x": 0,
+          "y": 0,
+          "w": 12192000,
+          "h": 6858000
+        },
+        {
+          "picIndex": 1,
+          "name": "Image 6",
+          "embed": "rId3",
+          "x": 9620250,
+          "y": 381000,
+          "w": 1809750,
+          "h": 1809750
+        }
+      ]
+    },
+    {
+      "id": "ppt169_arabic_coffee_ar#0",
+      "templateId": "ppt169_arabic_coffee_ar",
+      "slideIndex": 0,
+      "componentType": "cover",
+      "galleryRole": "cover",
+      "tone": "light",
+      "hasCarrierSlots": false,
+      "slots": [
+        {
+          "role": "title",
+          "shapeIndex": 3,
+          "name": "TextBox 7",
+          "fontPt": 90,
+          "maxChars": 13,
+          "x": 1251509,
+          "y": 2171700,
+          "w": 9968941,
+          "h": 1733550
+        },
+        {
+          "role": "subtitle",
+          "shapeIndex": 4,
+          "name": "TextBox 8",
+          "fontPt": 26,
+          "maxChars": 27,
+          "x": 5348783,
+          "y": 3629978,
+          "w": 5865571,
+          "h": 498729
+        }
+      ],
+      "clearShapeIndexes": [
+        5,
+        12,
+        2
+      ],
+      "pictureSlots": [
+        {
+          "picIndex": 0,
+          "name": "cover-photo",
+          "embed": "rId2",
+          "x": 0,
+          "y": 0,
+          "w": 12192000,
+          "h": 6858000
+        }
+      ]
+    },
+    {
+      "id": "ppt169_arabic_coffee_ar#8",
+      "templateId": "ppt169_arabic_coffee_ar",
+      "slideIndex": 8,
+      "componentType": "split_media",
+      "galleryRole": "cup shake",
+      "tone": "light",
+      "hasCarrierSlots": false,
+      "slots": [
+        {
+          "role": "title",
+          "shapeIndex": 3,
+          "name": "TextBox 7",
+          "fontPt": 72,
+          "maxChars": 18,
+          "x": 5463845,
+          "y": 2366010,
+          "w": 5851855,
+          "h": 2438400
+        },
+        {
+          "role": "body",
+          "shapeIndex": 4,
+          "name": "TextBox 8",
+          "fontPt": 23,
+          "maxChars": 20,
+          "x": 7347585,
+          "y": 4691062,
+          "w": 3960495,
+          "h": 440055
+        }
+      ],
+      "clearShapeIndexes": [
+        2,
+        5,
+        6
+      ],
+      "pictureSlots": [
+        {
+          "picIndex": 0,
+          "name": "Image 2",
+          "embed": "rId2",
+          "x": 795338,
+          "y": 919162,
+          "w": 3933825,
+          "h": 5248275
+        }
+      ]
+    },
+    {
+      "id": "ppt169_attention_is_all_you_need#0",
+      "templateId": "ppt169_attention_is_all_you_need",
+      "slideIndex": 0,
+      "componentType": "cover",
+      "galleryRole": "cover",
+      "tone": "dark",
+      "hasCarrierSlots": false,
+      "slots": [
+        {
+          "role": "title",
+          "shapeIndex": 2,
+          "name": "TextBox 5",
+          "fontPt": 50,
+          "maxChars": 18,
+          "x": 742950,
+          "y": 2246948,
+          "w": 3899583,
+          "h": 1647825
+        },
+        {
+          "role": "subtitle",
+          "shapeIndex": 4,
+          "name": "TextBox 7",
+          "fontPt": 18,
+          "maxChars": 96,
+          "x": 771906,
+          "y": 3958590,
+          "w": 4898898,
+          "h": 999744
+        }
+      ],
+      "clearShapeIndexes": [
+        5,
+        1,
+        9,
+        8
+      ],
+      "pictureSlots": [
+        {
+          "picIndex": 0,
+          "name": "Image 2",
+          "embed": "rId2",
+          "x": 0,
+          "y": 0,
+          "w": 12192000,
+          "h": 6858000
+        }
+      ]
+    },
+    {
+      "id": "ppt169_bauhaus_1919_1933#0",
+      "templateId": "ppt169_bauhaus_1919_1933",
+      "slideIndex": 0,
+      "componentType": "cover",
+      "galleryRole": "cover",
+      "tone": "light",
+      "hasCarrierSlots": false,
+      "slots": [
+        {
+          "role": "title",
+          "shapeIndex": 4,
+          "name": "TextBox 10",
+          "fontPt": 90,
+          "maxChars": 8,
+          "x": 552450,
+          "y": 2260600,
+          "w": 2863505,
+          "h": 1733550
+        },
+        {
+          "role": "subtitle",
+          "shapeIndex": 6,
+          "name": "TextBox 12",
+          "fontPt": 90,
+          "maxChars": 8,
+          "x": 552450,
+          "y": 3860800,
+          "w": 2863505,
+          "h": 1733550
+        },
+        {
+          "role": "kicker",
+          "shapeIndex": 2,
+          "name": "TextBox 7",
+          "fontPt": 11,
+          "maxChars": 33,
+          "x": 1137285,
+          "y": 927100,
+          "w": 3081508,
+          "h": 220028
+        }
+      ],
+      "clearShapeIndexes": [
+        3,
+        7,
+        8,
+        9
+      ],
+      "pictureSlots": [
+        {
+          "picIndex": 0,
+          "name": "Image 2",
+          "embed": "rId2",
+          "x": 6096000,
+          "y": 609600,
+          "w": 5486400,
+          "h": 5638800
+        }
+      ]
+    },
+    {
+      "id": "ppt169_brutalism_field_guide#0",
+      "templateId": "ppt169_brutalism_field_guide",
+      "slideIndex": 0,
+      "componentType": "cover",
+      "galleryRole": "cover",
+      "tone": "light",
+      "hasCarrierSlots": false,
+      "slots": [
+        {
+          "role": "title",
+          "shapeIndex": 5,
+          "name": "TextBox 9",
+          "fontPt": 48,
+          "maxChars": 22,
+          "x": 438150,
+          "y": 1748790,
+          "w": 4419600,
+          "h": 2266950
+        },
+        {
+          "role": "subtitle",
+          "shapeIndex": 11,
+          "name": "TextBox 19",
+          "fontPt": 17,
+          "maxChars": 35,
+          "x": 448818,
+          "y": 6317932,
+          "w": 4936756,
+          "h": 322707
+        },
+        {
+          "role": "kicker",
+          "shapeIndex": 2,
+          "name": "TextBox 4",
+          "fontPt": 12,
+          "maxChars": 37,
+          "x": 451104,
+          "y": 384810,
+          "w": 3748126,
+          "h": 234696
+        }
+      ],
+      "clearShapeIndexes": [
+        3,
+        10,
+        7,
+        13,
+        9
+      ],
+      "pictureSlots": [
+        {
+          "picIndex": 0,
+          "name": "Image 11",
+          "embed": "rId2",
+          "x": 5715000,
+          "y": 1905000,
+          "w": 5562600,
+          "h": 3714750
+        }
+      ]
+    },
+    {
+      "id": "ppt169_brutalism_field_guide#14",
+      "templateId": "ppt169_brutalism_field_guide",
+      "slideIndex": 14,
+      "componentType": "closing",
+      "galleryRole": "closing",
+      "tone": "light",
+      "hasCarrierSlots": false,
+      "slots": [
+        {
+          "role": "title",
+          "shapeIndex": 6,
+          "name": "TextBox 11",
+          "fontPt": 57,
+          "maxChars": 30,
+          "x": 438150,
+          "y": 2242185,
+          "w": 7143106,
+          "h": 1962150
+        },
+        {
+          "role": "cta",
+          "shapeIndex": 5,
+          "name": "TextBox 9",
+          "fontPt": 27,
+          "maxChars": 15,
+          "x": 443484,
+          "y": 832485,
+          "w": 3396852,
+          "h": 528066
+        },
+        {
+          "role": "contact",
+          "shapeIndex": 10,
+          "name": "TextBox 19",
+          "fontPt": 17,
+          "maxChars": 73,
+          "x": 448818,
+          "y": 4965382,
+          "w": 10271912,
+          "h": 322707
+        },
+        {
+          "role": "contact",
+          "shapeIndex": 11,
+          "name": "TextBox 21",
+          "fontPt": 15,
+          "maxChars": 126,
+          "x": 449580,
+          "y": 5553075,
+          "w": 7911465,
+          "h": 560070
+        },
+        {
+          "role": "contact",
+          "shapeIndex": 8,
+          "name": "TextBox 14",
+          "fontPt": 12,
+          "maxChars": 26,
+          "x": 8603742,
+          "y": 2975610,
+          "w": 2604516,
+          "h": 234696
+        },
+        {
+          "role": "kicker",
+          "shapeIndex": 3,
+          "name": "TextBox 5",
+          "fontPt": 12,
+          "maxChars": 17,
+          "x": 451104,
+          "y": 384810,
+          "w": 1710538,
+          "h": 234696
+        }
+      ],
+      "clearShapeIndexes": [
+        4,
+        12,
+        13
+      ],
+      "pictureSlots": []
+    },
+    {
+      "id": "ppt169_chandrayaan3_hi_quick#0",
+      "templateId": "ppt169_chandrayaan3_hi_quick",
+      "slideIndex": 0,
+      "componentType": "cover",
+      "galleryRole": "cover",
+      "tone": "dark",
+      "hasCarrierSlots": false,
+      "slots": [
+        {
+          "role": "title",
+          "shapeIndex": 5,
+          "name": "TextBox 7",
+          "fontPt": 54,
+          "maxChars": 24,
+          "x": 590550,
+          "y": 1969770,
+          "w": 5510784,
+          "h": 1885950
+        },
+        {
+          "role": "subtitle",
+          "shapeIndex": 6,
+          "name": "TextBox 8",
+          "fontPt": 27,
+          "maxChars": 27,
+          "x": 595884,
+          "y": 3632835,
+          "w": 6042927,
+          "h": 528066
+        }
+      ],
+      "clearShapeIndexes": [
+        8,
+        11,
+        4,
+        12,
+        10,
+        16,
+        17
+      ],
+      "pictureSlots": []
+    },
+    {
+      "id": "ppt169_china_economy_2025_briefing#0",
+      "templateId": "ppt169_china_economy_2025_briefing",
+      "slideIndex": 0,
+      "componentType": "cover",
+      "galleryRole": "cover",
+      "tone": "light",
+      "hasCarrierSlots": false,
+      "slots": [
+        {
+          "role": "title",
+          "shapeIndex": 2,
+          "name": "TextBox 5",
+          "fontPt": 63,
+          "maxChars": 20,
+          "x": 590550,
+          "y": 1701165,
+          "w": 10455402,
+          "h": 1219200
+        },
+        {
+          "role": "subtitle",
+          "shapeIndex": 3,
+          "name": "TextBox 6",
+          "fontPt": 24,
+          "maxChars": 43,
+          "x": 597408,
+          "y": 2712720,
+          "w": 8683142,
+          "h": 469392
+        }
+      ],
+      "clearShapeIndexes": [
+        6,
+        7,
+        5,
+        1,
+        8
+      ],
+      "pictureSlots": []
+    },
+    {
+      "id": "ppt169_china_rail_2024_zh_sonnet#0",
+      "templateId": "ppt169_china_rail_2024_zh_sonnet",
+      "slideIndex": 0,
+      "componentType": "cover",
+      "galleryRole": "cover",
+      "tone": "light",
+      "hasCarrierSlots": false,
+      "slots": [
+        {
+          "role": "title",
+          "shapeIndex": 2,
+          "name": "TextBox 6",
+          "fontPt": 66,
+          "maxChars": 10,
+          "x": 590550,
+          "y": 2145030,
+          "w": 5961827,
+          "h": 1276350
+        },
+        {
+          "role": "subtitle",
+          "shapeIndex": 5,
+          "name": "TextBox 10",
+          "fontPt": 26,
+          "maxChars": 26,
+          "x": 590550,
+          "y": 4358640,
+          "w": 2844927,
+          "h": 933450
+        },
+        {
+          "role": "kicker",
+          "shapeIndex": 1,
+          "name": "TextBox 4",
+          "fontPt": 14,
+          "maxChars": 52,
+          "x": 602742,
+          "y": 616268,
+          "w": 6019742,
+          "h": 264033
+        }
+      ],
+      "clearShapeIndexes": [
+        3,
+        6,
+        7,
+        8
+      ],
+      "pictureSlots": [
+        {
+          "picIndex": 0,
+          "name": "cover-bg-image",
+          "embed": "rId2",
+          "x": 0,
+          "y": 0,
+          "w": 12192000,
+          "h": 6858000
+        }
+      ]
+    },
+    {
+      "id": "ppt169_china_rail_2024_zh_sonnet#14",
+      "templateId": "ppt169_china_rail_2024_zh_sonnet",
+      "slideIndex": 14,
+      "componentType": "closing",
+      "galleryRole": "closing",
+      "tone": "dark",
+      "hasCarrierSlots": false,
+      "slots": [
+        {
+          "role": "title",
+          "shapeIndex": 2,
+          "name": "TextBox 4",
+          "fontPt": 39,
+          "maxChars": 14,
+          "x": 590550,
+          "y": 1331595,
+          "w": 4796348,
+          "h": 762000
+        },
+        {
+          "role": "cta",
+          "shapeIndex": 17,
+          "name": "TextBox 23",
+          "fontPt": 18,
+          "maxChars": 84,
+          "x": 600456,
+          "y": 4320540,
+          "w": 4203954,
+          "h": 923544
+        },
+        {
+          "role": "contact",
+          "shapeIndex": 15,
+          "name": "TextBox 21",
+          "fontPt": 17,
+          "maxChars": 31,
+          "x": 1020318,
+          "y": 3555682,
+          "w": 4359269,
+          "h": 322707
+        },
+        {
+          "role": "contact",
+          "shapeIndex": 12,
+          "name": "TextBox 17",
+          "fontPt": 17,
+          "maxChars": 26,
+          "x": 1020318,
+          "y": 3060382,
+          "w": 3761758,
+          "h": 322707
+        },
+        {
+          "role": "contact",
+          "shapeIndex": 8,
+          "name": "TextBox 12",
+          "fontPt": 17,
+          "maxChars": 25,
+          "x": 1020318,
+          "y": 2565082,
+          "w": 3586281,
+          "h": 322707
+        },
+        {
+          "role": "contact",
+          "shapeIndex": 18,
+          "name": "TextBox 24",
+          "fontPt": 14,
+          "maxChars": 41,
+          "x": 602742,
+          "y": 5340668,
+          "w": 4738878,
+          "h": 264033
+        },
+        {
+          "role": "contact",
+          "shapeIndex": 1,
+          "name": "TextBox 3",
+          "fontPt": 14,
+          "maxChars": 8,
+          "x": 602742,
+          "y": 1073468,
+          "w": 926559,
+          "h": 264033
+        },
+        {
+          "role": "contact",
+          "shapeIndex": 19,
+          "name": "TextBox 25",
+          "fontPt": 11,
+          "maxChars": 19,
+          "x": 603885,
+          "y": 5574506,
+          "w": 1767952,
+          "h": 220028
+        }
+      ],
+      "clearShapeIndexes": [
+        20,
+        21
+      ],
+      "pictureSlots": []
+    },
+    {
+      "id": "ppt169_china_rail_2024_zh_sonnet#8",
+      "templateId": "ppt169_china_rail_2024_zh_sonnet",
+      "slideIndex": 8,
+      "componentType": "split_media",
+      "galleryRole": "bridge detail",
+      "tone": "light",
+      "hasCarrierSlots": false,
+      "slots": [
+        {
+          "role": "title",
+          "shapeIndex": 1,
+          "name": "TextBox 3",
+          "fontPt": 23,
+          "maxChars": 28,
+          "x": 3431838,
+          "y": 823912,
+          "w": 5328323,
+          "h": 440055
+        },
+        {
+          "role": "body",
+          "shapeIndex": 4,
+          "name": "TextBox 8",
+          "fontPt": 14,
+          "maxChars": 16,
+          "x": 3231642,
+          "y": 5207318,
+          "w": 1868796,
+          "h": 264033
+        },
+        {
+          "role": "kicker",
+          "shapeIndex": 0,
+          "name": "TextBox 2",
+          "fontPt": 14,
+          "maxChars": 8,
+          "x": 5632721,
+          "y": 616268,
+          "w": 926559,
+          "h": 264033
+        }
+      ],
+      "clearShapeIndexes": [
+        5,
+        6
+      ],
+      "pictureSlots": [
+        {
+          "picIndex": 0,
+          "name": "Image 6",
+          "embed": "rId2",
+          "x": 3009900,
+          "y": 1409700,
+          "w": 6172200,
+          "h": 4305300
+        }
+      ]
+    },
+    {
+      "id": "ppt169_china_rail_2024_zh#0",
+      "templateId": "ppt169_china_rail_2024_zh",
+      "slideIndex": 0,
+      "componentType": "cover",
+      "galleryRole": "cover",
+      "tone": "light",
+      "hasCarrierSlots": false,
+      "slots": [
+        {
+          "role": "title",
+          "shapeIndex": 4,
+          "name": "TextBox 8",
+          "fontPt": 57,
+          "maxChars": 20,
+          "x": 666750,
+          "y": 2242185,
+          "w": 4833938,
+          "h": 2057400
+        },
+        {
+          "role": "subtitle",
+          "shapeIndex": 5,
+          "name": "TextBox 10",
+          "fontPt": 24,
+          "maxChars": 46,
+          "x": 673608,
+          "y": 4255770,
+          "w": 4657344,
+          "h": 888492
+        }
+      ],
+      "clearShapeIndexes": [
+        6,
+        7,
+        3,
+        8
+      ],
+      "pictureSlots": [
+        {
+          "picIndex": 0,
+          "name": "Image 3",
+          "embed": "rId2",
+          "x": 7239000,
+          "y": 0,
+          "w": 4953000,
+          "h": 6858000
+        }
+      ]
+    },
+    {
+      "id": "ppt169_china_rail_2024_zh#4",
+      "templateId": "ppt169_china_rail_2024_zh",
+      "slideIndex": 4,
+      "componentType": "split_media",
+      "galleryRole": "scene hall",
+      "tone": "light",
+      "hasCarrierSlots": false,
+      "slots": [
+        {
+          "role": "title",
+          "shapeIndex": 4,
+          "name": "TextBox 8",
+          "fontPt": 30,
+          "maxChars": 19,
+          "x": 670560,
+          "y": 4629150,
+          "w": 4787951,
+          "h": 586740
+        },
+        {
+          "role": "body",
+          "shapeIndex": 5,
+          "name": "TextBox 9",
+          "fontPt": 18,
+          "maxChars": 58,
+          "x": 676656,
+          "y": 5234940,
+          "w": 4315968,
+          "h": 694944
+        },
+        {
+          "role": "kicker",
+          "shapeIndex": 2,
+          "name": "TextBox 5",
+          "fontPt": 14,
+          "maxChars": 11,
+          "x": 678942,
+          "y": 673418,
+          "w": 1313136,
+          "h": 264033
+        },
+        {
+          "role": "kicker",
+          "shapeIndex": 3,
+          "name": "TextBox 6",
+          "fontPt": 14,
+          "maxChars": 8,
+          "x": 10890523,
+          "y": 673418,
+          "w": 622535,
+          "h": 264033
+        }
+      ],
+      "clearShapeIndexes": [
+        7,
+        6
+      ],
+      "pictureSlots": [
+        {
+          "picIndex": 0,
+          "name": "p05-photo",
+          "embed": "rId2",
+          "x": 0,
+          "y": 0,
+          "w": 12192000,
+          "h": 6858000
+        }
+      ]
+    },
+    {
+      "id": "ppt169_cloudflare_outage_postmortem#0",
+      "templateId": "ppt169_cloudflare_outage_postmortem",
+      "slideIndex": 0,
+      "componentType": "cover",
+      "galleryRole": "cover",
+      "tone": "light",
+      "hasCarrierSlots": false,
+      "slots": [
+        {
+          "role": "title",
+          "shapeIndex": 3,
+          "name": "TextBox 6",
+          "fontPt": 48,
+          "maxChars": 88,
+          "x": 1504950,
+          "y": 1291590,
+          "w": 8871204,
+          "h": 3219450
+        },
+        {
+          "role": "subtitle",
+          "shapeIndex": 5,
+          "name": "TextBox 10",
+          "fontPt": 42,
+          "maxChars": 16,
+          "x": 1504950,
+          "y": 5261610,
+          "w": 5623865,
+          "h": 819150
+        }
+      ],
+      "clearShapeIndexes": [
+        4,
+        7,
+        6
+      ],
+      "pictureSlots": []
+    },
+    {
+      "id": "ppt169_dead_sea_scrolls_he_quick#0",
+      "templateId": "ppt169_dead_sea_scrolls_he_quick",
+      "slideIndex": 0,
+      "componentType": "cover",
+      "galleryRole": "cover",
+      "tone": "dark",
+      "hasCarrierSlots": false,
+      "slots": [
+        {
+          "role": "title",
+          "shapeIndex": 3,
+          "name": "TextBox 7",
+          "fontPt": 57,
+          "maxChars": 24,
+          "x": 5772150,
+          "y": 1670685,
+          "w": 5829300,
+          "h": 1971675
+        },
+        {
+          "role": "subtitle",
+          "shapeIndex": 5,
+          "name": "TextBox 10",
+          "fontPt": 23,
+          "maxChars": 26,
+          "x": 6618637,
+          "y": 3929062,
+          "w": 4975193,
+          "h": 440055
+        }
+      ],
+      "clearShapeIndexes": [
+        2,
+        6
+      ],
+      "pictureSlots": [
+        {
+          "picIndex": 0,
+          "name": "p01-photo",
+          "embed": "rId2",
+          "x": 0,
+          "y": 0,
+          "w": 12192000,
+          "h": 6858000
+        }
+      ]
+    },
+    {
+      "id": "ppt169_dead_sea_scrolls_he_quick#12",
+      "templateId": "ppt169_dead_sea_scrolls_he_quick",
+      "slideIndex": 12,
+      "componentType": "closing",
+      "galleryRole": "new finds",
+      "tone": "dark",
+      "hasCarrierSlots": false,
+      "slots": [
+        {
+          "role": "title",
+          "shapeIndex": 4,
+          "name": "TextBox 8",
+          "fontPt": 63,
+          "maxChars": 8,
+          "x": 9697517,
+          "y": 2082165,
+          "w": 1903933,
+          "h": 1219200
+        },
+        {
+          "role": "cta",
+          "shapeIndex": 2,
+          "name": "TextBox 5",
+          "fontPt": 30,
+          "maxChars": 20,
+          "x": 6640068,
+          "y": 1028700,
+          "w": 4957572,
+          "h": 586740
+        },
+        {
+          "role": "contact",
+          "shapeIndex": 8,
+          "name": "TextBox 15",
+          "fontPt": 21,
+          "maxChars": 35,
+          "x": 5465369,
+          "y": 5678805,
+          "w": 6127699,
+          "h": 410718
+        },
+        {
+          "role": "contact",
+          "shapeIndex": 6,
+          "name": "TextBox 11",
+          "fontPt": 18,
+          "maxChars": 74,
+          "x": 6063996,
+          "y": 3615690,
+          "w": 5527548,
+          "h": 704469
+        },
+        {
+          "role": "contact",
+          "shapeIndex": 7,
+          "name": "TextBox 13",
+          "fontPt": 14,
+          "maxChars": 160,
+          "x": 6920674,
+          "y": 4521518,
+          "w": 4668584,
+          "h": 1026033
+        },
+        {
+          "role": "kicker",
+          "shapeIndex": 1,
+          "name": "TextBox 3",
+          "fontPt": 14,
+          "maxChars": 26,
+          "x": 8578901,
+          "y": 730568,
+          "w": 3010357,
+          "h": 264033
+        },
+        {
+          "role": "contact",
+          "shapeIndex": 5,
+          "name": "TextBox 9",
+          "fontPt": 14,
+          "maxChars": 16,
+          "x": 9712738,
+          "y": 2997518,
+          "w": 1876520,
+          "h": 264033
+        }
+      ],
+      "clearShapeIndexes": [
+        9
+      ],
+      "pictureSlots": []
+    },
+    {
+      "id": "ppt169_dujiangyan_zh_sparse#0",
+      "templateId": "ppt169_dujiangyan_zh_sparse",
+      "slideIndex": 0,
+      "componentType": "cover",
+      "galleryRole": "cover",
+      "tone": "dark",
+      "hasCarrierSlots": false,
+      "slots": [
+        {
+          "role": "title",
+          "shapeIndex": 2,
+          "name": "TextBox 5",
+          "fontPt": 66,
+          "maxChars": 8,
+          "x": 933450,
+          "y": 2354580,
+          "w": 2703576,
+          "h": 1276350
+        },
+        {
+          "role": "subtitle",
+          "shapeIndex": 3,
+          "name": "TextBox 6",
+          "fontPt": 42,
+          "maxChars": 19,
+          "x": 971550,
+          "y": 3356610,
+          "w": 6822948,
+          "h": 819150
+        }
+      ],
+      "clearShapeIndexes": [
+        4,
+        8,
+        9,
+        11,
+        12
+      ],
+      "pictureSlots": [
+        {
+          "picIndex": 0,
+          "name": "cover-photo",
+          "embed": "rId2",
+          "x": 0,
+          "y": 0,
+          "w": 12192000,
+          "h": 6858000
+        }
+      ]
+    },
+    {
+      "id": "ppt169_dujiangyan_zh_sparse#13",
+      "templateId": "ppt169_dujiangyan_zh_sparse",
+      "slideIndex": 13,
+      "componentType": "closing",
+      "galleryRole": "closing",
+      "tone": "dark",
+      "hasCarrierSlots": false,
+      "slots": [
+        {
+          "role": "title",
+          "shapeIndex": 2,
+          "name": "TextBox 4",
+          "fontPt": 42,
+          "maxChars": 60,
+          "x": 666750,
+          "y": 1699260,
+          "w": 6972300,
+          "h": 2076450
+        },
+        {
+          "role": "cta",
+          "shapeIndex": 17,
+          "name": "TextBox 24",
+          "fontPt": 18,
+          "maxChars": 53,
+          "x": 676656,
+          "y": 5482590,
+          "w": 7910520,
+          "h": 352044
+        },
+        {
+          "role": "contact",
+          "shapeIndex": 7,
+          "name": "TextBox 11",
+          "fontPt": 18,
+          "maxChars": 46,
+          "x": 714756,
+          "y": 4644390,
+          "w": 3447288,
+          "h": 675894
+        },
+        {
+          "role": "contact",
+          "shapeIndex": 16,
+          "name": "TextBox 22",
+          "fontPt": 18,
+          "maxChars": 42,
+          "x": 6239256,
+          "y": 4644390,
+          "w": 3218688,
+          "h": 675894
+        },
+        {
+          "role": "contact",
+          "shapeIndex": 6,
+          "name": "TextBox 10",
+          "fontPt": 18,
+          "maxChars": 8,
+          "x": 1057656,
+          "y": 4282440,
+          "w": 745236,
+          "h": 352044
+        },
+        {
+          "role": "contact",
+          "shapeIndex": 15,
+          "name": "TextBox 21",
+          "fontPt": 18,
+          "maxChars": 8,
+          "x": 6582156,
+          "y": 4282440,
+          "w": 745236,
+          "h": 352044
+        }
+      ],
+      "clearShapeIndexes": [
+        19,
+        20
+      ],
+      "pictureSlots": []
+    },
+    {
+      "id": "ppt169_dujiangyan_zh_sparse#8",
+      "templateId": "ppt169_dujiangyan_zh_sparse",
+      "slideIndex": 8,
+      "componentType": "quote",
+      "galleryRole": "maxim",
+      "tone": "dark",
+      "hasCarrierSlots": false,
+      "slots": [
+        {
+          "role": "quote",
+          "shapeIndex": 3,
+          "name": "TextBox 7",
+          "fontPt": 54,
+          "maxChars": 11,
+          "x": 1123950,
+          "y": 2560320,
+          "w": 5126736,
+          "h": 1047750
+        },
+        {
+          "role": "attribution",
+          "shapeIndex": 4,
+          "name": "TextBox 8",
+          "fontPt": 42,
+          "maxChars": 14,
+          "x": 1162050,
+          "y": 3470910,
+          "w": 5126736,
+          "h": 819150
+        },
+        {
+          "role": "attribution",
+          "shapeIndex": 2,
+          "name": "TextBox 5",
+          "fontPt": 32,
+          "maxChars": 14,
+          "x": 669798,
+          "y": 688658,
+          "w": 3848481,
+          "h": 616077
+        },
+        {
+          "role": "attribution",
+          "shapeIndex": 5,
+          "name": "TextBox 10",
+          "fontPt": 18,
+          "maxChars": 46,
+          "x": 1133856,
+          "y": 4568190,
+          "w": 3470148,
+          "h": 713994
+        },
+        {
+          "role": "attribution",
+          "shapeIndex": 6,
+          "name": "TextBox 12",
+          "fontPt": 12,
+          "maxChars": 37,
+          "x": 7799466,
+          "y": 5585460,
+          "w": 3712830,
+          "h": 234696
+        }
+      ],
+      "clearShapeIndexes": [
+        8,
+        9
+      ],
+      "pictureSlots": [
+        {
+          "picIndex": 0,
+          "name": "maxim-photo",
+          "embed": "rId2",
+          "x": 0,
+          "y": 0,
+          "w": 12192000,
+          "h": 6858000
+        }
+      ]
+    },
+    {
+      "id": "ppt169_every_day_counts_proposal#0",
+      "templateId": "ppt169_every_day_counts_proposal",
+      "slideIndex": 0,
+      "componentType": "cover",
+      "galleryRole": "cover",
+      "tone": "light",
+      "hasCarrierSlots": false,
+      "slots": [
+        {
+          "role": "title",
+          "shapeIndex": 2,
+          "name": "TextBox 4",
+          "fontPt": 66,
+          "maxChars": 14,
+          "x": 590550,
+          "y": 1440180,
+          "w": 7875228,
+          "h": 1276350
+        },
+        {
+          "role": "subtitle",
+          "shapeIndex": 4,
+          "name": "TextBox 6",
+          "fontPt": 24,
+          "maxChars": 70,
+          "x": 597408,
+          "y": 2655570,
+          "w": 7004304,
+          "h": 888492
+        }
+      ],
+      "clearShapeIndexes": [
+        7,
+        1,
+        8,
+        5
+      ],
+      "pictureSlots": [
+        {
+          "picIndex": 0,
+          "name": "Image 15",
+          "embed": "rId2",
+          "x": 6286500,
+          "y": 3771900,
+          "w": 5295900,
+          "h": 2552700
+        }
+      ]
+    },
+    {
+      "id": "ppt169_fire_control_room_duty_manual#0",
+      "templateId": "ppt169_fire_control_room_duty_manual",
+      "slideIndex": 0,
+      "componentType": "cover",
+      "galleryRole": "cover",
+      "tone": "light",
+      "hasCarrierSlots": false,
+      "slots": [
+        {
+          "role": "title",
+          "shapeIndex": 7,
+          "name": "TextBox 12",
+          "fontPt": 72,
+          "maxChars": 13,
+          "x": 895350,
+          "y": 3699510,
+          "w": 7792212,
+          "h": 1390650
+        },
+        {
+          "role": "subtitle",
+          "shapeIndex": 6,
+          "name": "TextBox 11",
+          "fontPt": 72,
+          "maxChars": 11,
+          "x": 895350,
+          "y": 2556510,
+          "w": 6822948,
+          "h": 1390650
+        }
+      ],
+      "clearShapeIndexes": [
+        8,
+        9,
+        5,
+        10,
+        11
+      ],
+      "pictureSlots": [
+        {
+          "picIndex": 0,
+          "name": "Image 2",
+          "embed": "rId2",
+          "x": 0,
+          "y": 0,
+          "w": 12192000,
+          "h": 6858000
+        }
+      ]
+    },
+    {
+      "id": "ppt169_fire_control_room_duty_manual#11",
+      "templateId": "ppt169_fire_control_room_duty_manual",
+      "slideIndex": 11,
+      "componentType": "section",
+      "galleryRole": "section_two",
+      "tone": "light",
+      "hasCarrierSlots": false,
+      "slots": [
+        {
+          "role": "title",
+          "shapeIndex": 6,
+          "name": "TextBox 11",
+          "fontPt": 30,
+          "maxChars": 24,
+          "x": 6652260,
+          "y": 2724150,
+          "w": 3078480,
+          "h": 1082040
+        },
+        {
+          "role": "lead",
+          "shapeIndex": 9,
+          "name": "TextBox 15",
+          "fontPt": 18,
+          "maxChars": 16,
+          "x": 6658356,
+          "y": 4968240,
+          "w": 2441448,
+          "h": 352044
+        },
+        {
+          "role": "lead",
+          "shapeIndex": 10,
+          "name": "TextBox 16",
+          "fontPt": 18,
+          "maxChars": 14,
+          "x": 6658356,
+          "y": 5444490,
+          "w": 2199132,
+          "h": 352044
+        },
+        {
+          "role": "lead",
+          "shapeIndex": 8,
+          "name": "TextBox 14",
+          "fontPt": 18,
+          "maxChars": 9,
+          "x": 6658356,
+          "y": 4491990,
+          "w": 1472184,
+          "h": 352044
+        }
+      ],
+      "clearShapeIndexes": [
+        5,
+        11,
+        12
+      ],
+      "pictureSlots": [
+        {
+          "picIndex": 0,
+          "name": "Image 2",
+          "embed": "rId2",
+          "x": 0,
+          "y": 0,
+          "w": 12192000,
+          "h": 6858000
+        }
+      ]
+    },
+    {
+      "id": "ppt169_fire_control_room_duty_manual#3",
+      "templateId": "ppt169_fire_control_room_duty_manual",
+      "slideIndex": 3,
+      "componentType": "section",
+      "galleryRole": "section_one",
+      "tone": "light",
+      "hasCarrierSlots": false,
+      "slots": [
+        {
+          "role": "title",
+          "shapeIndex": 6,
+          "name": "TextBox 11",
+          "fontPt": 30,
+          "maxChars": 28,
+          "x": 899160,
+          "y": 2724150,
+          "w": 3679508,
+          "h": 1082040
+        },
+        {
+          "role": "lead",
+          "shapeIndex": 9,
+          "name": "TextBox 15",
+          "fontPt": 18,
+          "maxChars": 24,
+          "x": 905256,
+          "y": 4968240,
+          "w": 3640912,
+          "h": 352044
+        },
+        {
+          "role": "lead",
+          "shapeIndex": 8,
+          "name": "TextBox 14",
+          "fontPt": 18,
+          "maxChars": 19,
+          "x": 905256,
+          "y": 4491990,
+          "w": 2926080,
+          "h": 352044
+        }
+      ],
+      "clearShapeIndexes": [
+        5,
+        10,
+        11
+      ],
+      "pictureSlots": [
+        {
+          "picIndex": 0,
+          "name": "Image 2",
+          "embed": "rId2",
+          "x": 0,
+          "y": 0,
+          "w": 12192000,
+          "h": 6858000
+        }
+      ]
+    },
+    {
+      "id": "ppt169_glassmorphism_demo#0",
+      "templateId": "ppt169_glassmorphism_demo",
+      "slideIndex": 0,
+      "componentType": "cover",
+      "galleryRole": "cover",
+      "tone": "light",
+      "hasCarrierSlots": false,
+      "slots": [
+        {
+          "role": "title",
+          "shapeIndex": 10,
+          "name": "TextBox 16",
+          "fontPt": 60,
+          "maxChars": 12,
+          "x": 1885950,
+          "y": 3162300,
+          "w": 6054743,
+          "h": 1162050
+        },
+        {
+          "role": "subtitle",
+          "shapeIndex": 11,
+          "name": "TextBox 17",
+          "fontPt": 21,
+          "maxChars": 28,
+          "x": 1894332,
+          "y": 4231005,
+          "w": 4938284,
+          "h": 410718
+        },
+        {
+          "role": "kicker",
+          "shapeIndex": 5,
+          "name": "TextBox 9",
+          "fontPt": 10,
+          "maxChars": 20,
+          "x": 1004697,
+          "y": 513874,
+          "w": 1668204,
+          "h": 190690
+        }
+      ],
+      "clearShapeIndexes": [
+        9,
+        13,
+        14
+      ],
+      "pictureSlots": [
+        {
+          "picIndex": 0,
+          "name": "Image 3",
+          "embed": "rId2",
+          "x": 0,
+          "y": 0,
+          "w": 12192000,
+          "h": 6858000
+        }
+      ]
+    },
+    {
+      "id": "ppt169_glassmorphism_demo#1",
+      "templateId": "ppt169_glassmorphism_demo",
+      "slideIndex": 1,
+      "componentType": "statement",
+      "galleryRole": "hero demo to prod",
+      "tone": "light",
+      "hasCarrierSlots": false,
+      "slots": [
+        {
+          "role": "statement",
+          "shapeIndex": 6,
+          "name": "TextBox 11",
+          "fontPt": 51,
+          "maxChars": 14,
+          "x": 3038107,
+          "y": 2116455,
+          "w": 6115786,
+          "h": 990600
+        },
+        {
+          "role": "support",
+          "shapeIndex": 7,
+          "name": "TextBox 12",
+          "fontPt": 51,
+          "maxChars": 9,
+          "x": 4045560,
+          "y": 2897505,
+          "w": 4100879,
+          "h": 990600
+        },
+        {
+          "role": "support",
+          "shapeIndex": 8,
+          "name": "TextBox 14",
+          "fontPt": 18,
+          "maxChars": 29,
+          "x": 3906012,
+          "y": 3977640,
+          "w": 4379976,
+          "h": 352044
+        },
+        {
+          "role": "support",
+          "shapeIndex": 14,
+          "name": "TextBox 22",
+          "fontPt": 15,
+          "maxChars": 8,
+          "x": 4964430,
+          "y": 5048250,
+          "w": 621030,
+          "h": 293370
+        },
+        {
+          "role": "support",
+          "shapeIndex": 20,
+          "name": "TextBox 30",
+          "fontPt": 15,
+          "maxChars": 8,
+          "x": 8583930,
+          "y": 5048250,
+          "w": 621030,
+          "h": 293370
+        },
+        {
+          "role": "support",
+          "shapeIndex": 11,
+          "name": "TextBox 18",
+          "fontPt": 15,
+          "maxChars": 8,
+          "x": 3154680,
+          "y": 5048250,
+          "w": 419100,
+          "h": 293370
+        },
+        {
+          "role": "support",
+          "shapeIndex": 17,
+          "name": "TextBox 26",
+          "fontPt": 15,
+          "maxChars": 8,
+          "x": 6774180,
+          "y": 5048250,
+          "w": 419100,
+          "h": 293370
+        },
+        {
+          "role": "support",
+          "shapeIndex": 4,
+          "name": "TextBox 8",
+          "fontPt": 10,
+          "maxChars": 37,
+          "x": 4549276,
+          "y": 1418749,
+          "w": 3093449,
+          "h": 190690
+        }
+      ],
+      "clearShapeIndexes": [
+        21,
+        22
+      ],
+      "pictureSlots": [
+        {
+          "picIndex": 0,
+          "name": "Image 3",
+          "embed": "rId2",
+          "x": 0,
+          "y": 0,
+          "w": 12192000,
+          "h": 6858000
+        }
+      ]
+    },
+    {
+      "id": "ppt169_glassmorphism_demo#11",
+      "templateId": "ppt169_glassmorphism_demo",
+      "slideIndex": 11,
+      "componentType": "closing",
+      "galleryRole": "cta closing",
+      "tone": "light",
+      "hasCarrierSlots": false,
+      "slots": [
+        {
+          "role": "title",
+          "shapeIndex": 6,
+          "name": "TextBox 11",
+          "fontPt": 54,
+          "maxChars": 10,
+          "x": 3796980,
+          "y": 2179320,
+          "w": 4598039,
+          "h": 1047750
+        },
+        {
+          "role": "cta",
+          "shapeIndex": 7,
+          "name": "TextBox 12",
+          "fontPt": 54,
+          "maxChars": 9,
+          "x": 3896106,
+          "y": 2998470,
+          "w": 4399788,
+          "h": 1047750
+        },
+        {
+          "role": "contact",
+          "shapeIndex": 8,
+          "name": "TextBox 14",
+          "fontPt": 17,
+          "maxChars": 30,
+          "x": 3946017,
+          "y": 4089082,
+          "w": 4299966,
+          "h": 322707
+        },
+        {
+          "role": "contact",
+          "shapeIndex": 12,
+          "name": "TextBox 20",
+          "fontPt": 15,
+          "maxChars": 14,
+          "x": 4151875,
+          "y": 5095875,
+          "w": 1754650,
+          "h": 293370
+        },
+        {
+          "role": "contact",
+          "shapeIndex": 16,
+          "name": "TextBox 26",
+          "fontPt": 15,
+          "maxChars": 8,
+          "x": 7456170,
+          "y": 5095875,
+          "w": 822960,
+          "h": 293370
+        },
+        {
+          "role": "contact",
+          "shapeIndex": 17,
+          "name": "TextBox 29",
+          "fontPt": 10,
+          "maxChars": 50,
+          "x": 4015923,
+          "y": 5800249,
+          "w": 4160153,
+          "h": 190690
+        },
+        {
+          "role": "contact",
+          "shapeIndex": 4,
+          "name": "TextBox 8",
+          "fontPt": 10,
+          "maxChars": 13,
+          "x": 5519093,
+          "y": 1513999,
+          "w": 1153814,
+          "h": 190690
+        }
+      ],
+      "clearShapeIndexes": [
+        18,
+        19
+      ],
+      "pictureSlots": [
+        {
+          "picIndex": 0,
+          "name": "Image 3",
+          "embed": "rId2",
+          "x": 0,
+          "y": 0,
+          "w": 12192000,
+          "h": 6858000
+        }
+      ]
+    },
+    {
+      "id": "ppt169_global_ai_capital_2026#0",
+      "templateId": "ppt169_global_ai_capital_2026",
+      "slideIndex": 0,
+      "componentType": "cover",
+      "galleryRole": "cover",
+      "tone": "light",
+      "hasCarrierSlots": false,
+      "slots": [
+        {
+          "role": "title",
+          "shapeIndex": 4,
+          "name": "TextBox 9",
+          "fontPt": 54,
+          "maxChars": 20,
+          "x": 552450,
+          "y": 3608070,
+          "w": 9321195,
+          "h": 1047750
+        },
+        {
+          "role": "subtitle",
+          "shapeIndex": 5,
+          "name": "TextBox 10",
+          "fontPt": 21,
+          "maxChars": 34,
+          "x": 560832,
+          "y": 4440555,
+          "w": 5920752,
+          "h": 410718
+        },
+        {
+          "role": "kicker",
+          "shapeIndex": 2,
+          "name": "TextBox 6",
+          "fontPt": 8,
+          "maxChars": 44,
+          "x": 566738,
+          "y": 444341,
+          "w": 2910703,
+          "h": 161925
+        }
+      ],
+      "clearShapeIndexes": [
+        7,
+        8,
+        10,
+        11,
+        9,
+        12
+      ],
+      "pictureSlots": [
+        {
+          "picIndex": 0,
+          "name": "Image 3",
+          "embed": "rId2",
+          "x": 0,
+          "y": 0,
+          "w": 12192000,
+          "h": 6858000
+        }
+      ]
+    },
+    {
+      "id": "ppt169_global_ai_capital_2026#12",
+      "templateId": "ppt169_global_ai_capital_2026",
+      "slideIndex": 12,
+      "componentType": "section",
+      "galleryRole": "chapter nvidia",
+      "tone": "light",
+      "hasCarrierSlots": false,
+      "slots": [
+        {
+          "role": "title",
+          "shapeIndex": 5,
+          "name": "TextBox 11",
+          "fontPt": 48,
+          "maxChars": 8,
+          "x": 552450,
+          "y": 3482340,
+          "w": 1403604,
+          "h": 933450
+        },
+        {
+          "role": "lead",
+          "shapeIndex": 6,
+          "name": "TextBox 12",
+          "fontPt": 24,
+          "maxChars": 15,
+          "x": 1892808,
+          "y": 3741420,
+          "w": 3015832,
+          "h": 469392
+        },
+        {
+          "role": "lead",
+          "shapeIndex": 7,
+          "name": "TextBox 13",
+          "fontPt": 17,
+          "maxChars": 16,
+          "x": 563118,
+          "y": 4279582,
+          "w": 2363724,
+          "h": 322707
+        },
+        {
+          "role": "lead",
+          "shapeIndex": 9,
+          "name": "TextBox 16",
+          "fontPt": 11,
+          "maxChars": 123,
+          "x": 566166,
+          "y": 5125402,
+          "w": 3804476,
+          "h": 662559
+        },
+        {
+          "role": "kicker",
+          "shapeIndex": 2,
+          "name": "TextBox 6",
+          "fontPt": 8,
+          "maxChars": 45,
+          "x": 566738,
+          "y": 444341,
+          "w": 3027462,
+          "h": 161925
+        }
+      ],
+      "clearShapeIndexes": [
+        4,
+        11,
+        12
+      ],
+      "pictureSlots": [
+        {
+          "picIndex": 0,
+          "name": "Image 3",
+          "embed": "rId2",
+          "x": 0,
+          "y": 0,
+          "w": 12192000,
+          "h": 6858000
+        }
+      ]
+    },
+    {
+      "id": "ppt169_global_ai_capital_2026#16",
+      "templateId": "ppt169_global_ai_capital_2026",
+      "slideIndex": 16,
+      "componentType": "section",
+      "galleryRole": "chapter bubble",
+      "tone": "light",
+      "hasCarrierSlots": false,
+      "slots": [
+        {
+          "role": "title",
+          "shapeIndex": 4,
+          "name": "TextBox 9",
+          "fontPt": 135,
+          "maxChars": 8,
+          "x": 552450,
+          "y": 1209675,
+          "w": 3465728,
+          "h": 2590800
+        },
+        {
+          "role": "lead",
+          "shapeIndex": 5,
+          "name": "TextBox 11",
+          "fontPt": 48,
+          "maxChars": 8,
+          "x": 552450,
+          "y": 3482340,
+          "w": 1403604,
+          "h": 933450
+        },
+        {
+          "role": "lead",
+          "shapeIndex": 6,
+          "name": "TextBox 12",
+          "fontPt": 24,
+          "maxChars": 18,
+          "x": 1892808,
+          "y": 3741420,
+          "w": 3744378,
+          "h": 469392
+        },
+        {
+          "role": "lead",
+          "shapeIndex": 7,
+          "name": "TextBox 13",
+          "fontPt": 17,
+          "maxChars": 18,
+          "x": 563118,
+          "y": 4279582,
+          "w": 2598420,
+          "h": 322707
+        },
+        {
+          "role": "lead",
+          "shapeIndex": 9,
+          "name": "TextBox 16",
+          "fontPt": 11,
+          "maxChars": 99,
+          "x": 566166,
+          "y": 5125402,
+          "w": 3054382,
+          "h": 662559
+        },
+        {
+          "role": "kicker",
+          "shapeIndex": 2,
+          "name": "TextBox 6",
+          "fontPt": 8,
+          "maxChars": 40,
+          "x": 566738,
+          "y": 444341,
+          "w": 2641778,
+          "h": 161925
+        }
+      ],
+      "clearShapeIndexes": [
+        11,
+        12
+      ],
+      "pictureSlots": [
+        {
+          "picIndex": 0,
+          "name": "Image 3",
+          "embed": "rId2",
+          "x": 0,
+          "y": 0,
+          "w": 12192000,
+          "h": 6858000
+        }
+      ]
+    },
+    {
+      "id": "ppt169_goldberg_variations#0",
+      "templateId": "ppt169_goldberg_variations",
+      "slideIndex": 0,
+      "componentType": "cover",
+      "galleryRole": "cover",
+      "tone": "light",
+      "hasCarrierSlots": false,
+      "slots": [
+        {
+          "role": "title",
+          "shapeIndex": 2,
+          "name": "TextBox 5",
+          "fontPt": 45,
+          "maxChars": 20,
+          "x": 552450,
+          "y": 2085975,
+          "w": 4038600,
+          "h": 1619250
+        },
+        {
+          "role": "subtitle",
+          "shapeIndex": 3,
+          "name": "TextBox 7",
+          "fontPt": 21,
+          "maxChars": 35,
+          "x": 560832,
+          "y": 3811905,
+          "w": 6234379,
+          "h": 410718
+        }
+      ],
+      "clearShapeIndexes": [
+        4,
+        1,
+        18
+      ],
+      "pictureSlots": [
+        {
+          "picIndex": 0,
+          "name": "cover-image",
+          "embed": "rId2",
+          "x": 0,
+          "y": 0,
+          "w": 12192000,
+          "h": 6858000
+        }
+      ]
+    },
+    {
+      "id": "ppt169_heatline_seed_pitch#0",
+      "templateId": "ppt169_heatline_seed_pitch",
+      "slideIndex": 0,
+      "componentType": "cover",
+      "galleryRole": "cover",
+      "tone": "light",
+      "hasCarrierSlots": false,
+      "slots": [
+        {
+          "role": "title",
+          "shapeIndex": 3,
+          "name": "TextBox 6",
+          "fontPt": 32,
+          "maxChars": 52,
+          "x": 593598,
+          "y": 4860608,
+          "w": 7116347,
+          "h": 1111377
+        },
+        {
+          "role": "subtitle",
+          "shapeIndex": 4,
+          "name": "TextBox 7",
+          "fontPt": 18,
+          "maxChars": 54,
+          "x": 600456,
+          "y": 5958840,
+          "w": 8165318,
+          "h": 352044
+        }
+      ],
+      "clearShapeIndexes": [
+        2,
+        5
+      ],
+      "pictureSlots": [
+        {
+          "picIndex": 0,
+          "name": "Image 2",
+          "embed": "rId2",
+          "x": 0,
+          "y": 0,
+          "w": 12192000,
+          "h": 6858000
+        }
+      ]
+    },
+    {
+      "id": "ppt169_how_color_works_workshop#0",
+      "templateId": "ppt169_how_color_works_workshop",
+      "slideIndex": 0,
+      "componentType": "cover",
+      "galleryRole": "cover",
+      "tone": "light",
+      "hasCarrierSlots": false,
+      "slots": [
+        {
+          "role": "title",
+          "shapeIndex": 3,
+          "name": "TextBox 5",
+          "fontPt": 54,
+          "maxChars": 13,
+          "x": 590550,
+          "y": 1150620,
+          "w": 6146900,
+          "h": 1047750
+        },
+        {
+          "role": "subtitle",
+          "shapeIndex": 4,
+          "name": "TextBox 6",
+          "fontPt": 24,
+          "maxChars": 25,
+          "x": 597408,
+          "y": 1912620,
+          "w": 4996545,
+          "h": 469392
+        },
+        {
+          "role": "kicker",
+          "shapeIndex": 1,
+          "name": "TextBox 3",
+          "fontPt": 14,
+          "maxChars": 23,
+          "x": 8852166,
+          "y": 768668,
+          "w": 2737092,
+          "h": 264033
+        },
+        {
+          "role": "kicker",
+          "shapeIndex": 0,
+          "name": "TextBox 2",
+          "fontPt": 12,
+          "maxChars": 21,
+          "x": 603504,
+          "y": 784860,
+          "w": 2127870,
+          "h": 234696
+        }
+      ],
+      "clearShapeIndexes": [
+        5
+      ],
+      "pictureSlots": [
+        {
+          "picIndex": 0,
+          "name": "Image 10",
+          "embed": "rId2",
+          "x": 0,
+          "y": 2857500,
+          "w": 12192000,
+          "h": 4000500
+        }
+      ]
+    },
+    {
+      "id": "ppt169_infosec_training_zh_long#0",
+      "templateId": "ppt169_infosec_training_zh_long",
+      "slideIndex": 0,
+      "componentType": "cover",
+      "galleryRole": "cover",
+      "tone": "light",
+      "hasCarrierSlots": false,
+      "slots": [
+        {
+          "role": "title",
+          "shapeIndex": 8,
+          "name": "TextBox 13",
+          "fontPt": 120,
+          "maxChars": 8,
+          "x": 7600950,
+          "y": 4419600,
+          "w": 3793236,
+          "h": 2305050
+        },
+        {
+          "role": "subtitle",
+          "shapeIndex": 6,
+          "name": "TextBox 10",
+          "fontPt": 66,
+          "maxChars": 13,
+          "x": 666750,
+          "y": 1573530,
+          "w": 7548372,
+          "h": 1276350
+        }
+      ],
+      "clearShapeIndexes": [
+        9,
+        10,
+        7,
+        11,
+        5,
+        12
+      ],
+      "pictureSlots": []
+    },
+    {
+      "id": "ppt169_jeju_haenyeo_ko#0",
+      "templateId": "ppt169_jeju_haenyeo_ko",
+      "slideIndex": 0,
+      "componentType": "cover",
+      "galleryRole": "표지",
+      "tone": "dark",
+      "hasCarrierSlots": false,
+      "slots": [
+        {
+          "role": "title",
+          "shapeIndex": 2,
+          "name": "TextBox 5",
+          "fontPt": 72,
+          "maxChars": 8,
+          "x": 857250,
+          "y": 2080260,
+          "w": 4222394,
+          "h": 1390650
+        },
+        {
+          "role": "subtitle",
+          "shapeIndex": 3,
+          "name": "TextBox 7",
+          "fontPt": 23,
+          "maxChars": 24,
+          "x": 902970,
+          "y": 3948112,
+          "w": 4743450,
+          "h": 440055
+        }
+      ],
+      "clearShapeIndexes": [
+        5,
+        1,
+        6
+      ],
+      "pictureSlots": [
+        {
+          "picIndex": 0,
+          "name": "cover-image",
+          "embed": "rId2",
+          "x": -190500,
+          "y": -114300,
+          "w": 12573000,
+          "h": 7086600
+        }
+      ]
+    },
+    {
+      "id": "ppt169_jilin_geohazard_rules_beautify#0",
+      "templateId": "ppt169_jilin_geohazard_rules_beautify",
+      "slideIndex": 0,
+      "componentType": "cover",
+      "galleryRole": "封面",
+      "tone": "light",
+      "hasCarrierSlots": false,
+      "slots": [
+        {
+          "role": "title",
+          "shapeIndex": 6,
+          "name": "TextBox 10",
+          "fontPt": 42,
+          "maxChars": 27,
+          "x": 895350,
+          "y": 2575560,
+          "w": 9649968,
+          "h": 819150
+        },
+        {
+          "role": "subtitle",
+          "shapeIndex": 8,
+          "name": "TextBox 12",
+          "fontPt": 27,
+          "maxChars": 8,
+          "x": 900684,
+          "y": 3689985,
+          "w": 1481328,
+          "h": 528066
+        },
+        {
+          "role": "kicker",
+          "shapeIndex": 1,
+          "name": "TextBox 4",
+          "fontPt": 14,
+          "maxChars": 38,
+          "x": 1364742,
+          "y": 844868,
+          "w": 4477285,
+          "h": 264033
+        }
+      ],
+      "clearShapeIndexes": [
+        0,
+        10,
+        11
+      ],
+      "pictureSlots": [
+        {
+          "picIndex": 0,
+          "name": "Image 2",
+          "embed": "rId2",
+          "x": 533400,
+          "y": 419100,
+          "w": 685800,
+          "h": 685800
+        }
+      ]
+    },
+    {
+      "id": "ppt169_jilin_geohazard_rules_beautify#11",
+      "templateId": "ppt169_jilin_geohazard_rules_beautify",
+      "slideIndex": 11,
+      "componentType": "split_media",
+      "galleryRole": "第十五、十六条 对施工单位的其它要求",
+      "tone": "light",
+      "hasCarrierSlots": false,
+      "slots": [
+        {
+          "role": "title",
+          "shapeIndex": 0,
+          "name": "TextBox 2",
+          "fontPt": 27,
+          "maxChars": 9,
+          "x": 519684,
+          "y": 375285,
+          "w": 2208276,
+          "h": 528066
+        },
+        {
+          "role": "body",
+          "shapeIndex": 12,
+          "name": "TextBox 19",
+          "fontPt": 18,
+          "maxChars": 165,
+          "x": 752856,
+          "y": 3463290,
+          "w": 5047488,
+          "h": 1437894
+        },
+        {
+          "role": "kicker",
+          "shapeIndex": 2,
+          "name": "TextBox 4",
+          "fontPt": 15,
+          "maxChars": 12,
+          "x": 3049534,
+          "y": 476250,
+          "w": 1492358,
+          "h": 293370
+        }
+      ],
+      "clearShapeIndexes": [
+        10,
+        14,
+        8
+      ],
+      "pictureSlots": [
+        {
+          "picIndex": 0,
+          "name": "Image 10",
+          "embed": "rId2",
+          "x": 11163300,
+          "y": 247650,
+          "w": 495300,
+          "h": 495300
+        },
+        {
+          "picIndex": 1,
+          "name": "Image 24",
+          "embed": "rId3",
+          "x": 6591300,
+          "y": 2324100,
+          "w": 4991100,
+          "h": 2809875
+        }
+      ]
+    },
+    {
+      "id": "ppt169_jilin_geohazard_rules_beautify#17",
+      "templateId": "ppt169_jilin_geohazard_rules_beautify",
+      "slideIndex": 17,
+      "componentType": "split_media",
+      "galleryRole": "第七章 附则",
+      "tone": "light",
+      "hasCarrierSlots": false,
+      "slots": [
+        {
+          "role": "title",
+          "shapeIndex": 0,
+          "name": "TextBox 2",
+          "fontPt": 27,
+          "maxChars": 9,
+          "x": 519684,
+          "y": 375285,
+          "w": 2208276,
+          "h": 528066
+        },
+        {
+          "role": "body",
+          "shapeIndex": 8,
+          "name": "TextBox 13",
+          "fontPt": 21,
+          "maxChars": 8,
+          "x": 816102,
+          "y": 1868805,
+          "w": 1434846,
+          "h": 410718
+        },
+        {
+          "role": "kicker",
+          "shapeIndex": 2,
+          "name": "TextBox 4",
+          "fontPt": 15,
+          "maxChars": 8,
+          "x": 3051439,
+          "y": 476250,
+          "w": 1088498,
+          "h": 293370
+        }
+      ],
+      "clearShapeIndexes": [
+        12,
+        9,
+        13
+      ],
+      "pictureSlots": [
+        {
+          "picIndex": 0,
+          "name": "Image 10",
+          "embed": "rId2",
+          "x": 11163300,
+          "y": 247650,
+          "w": 495300,
+          "h": 495300
+        }
+      ]
+    },
+    {
+      "id": "ppt169_jilin_geohazard_rules_beautify#19",
+      "templateId": "ppt169_jilin_geohazard_rules_beautify",
+      "slideIndex": 19,
+      "componentType": "closing",
+      "galleryRole": "封底",
+      "tone": "light",
+      "hasCarrierSlots": false,
+      "slots": [
+        {
+          "role": "title",
+          "shapeIndex": 5,
+          "name": "TextBox 8",
+          "fontPt": 42,
+          "maxChars": 13,
+          "x": 3219450,
+          "y": 2747010,
+          "w": 4561332,
+          "h": 819150
+        },
+        {
+          "role": "cta",
+          "shapeIndex": 9,
+          "name": "TextBox 13",
+          "fontPt": 18,
+          "maxChars": 25,
+          "x": 3629406,
+          "y": 5111115,
+          "w": 3810533,
+          "h": 352044
+        },
+        {
+          "role": "contact",
+          "shapeIndex": 7,
+          "name": "TextBox 10",
+          "fontPt": 15,
+          "maxChars": 40,
+          "x": 3249930,
+          "y": 3667125,
+          "w": 4974761,
+          "h": 293370
+        }
+      ],
+      "clearShapeIndexes": [],
+      "pictureSlots": [
+        {
+          "picIndex": 0,
+          "name": "Image 7",
+          "embed": "rId2",
+          "x": 1143000,
+          "y": 2371725,
+          "w": 1638300,
+          "h": 1638300
+        }
+      ]
+    },
+    {
+      "id": "ppt169_jilin_geohazard_rules_beautify#2",
+      "templateId": "ppt169_jilin_geohazard_rules_beautify",
+      "slideIndex": 2,
+      "componentType": "split_media",
+      "galleryRole": "一、出台背景",
+      "tone": "light",
+      "hasCarrierSlots": false,
+      "slots": [
+        {
+          "role": "title",
+          "shapeIndex": 0,
+          "name": "TextBox 2",
+          "fontPt": 27,
+          "maxChars": 9,
+          "x": 519684,
+          "y": 375285,
+          "w": 2208276,
+          "h": 528066
+        },
+        {
+          "role": "body",
+          "shapeIndex": 9,
+          "name": "TextBox 14",
+          "fontPt": 18,
+          "maxChars": 264,
+          "x": 981456,
+          "y": 1653540,
+          "w": 5047488,
+          "h": 2352294
+        }
+      ],
+      "clearShapeIndexes": [
+        11,
+        6
+      ],
+      "pictureSlots": [
+        {
+          "picIndex": 0,
+          "name": "Image 7",
+          "embed": "rId2",
+          "x": 11163300,
+          "y": 247650,
+          "w": 495300,
+          "h": 495300
+        },
+        {
+          "picIndex": 1,
+          "name": "Image 20",
+          "embed": "rId3",
+          "x": 6896100,
+          "y": 1839766,
+          "w": 4686300,
+          "h": 4035719
+        }
+      ]
+    },
+    {
+      "id": "ppt169_jilin_geohazard_rules_beautify#6",
+      "templateId": "ppt169_jilin_geohazard_rules_beautify",
+      "slideIndex": 6,
+      "componentType": "split_media",
+      "galleryRole": "第七条、第八条 主管部门职责与管理原则",
+      "tone": "light",
+      "hasCarrierSlots": false,
+      "slots": [
+        {
+          "role": "title",
+          "shapeIndex": 0,
+          "name": "TextBox 2",
+          "fontPt": 27,
+          "maxChars": 9,
+          "x": 519684,
+          "y": 375285,
+          "w": 2208276,
+          "h": 528066
+        },
+        {
+          "role": "body",
+          "shapeIndex": 9,
+          "name": "TextBox 15",
+          "fontPt": 21,
+          "maxChars": 22,
+          "x": 922782,
+          "y": 4059555,
+          "w": 3979164,
+          "h": 410718
+        },
+        {
+          "role": "kicker",
+          "shapeIndex": 2,
+          "name": "TextBox 4",
+          "fontPt": 15,
+          "maxChars": 12,
+          "x": 3049534,
+          "y": 476250,
+          "w": 1492358,
+          "h": 293370
+        }
+      ],
+      "clearShapeIndexes": [
+        13,
+        14,
+        10
+      ],
+      "pictureSlots": [
+        {
+          "picIndex": 0,
+          "name": "Image 10",
+          "embed": "rId2",
+          "x": 11163300,
+          "y": 247650,
+          "w": 495300,
+          "h": 495300
+        },
+        {
+          "picIndex": 1,
+          "name": "Image 13",
+          "embed": "rId3",
+          "x": 1476375,
+          "y": 1200150,
+          "w": 3457575,
+          "h": 2571750
+        },
+        {
+          "picIndex": 2,
+          "name": "Image 19",
+          "embed": "rId4",
+          "x": 7200900,
+          "y": 1200150,
+          "w": 3429000,
+          "h": 2571750
+        }
+      ]
+    },
+    {
+      "id": "ppt169_lora_hu_2021#0",
+      "templateId": "ppt169_lora_hu_2021",
+      "slideIndex": 0,
+      "componentType": "cover",
+      "galleryRole": "cover",
+      "tone": "dark",
+      "hasCarrierSlots": false,
+      "slots": [
+        {
+          "role": "title",
+          "shapeIndex": 3,
+          "name": "TextBox 7",
+          "fontPt": 44,
+          "maxChars": 18,
+          "x": 590550,
+          "y": 4521518,
+          "w": 6684453,
+          "h": 847725
+        },
+        {
+          "role": "subtitle",
+          "shapeIndex": 4,
+          "name": "TextBox 8",
+          "fontPt": 18,
+          "maxChars": 39,
+          "x": 600456,
+          "y": 5196840,
+          "w": 5884015,
+          "h": 352044
+        }
+      ],
+      "clearShapeIndexes": [
+        5,
+        7,
+        6
+      ],
+      "pictureSlots": [
+        {
+          "picIndex": 0,
+          "name": "Image 3",
+          "embed": "rId2",
+          "x": 0,
+          "y": 0,
+          "w": 12192000,
+          "h": 6858000
+        }
+      ]
+    },
+    {
+      "id": "ppt169_mid_autumn_papercut#0",
+      "templateId": "ppt169_mid_autumn_papercut",
+      "slideIndex": 0,
+      "componentType": "cover",
+      "galleryRole": "cover",
+      "tone": "dark",
+      "hasCarrierSlots": false,
+      "slots": [
+        {
+          "role": "title",
+          "shapeIndex": 1,
+          "name": "TextBox 10",
+          "fontPt": 54,
+          "maxChars": 15,
+          "x": 838200,
+          "y": 2769870,
+          "w": 6950964,
+          "h": 1047750
+        },
+        {
+          "role": "subtitle",
+          "shapeIndex": 2,
+          "name": "TextBox 11",
+          "fontPt": 23,
+          "maxChars": 40,
+          "x": 845820,
+          "y": 3681412,
+          "w": 7595235,
+          "h": 440055
+        }
+      ],
+      "clearShapeIndexes": [
+        3,
+        4
+      ],
+      "pictureSlots": [
+        {
+          "picIndex": 0,
+          "name": "Image 2",
+          "embed": "rId2",
+          "x": 0,
+          "y": 25400,
+          "w": 12192000,
+          "h": 6807200
+        },
+        {
+          "picIndex": 1,
+          "name": "Image 4",
+          "embed": "rId3",
+          "x": 10403681,
+          "y": 247650,
+          "w": 1423988,
+          "h": 1476375
+        },
+        {
+          "picIndex": 2,
+          "name": "Image 5",
+          "embed": "rId4",
+          "x": 7962900,
+          "y": 1866900,
+          "w": 3619500,
+          "h": 1543050
+        },
+        {
+          "picIndex": 3,
+          "name": "Image 6",
+          "embed": "rId5",
+          "x": 9753600,
+          "y": 3848100,
+          "w": 1428750,
+          "h": 1704975
+        },
+        {
+          "picIndex": 4,
+          "name": "Image 8",
+          "embed": "rId6",
+          "x": 857250,
+          "y": 914400,
+          "w": 2028825,
+          "h": 1428750
+        }
+      ]
+    },
+    {
+      "id": "ppt169_mid_autumn_papercut#15",
+      "templateId": "ppt169_mid_autumn_papercut",
+      "slideIndex": 15,
+      "componentType": "closing",
+      "galleryRole": "may we endure",
+      "tone": "dark",
+      "hasCarrierSlots": false,
+      "slots": [
+        {
+          "role": "title",
+          "shapeIndex": 3,
+          "name": "TextBox 9",
+          "fontPt": 26,
+          "maxChars": 18,
+          "x": 672846,
+          "y": 2125028,
+          "w": 1969008,
+          "h": 994029
+        },
+        {
+          "role": "cta",
+          "shapeIndex": 5,
+          "name": "TextBox 13",
+          "fontPt": 21,
+          "maxChars": 52,
+          "x": 675132,
+          "y": 4459605,
+          "w": 4555236,
+          "h": 772668
+        },
+        {
+          "role": "contact",
+          "shapeIndex": 4,
+          "name": "TextBox 11",
+          "fontPt": 18,
+          "maxChars": 66,
+          "x": 676656,
+          "y": 3444240,
+          "w": 4933188,
+          "h": 713994
+        },
+        {
+          "role": "contact",
+          "shapeIndex": 2,
+          "name": "TextBox 7",
+          "fontPt": 14,
+          "maxChars": 34,
+          "x": 678942,
+          "y": 1587818,
+          "w": 4011930,
+          "h": 264033
+        },
+        {
+          "role": "contact",
+          "shapeIndex": 6,
+          "name": "TextBox 15",
+          "fontPt": 12,
+          "maxChars": 37,
+          "x": 679704,
+          "y": 5547360,
+          "w": 3671164,
+          "h": 234696
+        }
+      ],
+      "clearShapeIndexes": [],
+      "pictureSlots": [
+        {
+          "picIndex": 0,
+          "name": "Image 2",
+          "embed": "rId2",
+          "x": 0,
+          "y": 26670,
+          "w": 12192000,
+          "h": 6804660
+        },
+        {
+          "picIndex": 1,
+          "name": "Image 5",
+          "embed": "rId3",
+          "x": 7905750,
+          "y": 1047750,
+          "w": 3238500,
+          "h": 3267075
+        },
+        {
+          "picIndex": 2,
+          "name": "Image 17",
+          "embed": "rId4",
+          "x": 8572500,
+          "y": 4572000,
+          "w": 1905000,
+          "h": 1352550
+        }
+      ]
+    },
+    {
+      "id": "ppt169_mid_autumn_papercut#2",
+      "templateId": "ppt169_mid_autumn_papercut",
+      "slideIndex": 2,
+      "componentType": "section",
+      "galleryRole": "chapter origin",
+      "tone": "dark",
+      "hasCarrierSlots": false,
+      "slots": [
+        {
+          "role": "title",
+          "shapeIndex": 1,
+          "name": "TextBox 8",
+          "fontPt": 39,
+          "maxChars": 24,
+          "x": 1314450,
+          "y": 4341495,
+          "w": 7887614,
+          "h": 762000
+        },
+        {
+          "role": "lead",
+          "shapeIndex": 2,
+          "name": "TextBox 9",
+          "fontPt": 21,
+          "maxChars": 27,
+          "x": 1322832,
+          "y": 5069205,
+          "w": 4827270,
+          "h": 410718
+        }
+      ],
+      "clearShapeIndexes": [],
+      "pictureSlots": [
+        {
+          "picIndex": 0,
+          "name": "Image 3",
+          "embed": "rId2",
+          "x": 8991600,
+          "y": 1333500,
+          "w": 1905000,
+          "h": 1914525
+        },
+        {
+          "picIndex": 1,
+          "name": "Image 5",
+          "embed": "rId3",
+          "x": 7206684,
+          "y": 2819400,
+          "w": 3988931,
+          "h": 1695450
+        },
+        {
+          "picIndex": 2,
+          "name": "Image 6",
+          "embed": "rId4",
+          "x": 1333500,
+          "y": 2002631,
+          "w": 2590800,
+          "h": 1900238
+        }
+      ]
+    },
+    {
+      "id": "ppt169_mid_autumn_papercut#5",
+      "templateId": "ppt169_mid_autumn_papercut",
+      "slideIndex": 5,
+      "componentType": "split_media",
+      "galleryRole": "linan all night",
+      "tone": "dark",
+      "hasCarrierSlots": false,
+      "slots": [
+        {
+          "role": "title",
+          "shapeIndex": 2,
+          "name": "TextBox 5",
+          "fontPt": 32,
+          "maxChars": 20,
+          "x": 669798,
+          "y": 917258,
+          "w": 5453482,
+          "h": 616077
+        },
+        {
+          "role": "body",
+          "shapeIndex": 3,
+          "name": "TextBox 7",
+          "fontPt": 26,
+          "maxChars": 132,
+          "x": 672846,
+          "y": 1820228,
+          "w": 7150608,
+          "h": 1984629
+        },
+        {
+          "role": "kicker",
+          "shapeIndex": 1,
+          "name": "TextBox 4",
+          "fontPt": 14,
+          "maxChars": 8,
+          "x": 678942,
+          "y": 730568,
+          "w": 949662,
+          "h": 264033
+        }
+      ],
+      "clearShapeIndexes": [
+        6,
+        5,
+        4
+      ],
+      "pictureSlots": [
+        {
+          "picIndex": 0,
+          "name": "Image 3",
+          "embed": "rId2",
+          "x": 9436894,
+          "y": 2381250,
+          "w": 2014538,
+          "h": 3619500
+        }
+      ]
+    },
+    {
+      "id": "ppt169_mid_autumn_papercut#6",
+      "templateId": "ppt169_mid_autumn_papercut",
+      "slideIndex": 6,
+      "componentType": "section",
+      "galleryRole": "chapter cake",
+      "tone": "dark",
+      "hasCarrierSlots": false,
+      "slots": [
+        {
+          "role": "title",
+          "shapeIndex": 1,
+          "name": "TextBox 7",
+          "fontPt": 39,
+          "maxChars": 27,
+          "x": 1314450,
+          "y": 4341495,
+          "w": 8997086,
+          "h": 762000
+        },
+        {
+          "role": "lead",
+          "shapeIndex": 2,
+          "name": "TextBox 8",
+          "fontPt": 21,
+          "maxChars": 37,
+          "x": 1322832,
+          "y": 5069205,
+          "w": 6523482,
+          "h": 410718
+        }
+      ],
+      "clearShapeIndexes": [],
+      "pictureSlots": [
+        {
+          "picIndex": 0,
+          "name": "Image 3",
+          "embed": "rId2",
+          "x": 9620250,
+          "y": 1047750,
+          "w": 1619250,
+          "h": 1628775
+        },
+        {
+          "picIndex": 1,
+          "name": "Image 4",
+          "embed": "rId3",
+          "x": 9356079,
+          "y": 4038600,
+          "w": 2852442,
+          "h": 2686050
+        },
+        {
+          "picIndex": 2,
+          "name": "Image 5",
+          "embed": "rId4",
+          "x": 1333500,
+          "y": 2000250,
+          "w": 2705100,
+          "h": 1905000
+        }
+      ]
+    },
+    {
+      "id": "ppt169_mid_autumn_papercut#9",
+      "templateId": "ppt169_mid_autumn_papercut",
+      "slideIndex": 9,
+      "componentType": "section",
+      "galleryRole": "chapter legends",
+      "tone": "dark",
+      "hasCarrierSlots": false,
+      "slots": [
+        {
+          "role": "title",
+          "shapeIndex": 1,
+          "name": "TextBox 6",
+          "fontPt": 39,
+          "maxChars": 29,
+          "x": 1314450,
+          "y": 4341495,
+          "w": 9551822,
+          "h": 762000
+        },
+        {
+          "role": "lead",
+          "shapeIndex": 2,
+          "name": "TextBox 7",
+          "fontPt": 21,
+          "maxChars": 26,
+          "x": 1322832,
+          "y": 5069205,
+          "w": 4544568,
+          "h": 410718
+        }
+      ],
+      "clearShapeIndexes": [],
+      "pictureSlots": [
+        {
+          "picIndex": 0,
+          "name": "Image 3",
+          "embed": "rId2",
+          "x": 4953000,
+          "y": 1143000,
+          "w": 2286000,
+          "h": 2305050
+        },
+        {
+          "picIndex": 1,
+          "name": "Image 5",
+          "embed": "rId3",
+          "x": 3886200,
+          "y": 2724150,
+          "w": 4191000,
+          "h": 1781175
+        }
+      ]
+    },
+    {
+      "id": "ppt169_muelltrennung_de_quick#0",
+      "templateId": "ppt169_muelltrennung_de_quick",
+      "slideIndex": 0,
+      "componentType": "cover",
+      "galleryRole": "titel",
+      "tone": "light",
+      "hasCarrierSlots": false,
+      "slots": [
+        {
+          "role": "title",
+          "shapeIndex": 2,
+          "name": "TextBox 4",
+          "fontPt": 54,
+          "maxChars": 22,
+          "x": 590550,
+          "y": 864870,
+          "w": 5042726,
+          "h": 1847850
+        },
+        {
+          "role": "subtitle",
+          "shapeIndex": 4,
+          "name": "TextBox 7",
+          "fontPt": 48,
+          "maxChars": 8,
+          "x": 7791450,
+          "y": 1082040,
+          "w": 2367991,
+          "h": 933450
+        },
+        {
+          "role": "kicker",
+          "shapeIndex": 1,
+          "name": "TextBox 3",
+          "fontPt": 14,
+          "maxChars": 39,
+          "x": 755142,
+          "y": 635318,
+          "w": 4532734,
+          "h": 264033
+        }
+      ],
+      "clearShapeIndexes": [
+        5
+      ],
+      "pictureSlots": [
+        {
+          "picIndex": 0,
+          "name": "Image 10",
+          "embed": "rId2",
+          "x": 0,
+          "y": 2571750,
+          "w": 12192000,
+          "h": 4286250
+        }
+      ]
+    },
+    {
+      "id": "ppt169_nev_export_bilingual_zh_en#0",
+      "templateId": "ppt169_nev_export_bilingual_zh_en",
+      "slideIndex": 0,
+      "componentType": "cover",
+      "galleryRole": "cover",
+      "tone": "light",
+      "hasCarrierSlots": false,
+      "slots": [
+        {
+          "role": "title",
+          "shapeIndex": 3,
+          "name": "TextBox 6",
+          "fontPt": 48,
+          "maxChars": 20,
+          "x": 666750,
+          "y": 1596390,
+          "w": 4305300,
+          "h": 1657350
+        },
+        {
+          "role": "subtitle",
+          "shapeIndex": 6,
+          "name": "TextBox 10",
+          "fontPt": 20,
+          "maxChars": 18,
+          "x": 885444,
+          "y": 3923348,
+          "w": 3051791,
+          "h": 381381
+        }
+      ],
+      "clearShapeIndexes": [
+        4,
+        9,
+        7,
+        10,
+        8,
+        1,
+        12,
+        13
+      ],
+      "pictureSlots": [
+        {
+          "picIndex": 0,
+          "name": "Image 17",
+          "embed": "rId2",
+          "x": 6096000,
+          "y": 1428750,
+          "w": 6096000,
+          "h": 4286250
+        }
+      ]
+    },
+    {
+      "id": "ppt169_night_shelf_creative_pitch#0",
+      "templateId": "ppt169_night_shelf_creative_pitch",
+      "slideIndex": 0,
+      "componentType": "cover",
+      "galleryRole": "cover",
+      "tone": "dark",
+      "hasCarrierSlots": false,
+      "slots": [
+        {
+          "role": "title",
+          "shapeIndex": 3,
+          "name": "TextBox 8",
+          "fontPt": 63,
+          "maxChars": 12,
+          "x": 4438650,
+          "y": 2367915,
+          "w": 6527786,
+          "h": 1219200
+        },
+        {
+          "role": "subtitle",
+          "shapeIndex": 4,
+          "name": "TextBox 9",
+          "fontPt": 29,
+          "maxChars": 23,
+          "x": 4443222,
+          "y": 3464242,
+          "w": 5667854,
+          "h": 557403
+        }
+      ],
+      "clearShapeIndexes": [
+        5,
+        6
+      ],
+      "pictureSlots": [
+        {
+          "picIndex": 0,
+          "name": "Image 2",
+          "embed": "rId2",
+          "x": 0,
+          "y": 0,
+          "w": 3771900,
+          "h": 6858000
+        }
+      ]
+    },
+    {
+      "id": "ppt169_night_shelf_creative_pitch#10",
+      "templateId": "ppt169_night_shelf_creative_pitch",
+      "slideIndex": 10,
+      "componentType": "split_media",
+      "galleryRole": "environment",
+      "tone": "dark",
+      "hasCarrierSlots": false,
+      "slots": [
+        {
+          "role": "title",
+          "shapeIndex": 4,
+          "name": "TextBox 10",
+          "fontPt": 29,
+          "maxChars": 46,
+          "x": 938022,
+          "y": 4835842,
+          "w": 5638276,
+          "h": 995553
+        },
+        {
+          "role": "body",
+          "shapeIndex": 5,
+          "name": "TextBox 12",
+          "fontPt": 14,
+          "maxChars": 53,
+          "x": 945642,
+          "y": 6045518,
+          "w": 6226628,
+          "h": 264033
+        }
+      ],
+      "clearShapeIndexes": [
+        1
+      ],
+      "pictureSlots": [
+        {
+          "picIndex": 0,
+          "name": "Image 2",
+          "embed": "rId2",
+          "x": 0,
+          "y": 0,
+          "w": 12192000,
+          "h": 6858000
+        },
+        {
+          "picIndex": 1,
+          "name": "Image 4",
+          "embed": "rId3",
+          "x": 8877300,
+          "y": 1447800,
+          "w": 1352550,
+          "h": 2095500
+        }
+      ]
+    },
+    {
+      "id": "ppt169_night_shelf_creative_pitch#4",
+      "templateId": "ppt169_night_shelf_creative_pitch",
+      "slideIndex": 4,
+      "componentType": "split_media",
+      "galleryRole": "strategic_thought",
+      "tone": "dark",
+      "hasCarrierSlots": false,
+      "slots": [
+        {
+          "role": "title",
+          "shapeIndex": 1,
+          "name": "TextBox 4",
+          "fontPt": 36,
+          "maxChars": 84,
+          "x": 934212,
+          "y": 2468880,
+          "w": 8584341,
+          "h": 1885188
+        },
+        {
+          "role": "body",
+          "shapeIndex": 2,
+          "name": "TextBox 6",
+          "fontPt": 18,
+          "maxChars": 118,
+          "x": 943356,
+          "y": 4568190,
+          "w": 8913708,
+          "h": 656844
+        }
+      ],
+      "clearShapeIndexes": [],
+      "pictureSlots": [
+        {
+          "picIndex": 0,
+          "name": "Image 2",
+          "embed": "rId2",
+          "x": 0,
+          "y": 0,
+          "w": 12192000,
+          "h": 6858000
+        }
+      ]
+    },
+    {
+      "id": "ppt169_night_shelf_creative_pitch#6",
+      "templateId": "ppt169_night_shelf_creative_pitch",
+      "slideIndex": 6,
+      "componentType": "statement",
+      "galleryRole": "hero_execution",
+      "tone": "dark",
+      "hasCarrierSlots": false,
+      "slots": [
+        {
+          "role": "statement",
+          "shapeIndex": 3,
+          "name": "TextBox 6",
+          "fontPt": 29,
+          "maxChars": 24,
+          "x": 7796022,
+          "y": 4169092,
+          "w": 2908666,
+          "h": 995553
+        },
+        {
+          "role": "support",
+          "shapeIndex": 4,
+          "name": "TextBox 7",
+          "fontPt": 18,
+          "maxChars": 13,
+          "x": 7801356,
+          "y": 5234940,
+          "w": 1998796,
+          "h": 352044
+        }
+      ],
+      "clearShapeIndexes": [],
+      "pictureSlots": [
+        {
+          "picIndex": 0,
+          "name": "Image 2",
+          "embed": "rId2",
+          "x": 0,
+          "y": 0,
+          "w": 12192000,
+          "h": 6858000
+        }
+      ]
+    },
+    {
+      "id": "ppt169_pixel_breakfast_atlas#0",
+      "templateId": "ppt169_pixel_breakfast_atlas",
+      "slideIndex": 0,
+      "componentType": "cover",
+      "galleryRole": "cover",
+      "tone": "dark",
+      "hasCarrierSlots": false,
+      "slots": [
+        {
+          "role": "title",
+          "shapeIndex": 3,
+          "name": "TextBox 11",
+          "fontPt": 48,
+          "maxChars": 9,
+          "x": 1504950,
+          "y": 4091940,
+          "w": 3915156,
+          "h": 933450
+        },
+        {
+          "role": "subtitle",
+          "shapeIndex": 4,
+          "name": "TextBox 12",
+          "fontPt": 24,
+          "maxChars": 20,
+          "x": 1511808,
+          "y": 4827270,
+          "w": 4159910,
+          "h": 469392
+        }
+      ],
+      "clearShapeIndexes": [
+        5
+      ],
+      "pictureSlots": [
+        {
+          "picIndex": 0,
+          "name": "Image 2",
+          "embed": "rId2",
+          "x": 1909430,
+          "y": 1676400,
+          "w": 7230140,
+          "h": 3048000
+        },
+        {
+          "picIndex": 1,
+          "name": "Image 7",
+          "embed": "rId3",
+          "x": 8534400,
+          "y": 457200,
+          "w": 2895600,
+          "h": 1304925
+        },
+        {
+          "picIndex": 2,
+          "name": "Image 9",
+          "embed": "rId4",
+          "x": 1528762,
+          "y": 1905000,
+          "w": 8067675,
+          "h": 1752600
+        },
+        {
+          "picIndex": 3,
+          "name": "Image 14",
+          "embed": "rId5",
+          "x": 7277100,
+          "y": 4819650,
+          "w": 819150,
+          "h": 1428750
+        },
+        {
+          "picIndex": 4,
+          "name": "Image 16",
+          "embed": "rId6",
+          "x": 8686800,
+          "y": 3905250,
+          "w": 2247900,
+          "h": 2286000
+        }
+      ]
+    },
+    {
+      "id": "ppt169_pixel_breakfast_atlas#15",
+      "templateId": "ppt169_pixel_breakfast_atlas",
+      "slideIndex": 15,
+      "componentType": "closing",
+      "galleryRole": "atlas complete",
+      "tone": "dark",
+      "hasCarrierSlots": false,
+      "slots": [
+        {
+          "role": "title",
+          "shapeIndex": 6,
+          "name": "TextBox 11",
+          "fontPt": 48,
+          "maxChars": 12,
+          "x": 742950,
+          "y": 3234690,
+          "w": 5099274,
+          "h": 933450
+        },
+        {
+          "role": "cta",
+          "shapeIndex": 7,
+          "name": "TextBox 12",
+          "fontPt": 24,
+          "maxChars": 40,
+          "x": 749808,
+          "y": 3970020,
+          "w": 4108704,
+          "h": 869442
+        },
+        {
+          "role": "contact",
+          "shapeIndex": 11,
+          "name": "TextBox 23",
+          "fontPt": 15,
+          "maxChars": 12,
+          "x": 1116330,
+          "y": 5343525,
+          "w": 1560004,
+          "h": 293370
+        },
+        {
+          "role": "contact",
+          "shapeIndex": 9,
+          "name": "TextBox 15",
+          "fontPt": 14,
+          "maxChars": 25,
+          "x": 7917942,
+          "y": 3454718,
+          "w": 2978772,
+          "h": 264033
+        },
+        {
+          "role": "contact",
+          "shapeIndex": 10,
+          "name": "TextBox 16",
+          "fontPt": 14,
+          "maxChars": 23,
+          "x": 7917942,
+          "y": 3797618,
+          "w": 2685250,
+          "h": 264033
+        },
+        {
+          "role": "contact",
+          "shapeIndex": 8,
+          "name": "TextBox 14",
+          "fontPt": 14,
+          "maxChars": 22,
+          "x": 7917942,
+          "y": 3111818,
+          "w": 2558034,
+          "h": 264033
+        }
+      ],
+      "clearShapeIndexes": [],
+      "pictureSlots": [
+        {
+          "picIndex": 0,
+          "name": "Image 9",
+          "embed": "rId2",
+          "x": 2857500,
+          "y": 1164431,
+          "w": 6477000,
+          "h": 1595438
+        },
+        {
+          "picIndex": 1,
+          "name": "Image 18",
+          "embed": "rId3",
+          "x": 7905750,
+          "y": 5107781,
+          "w": 3238500,
+          "h": 1109662
+        },
+        {
+          "picIndex": 2,
+          "name": "Image 19",
+          "embed": "rId4",
+          "x": 8572500,
+          "y": 4152900,
+          "w": 723900,
+          "h": 952500
+        },
+        {
+          "picIndex": 3,
+          "name": "Image 20",
+          "embed": "rId5",
+          "x": 9582150,
+          "y": 4248150,
+          "w": 504825,
+          "h": 857250
+        },
+        {
+          "picIndex": 4,
+          "name": "Image 22",
+          "embed": "rId6",
+          "x": 762000,
+          "y": 5314950,
+          "w": 247650,
+          "h": 228600
+        }
+      ]
+    },
+    {
+      "id": "ppt169_pritzker_2026#0",
+      "templateId": "ppt169_pritzker_2026",
+      "slideIndex": 0,
+      "componentType": "cover",
+      "galleryRole": "cover",
+      "tone": "light",
+      "hasCarrierSlots": false,
+      "slots": [
+        {
+          "role": "title",
+          "shapeIndex": 3,
+          "name": "TextBox 8",
+          "fontPt": 54,
+          "maxChars": 18,
+          "x": 552450,
+          "y": 2655570,
+          "w": 8199120,
+          "h": 1047750
+        },
+        {
+          "role": "subtitle",
+          "shapeIndex": 4,
+          "name": "TextBox 9",
+          "fontPt": 33,
+          "maxChars": 15,
+          "x": 554736,
+          "y": 3644265,
+          "w": 4187647,
+          "h": 645414
+        },
+        {
+          "role": "kicker",
+          "shapeIndex": 2,
+          "name": "TextBox 6",
+          "fontPt": 14,
+          "maxChars": 27,
+          "x": 1707642,
+          "y": 863918,
+          "w": 3192628,
+          "h": 264033
+        }
+      ],
+      "clearShapeIndexes": [
+        7,
+        6,
+        8,
+        11,
+        10
+      ],
+      "pictureSlots": [
+        {
+          "picIndex": 0,
+          "name": "Image 2",
+          "embed": "rId2",
+          "x": 0,
+          "y": 0,
+          "w": 12192000,
+          "h": 6858000
+        }
+      ]
+    },
+    {
+      "id": "ppt169_qianli_jiangshan_scroll#0",
+      "templateId": "ppt169_qianli_jiangshan_scroll",
+      "slideIndex": 0,
+      "componentType": "cover",
+      "galleryRole": "cover",
+      "tone": "light",
+      "hasCarrierSlots": false,
+      "slots": [
+        {
+          "role": "title",
+          "shapeIndex": 1,
+          "name": "TextBox 7",
+          "fontPt": 36,
+          "maxChars": 12,
+          "x": 591312,
+          "y": 2754630,
+          "w": 3621024,
+          "h": 704088
+        },
+        {
+          "role": "subtitle",
+          "shapeIndex": 2,
+          "name": "TextBox 8",
+          "fontPt": 27,
+          "maxChars": 10,
+          "x": 595884,
+          "y": 3470910,
+          "w": 2331720,
+          "h": 528066
+        }
+      ],
+      "clearShapeIndexes": [
+        3,
+        4
+      ],
+      "pictureSlots": [
+        {
+          "picIndex": 0,
+          "name": "Image 2",
+          "embed": "rId2",
+          "x": 4905375,
+          "y": 0,
+          "w": 7286625,
+          "h": 6858000
+        },
+        {
+          "picIndex": 1,
+          "name": "Image 5",
+          "embed": "rId3",
+          "x": 571500,
+          "y": 1608683,
+          "w": 3810000,
+          "h": 849809
+        }
+      ]
+    },
+    {
+      "id": "ppt169_qianli_jiangshan_scroll#11",
+      "templateId": "ppt169_qianli_jiangshan_scroll",
+      "slideIndex": 11,
+      "componentType": "split_media",
+      "galleryRole": "today",
+      "tone": "light",
+      "hasCarrierSlots": false,
+      "slots": [
+        {
+          "role": "title",
+          "shapeIndex": 2,
+          "name": "TextBox 9",
+          "fontPt": 36,
+          "maxChars": 30,
+          "x": 4934712,
+          "y": 3230880,
+          "w": 4517136,
+          "h": 1370838
+        },
+        {
+          "role": "body",
+          "shapeIndex": 1,
+          "name": "TextBox 8",
+          "fontPt": 36,
+          "maxChars": 33,
+          "x": 4933950,
+          "y": 1885950,
+          "w": 3481730,
+          "h": 1733550
+        }
+      ],
+      "clearShapeIndexes": [
+        0,
+        3,
+        4,
+        5
+      ],
+      "pictureSlots": [
+        {
+          "picIndex": 0,
+          "name": "Image 4",
+          "embed": "rId2",
+          "x": 952500,
+          "y": 1815246,
+          "w": 1504950,
+          "h": 4180008
+        },
+        {
+          "picIndex": 1,
+          "name": "Image 6",
+          "embed": "rId3",
+          "x": 2857500,
+          "y": 4572000,
+          "w": 1619250,
+          "h": 971550
+        }
+      ]
+    },
+    {
+      "id": "ppt169_qianli_jiangshan_scroll#12",
+      "templateId": "ppt169_qianli_jiangshan_scroll",
+      "slideIndex": 12,
+      "componentType": "closing",
+      "galleryRole": "closing",
+      "tone": "light",
+      "hasCarrierSlots": false,
+      "slots": [
+        {
+          "role": "title",
+          "shapeIndex": 1,
+          "name": "TextBox 4",
+          "fontPt": 36,
+          "maxChars": 24,
+          "x": 667512,
+          "y": 3611880,
+          "w": 7205472,
+          "h": 704088
+        },
+        {
+          "role": "cta",
+          "shapeIndex": 2,
+          "name": "TextBox 5",
+          "fontPt": 36,
+          "maxChars": 13,
+          "x": 667512,
+          "y": 4335780,
+          "w": 4133088,
+          "h": 704088
+        },
+        {
+          "role": "contact",
+          "shapeIndex": 3,
+          "name": "TextBox 7",
+          "fontPt": 15,
+          "maxChars": 30,
+          "x": 678180,
+          "y": 5457825,
+          "w": 3750945,
+          "h": 293370
+        }
+      ],
+      "clearShapeIndexes": [
+        4
+      ],
+      "pictureSlots": [
+        {
+          "picIndex": 0,
+          "name": "Image 2",
+          "embed": "rId2",
+          "x": 0,
+          "y": 0,
+          "w": 12192000,
+          "h": 6858000
+        }
+      ]
+    },
+    {
+      "id": "ppt169_qianli_jiangshan_scroll#13",
+      "templateId": "ppt169_qianli_jiangshan_scroll",
+      "slideIndex": 13,
+      "componentType": "closing",
+      "galleryRole": "sources",
+      "tone": "light",
+      "hasCarrierSlots": false,
+      "slots": [
+        {
+          "role": "title",
+          "shapeIndex": 0,
+          "name": "TextBox 2",
+          "fontPt": 36,
+          "maxChars": 8,
+          "x": 667512,
+          "y": 754380,
+          "w": 1060704,
+          "h": 704088
+        },
+        {
+          "role": "cta",
+          "shapeIndex": 3,
+          "name": "TextBox 7",
+          "fontPt": 21,
+          "maxChars": 8,
+          "x": 6847332,
+          "y": 1678305,
+          "w": 1434846,
+          "h": 410718
+        },
+        {
+          "role": "contact",
+          "shapeIndex": 1,
+          "name": "TextBox 4",
+          "fontPt": 21,
+          "maxChars": 8,
+          "x": 675132,
+          "y": 1678305,
+          "w": 1152144,
+          "h": 410718
+        },
+        {
+          "role": "contact",
+          "shapeIndex": 2,
+          "name": "TextBox 5",
+          "fontPt": 15,
+          "maxChars": 280,
+          "x": 678180,
+          "y": 2162175,
+          "w": 4853940,
+          "h": 2560320
+        },
+        {
+          "role": "contact",
+          "shapeIndex": 4,
+          "name": "TextBox 8",
+          "fontPt": 15,
+          "maxChars": 160,
+          "x": 6850380,
+          "y": 2162175,
+          "w": 4072890,
+          "h": 1264920
+        },
+        {
+          "role": "contact",
+          "shapeIndex": 5,
+          "name": "TextBox 10",
+          "fontPt": 12,
+          "maxChars": 68,
+          "x": 6851904,
+          "y": 4156710,
+          "w": 3395472,
+          "h": 463296
+        }
+      ],
+      "clearShapeIndexes": [],
+      "pictureSlots": [
+        {
+          "picIndex": 0,
+          "name": "Image 12",
+          "embed": "rId5",
+          "x": 9922120,
+          "y": 4953000,
+          "w": 1491760,
+          "h": 1571625
+        }
+      ]
+    },
+    {
+      "id": "ppt169_qianli_jiangshan_scroll#6",
+      "templateId": "ppt169_qianli_jiangshan_scroll",
+      "slideIndex": 6,
+      "componentType": "split_media",
+      "galleryRole": "bridge",
+      "tone": "dark",
+      "hasCarrierSlots": false,
+      "slots": [
+        {
+          "role": "title",
+          "shapeIndex": 2,
+          "name": "TextBox 4",
+          "fontPt": 36,
+          "maxChars": 12,
+          "x": 667512,
+          "y": 735330,
+          "w": 3621024,
+          "h": 704088
+        },
+        {
+          "role": "kicker",
+          "shapeIndex": 1,
+          "name": "TextBox 3",
+          "fontPt": 15,
+          "maxChars": 13,
+          "x": 678180,
+          "y": 447675,
+          "w": 1660970,
+          "h": 293370
+        }
+      ],
+      "clearShapeIndexes": [
+        4,
+        6
+      ],
+      "pictureSlots": [
+        {
+          "picIndex": 0,
+          "name": "Image 6",
+          "embed": "rId2",
+          "x": 0,
+          "y": 1428750,
+          "w": 12192000,
+          "h": 5429250
+        }
+      ]
+    },
+    {
+      "id": "ppt169_qianli_jiangshan_scroll#8",
+      "templateId": "ppt169_qianli_jiangshan_scroll",
+      "slideIndex": 8,
+      "componentType": "split_media",
+      "galleryRole": "noname",
+      "tone": "light",
+      "hasCarrierSlots": false,
+      "slots": [
+        {
+          "role": "title",
+          "shapeIndex": 0,
+          "name": "TextBox 2",
+          "fontPt": 36,
+          "maxChars": 17,
+          "x": 1010412,
+          "y": 2468880,
+          "w": 5157216,
+          "h": 704088
+        },
+        {
+          "role": "body",
+          "shapeIndex": 1,
+          "name": "TextBox 4",
+          "fontPt": 15,
+          "maxChars": 76,
+          "x": 1021080,
+          "y": 3343275,
+          "w": 4796790,
+          "h": 617220
+        }
+      ],
+      "clearShapeIndexes": [
+        2
+      ],
+      "pictureSlots": [
+        {
+          "picIndex": 0,
+          "name": "Image 6",
+          "embed": "rId2",
+          "x": 5619750,
+          "y": 4572000,
+          "w": 838200,
+          "h": 1543050
+        },
+        {
+          "picIndex": 1,
+          "name": "Image 8",
+          "embed": "rId3",
+          "x": 8858250,
+          "y": 2193764,
+          "w": 2524125,
+          "h": 4089722
+        }
+      ]
+    },
+    {
+      "id": "ppt169_raft_consensus_deepdive#0",
+      "templateId": "ppt169_raft_consensus_deepdive",
+      "slideIndex": 0,
+      "componentType": "cover",
+      "galleryRole": "cover",
+      "tone": "dark",
+      "hasCarrierSlots": false,
+      "slots": [
+        {
+          "role": "title",
+          "shapeIndex": 2,
+          "name": "TextBox 5",
+          "fontPt": 48,
+          "maxChars": 26,
+          "x": 666750,
+          "y": 2339340,
+          "w": 5490606,
+          "h": 1676400
+        },
+        {
+          "role": "subtitle",
+          "shapeIndex": 4,
+          "name": "TextBox 8",
+          "fontPt": 24,
+          "maxChars": 23,
+          "x": 673608,
+          "y": 4427220,
+          "w": 4754457,
+          "h": 469392
+        }
+      ],
+      "clearShapeIndexes": [
+        5,
+        8,
+        1,
+        10
+      ],
+      "pictureSlots": [
+        {
+          "picIndex": 0,
+          "name": "Image 2",
+          "embed": "rId2",
+          "x": 0,
+          "y": 0,
+          "w": 12192000,
+          "h": 6858000
+        }
+      ]
+    },
+    {
+      "id": "ppt169_russia_demography_ru#0",
+      "templateId": "ppt169_russia_demography_ru",
+      "slideIndex": 0,
+      "componentType": "cover",
+      "galleryRole": "cover",
+      "tone": "light",
+      "hasCarrierSlots": false,
+      "slots": [
+        {
+          "role": "title",
+          "shapeIndex": 2,
+          "name": "TextBox 5",
+          "fontPt": 54,
+          "maxChars": 14,
+          "x": 819150,
+          "y": 2141220,
+          "w": 6290011,
+          "h": 1047750
+        },
+        {
+          "role": "subtitle",
+          "shapeIndex": 5,
+          "name": "TextBox 9",
+          "fontPt": 48,
+          "maxChars": 8,
+          "x": 819150,
+          "y": 4244340,
+          "w": 2975504,
+          "h": 933450
+        }
+      ],
+      "clearShapeIndexes": [
+        4,
+        1,
+        6,
+        7,
+        8,
+        9
+      ],
+      "pictureSlots": [
+        {
+          "picIndex": 0,
+          "name": "cover-field",
+          "embed": "rId2",
+          "x": 0,
+          "y": 0,
+          "w": 12192000,
+          "h": 6858000
+        }
+      ]
+    },
+    {
+      "id": "ppt169_solar_cheapest_power#0",
+      "templateId": "ppt169_solar_cheapest_power",
+      "slideIndex": 0,
+      "componentType": "cover",
+      "galleryRole": "cover",
+      "tone": "light",
+      "hasCarrierSlots": false,
+      "slots": [
+        {
+          "role": "title",
+          "shapeIndex": 3,
+          "name": "TextBox 7",
+          "fontPt": 120,
+          "maxChars": 8,
+          "x": 666750,
+          "y": 2514600,
+          "w": 4353263,
+          "h": 2305050
+        },
+        {
+          "role": "subtitle",
+          "shapeIndex": 6,
+          "name": "TextBox 11",
+          "fontPt": 120,
+          "maxChars": 8,
+          "x": 6457950,
+          "y": 2514600,
+          "w": 4353263,
+          "h": 2305050
+        }
+      ],
+      "clearShapeIndexes": [
+        2,
+        8,
+        4,
+        7,
+        10
+      ],
+      "pictureSlots": []
+    },
+    {
+      "id": "ppt169_solar_cheapest_power#10",
+      "templateId": "ppt169_solar_cheapest_power",
+      "slideIndex": 10,
+      "componentType": "section",
+      "galleryRole": "chapter grid",
+      "tone": "dark",
+      "hasCarrierSlots": false,
+      "slots": [
+        {
+          "role": "title",
+          "shapeIndex": 10,
+          "name": "TextBox 16",
+          "fontPt": 33,
+          "maxChars": 30,
+          "x": 3412236,
+          "y": 3453765,
+          "w": 4224528,
+          "h": 1159764
+        },
+        {
+          "role": "lead",
+          "shapeIndex": 11,
+          "name": "TextBox 18",
+          "fontPt": 23,
+          "maxChars": 24,
+          "x": 3417570,
+          "y": 4900612,
+          "w": 4566285,
+          "h": 440055
+        }
+      ],
+      "clearShapeIndexes": [
+        8,
+        13,
+        14
+      ],
+      "pictureSlots": []
+    },
+    {
+      "id": "ppt169_solar_cheapest_power#4",
+      "templateId": "ppt169_solar_cheapest_power",
+      "slideIndex": 4,
+      "componentType": "section",
+      "galleryRole": "chapter learning",
+      "tone": "dark",
+      "hasCarrierSlots": false,
+      "slots": [
+        {
+          "role": "title",
+          "shapeIndex": 10,
+          "name": "TextBox 16",
+          "fontPt": 33,
+          "maxChars": 30,
+          "x": 3412236,
+          "y": 3453765,
+          "w": 4224528,
+          "h": 1159764
+        },
+        {
+          "role": "lead",
+          "shapeIndex": 11,
+          "name": "TextBox 18",
+          "fontPt": 23,
+          "maxChars": 26,
+          "x": 3417570,
+          "y": 4900612,
+          "w": 5033501,
+          "h": 440055
+        }
+      ],
+      "clearShapeIndexes": [
+        8,
+        13,
+        14
+      ],
+      "pictureSlots": []
+    },
+    {
+      "id": "ppt169_solar_cheapest_power#7",
+      "templateId": "ppt169_solar_cheapest_power",
+      "slideIndex": 7,
+      "componentType": "section",
+      "galleryRole": "chapter cost shift",
+      "tone": "dark",
+      "hasCarrierSlots": false,
+      "slots": [
+        {
+          "role": "title",
+          "shapeIndex": 8,
+          "name": "TextBox 14",
+          "fontPt": 33,
+          "maxChars": 26,
+          "x": 3412236,
+          "y": 3453765,
+          "w": 3805428,
+          "h": 1159764
+        },
+        {
+          "role": "lead",
+          "shapeIndex": 9,
+          "name": "TextBox 16",
+          "fontPt": 23,
+          "maxChars": 25,
+          "x": 3417570,
+          "y": 4900612,
+          "w": 4869180,
+          "h": 440055
+        }
+      ],
+      "clearShapeIndexes": [
+        6,
+        11,
+        12
+      ],
+      "pictureSlots": []
+    },
+    {
+      "id": "ppt169_sqlite_everywhere#0",
+      "templateId": "ppt169_sqlite_everywhere",
+      "slideIndex": 0,
+      "componentType": "cover",
+      "galleryRole": "cover",
+      "tone": "dark",
+      "hasCarrierSlots": false,
+      "slots": [
+        {
+          "role": "title",
+          "shapeIndex": 7,
+          "name": "TextBox 12",
+          "fontPt": 57,
+          "maxChars": 20,
+          "x": 666750,
+          "y": 2197100,
+          "w": 5016722,
+          "h": 1943100
+        },
+        {
+          "role": "subtitle",
+          "shapeIndex": 8,
+          "name": "TextBox 14",
+          "fontPt": 21,
+          "maxChars": 46,
+          "x": 675132,
+          "y": 4064000,
+          "w": 4061841,
+          "h": 772668
+        },
+        {
+          "role": "kicker",
+          "shapeIndex": 1,
+          "name": "TextBox 4",
+          "fontPt": 10,
+          "maxChars": 8,
+          "x": 10671170,
+          "y": 647700,
+          "w": 469910,
+          "h": 191643
+        }
+      ],
+      "clearShapeIndexes": [
+        6,
+        10,
+        4,
+        2,
+        3
+      ],
+      "pictureSlots": [
+        {
+          "picIndex": 0,
+          "name": "cover-drawing",
+          "embed": "rId2",
+          "x": 0,
+          "y": 0,
+          "w": 12192000,
+          "h": 6858000
+        }
+      ]
+    },
+    {
+      "id": "ppt169_sqlite_everywhere#11",
+      "templateId": "ppt169_sqlite_everywhere",
+      "slideIndex": 11,
+      "componentType": "closing",
+      "galleryRole": "closing",
+      "tone": "dark",
+      "hasCarrierSlots": false,
+      "slots": [
+        {
+          "role": "title",
+          "shapeIndex": 3,
+          "name": "TextBox 7",
+          "fontPt": 57,
+          "maxChars": 26,
+          "x": 666750,
+          "y": 1835150,
+          "w": 6232874,
+          "h": 1943100
+        },
+        {
+          "role": "cta",
+          "shapeIndex": 18,
+          "name": "TextBox 30",
+          "fontPt": 21,
+          "maxChars": 32,
+          "x": 675132,
+          "y": 5422900,
+          "w": 5631320,
+          "h": 410718
+        },
+        {
+          "role": "contact",
+          "shapeIndex": 4,
+          "name": "TextBox 9",
+          "fontPt": 20,
+          "maxChars": 45,
+          "x": 675894,
+          "y": 3683000,
+          "w": 7537463,
+          "h": 381381
+        },
+        {
+          "role": "contact",
+          "shapeIndex": 8,
+          "name": "TextBox 15",
+          "fontPt": 12,
+          "maxChars": 38,
+          "x": 1175004,
+          "y": 4406900,
+          "w": 1918472,
+          "h": 444246
+        },
+        {
+          "role": "contact",
+          "shapeIndex": 12,
+          "name": "TextBox 21",
+          "fontPt": 12,
+          "maxChars": 36,
+          "x": 4565904,
+          "y": 4406900,
+          "w": 1806214,
+          "h": 444246
+        },
+        {
+          "role": "contact",
+          "shapeIndex": 17,
+          "name": "TextBox 28",
+          "fontPt": 12,
+          "maxChars": 34,
+          "x": 7956804,
+          "y": 4406900,
+          "w": 1698056,
+          "h": 444246
+        },
+        {
+          "role": "contact",
+          "shapeIndex": 19,
+          "name": "TextBox 31",
+          "fontPt": 10,
+          "maxChars": 85,
+          "x": 680847,
+          "y": 5892800,
+          "w": 7069445,
+          "h": 191643
+        }
+      ],
+      "clearShapeIndexes": [
+        2
+      ],
+      "pictureSlots": [
+        {
+          "picIndex": 0,
+          "name": "closing-field",
+          "embed": "rId2",
+          "x": 0,
+          "y": 0,
+          "w": 12192000,
+          "h": 6858000
+        }
+      ]
+    },
+    {
+      "id": "ppt169_sub2_marathon_quick#0",
+      "templateId": "ppt169_sub2_marathon_quick",
+      "slideIndex": 0,
+      "componentType": "cover",
+      "galleryRole": "cover",
+      "tone": "light",
+      "hasCarrierSlots": false,
+      "slots": [
+        {
+          "role": "title",
+          "shapeIndex": 3,
+          "name": "TextBox 7",
+          "fontPt": 84,
+          "maxChars": 8,
+          "x": 514350,
+          "y": 1684020,
+          "w": 4652927,
+          "h": 1619250
+        },
+        {
+          "role": "subtitle",
+          "shapeIndex": 5,
+          "name": "TextBox 11",
+          "fontPt": 39,
+          "maxChars": 18,
+          "x": 552450,
+          "y": 3331845,
+          "w": 5813298,
+          "h": 762000
+        }
+      ],
+      "clearShapeIndexes": [
+        6,
+        2,
+        7,
+        8
+      ],
+      "pictureSlots": [
+        {
+          "picIndex": 0,
+          "name": "cover-photo",
+          "embed": "rId2",
+          "x": 0,
+          "y": 0,
+          "w": 12192000,
+          "h": 6858000
+        }
+      ]
+    },
+    {
+      "id": "ppt169_sugar_rush_memphis#0",
+      "templateId": "ppt169_sugar_rush_memphis",
+      "slideIndex": 0,
+      "componentType": "cover",
+      "galleryRole": "cover",
+      "tone": "light",
+      "hasCarrierSlots": false,
+      "slots": [
+        {
+          "role": "title",
+          "shapeIndex": 7,
+          "name": "TextBox 11",
+          "fontPt": 32,
+          "maxChars": 14,
+          "x": 898398,
+          "y": 5374958,
+          "w": 3929253,
+          "h": 616077
+        },
+        {
+          "role": "subtitle",
+          "shapeIndex": 6,
+          "name": "TextBox 10",
+          "fontPt": 21,
+          "maxChars": 22,
+          "x": 903732,
+          "y": 5059680,
+          "w": 3972197,
+          "h": 410718
+        }
+      ],
+      "clearShapeIndexes": [
+        12,
+        10,
+        9
+      ],
+      "pictureSlots": [
+        {
+          "picIndex": 0,
+          "name": "Image 2",
+          "embed": "rId2",
+          "x": 0,
+          "y": 0,
+          "w": 12192000,
+          "h": 6858000
+        }
+      ]
+    },
+    {
+      "id": "ppt169_sugar_rush_memphis#1",
+      "templateId": "ppt169_sugar_rush_memphis",
+      "slideIndex": 1,
+      "componentType": "split_media",
+      "galleryRole": "what",
+      "tone": "light",
+      "hasCarrierSlots": false,
+      "slots": [
+        {
+          "role": "title",
+          "shapeIndex": 3,
+          "name": "TextBox 7",
+          "fontPt": 135,
+          "maxChars": 8,
+          "x": 3145650,
+          "y": 1304925,
+          "w": 5900699,
+          "h": 2590800
+        },
+        {
+          "role": "body",
+          "shapeIndex": 6,
+          "name": "TextBox 11",
+          "fontPt": 21,
+          "maxChars": 31,
+          "x": 3399663,
+          "y": 3792855,
+          "w": 5392674,
+          "h": 410718
+        }
+      ],
+      "clearShapeIndexes": [
+        2,
+        17
+      ],
+      "pictureSlots": [
+        {
+          "picIndex": 0,
+          "name": "Image 2",
+          "embed": "rId2",
+          "x": 0,
+          "y": 0,
+          "w": 12192000,
+          "h": 6858000
+        }
+      ]
+    },
+    {
+      "id": "ppt169_sugar_rush_memphis#13",
+      "templateId": "ppt169_sugar_rush_memphis",
+      "slideIndex": 13,
+      "componentType": "closing",
+      "galleryRole": "closing",
+      "tone": "light",
+      "hasCarrierSlots": false,
+      "slots": [
+        {
+          "role": "title",
+          "shapeIndex": 4,
+          "name": "TextBox 8",
+          "fontPt": 24,
+          "maxChars": 10,
+          "x": 1273683,
+          "y": 5151120,
+          "w": 2109109,
+          "h": 469392
+        },
+        {
+          "role": "cta",
+          "shapeIndex": 7,
+          "name": "TextBox 12",
+          "fontPt": 21,
+          "maxChars": 14,
+          "x": 8686882,
+          "y": 5183505,
+          "w": 2438236,
+          "h": 410718
+        },
+        {
+          "role": "contact",
+          "shapeIndex": 10,
+          "name": "TextBox 16",
+          "fontPt": 15,
+          "maxChars": 20,
+          "x": 4813192,
+          "y": 5981700,
+          "w": 2565616,
+          "h": 293370
+        },
+        {
+          "role": "contact",
+          "shapeIndex": 3,
+          "name": "TextBox 7",
+          "fontPt": 11,
+          "maxChars": 20,
+          "x": 1280541,
+          "y": 4982528,
+          "w": 1871381,
+          "h": 205359
+        },
+        {
+          "role": "contact",
+          "shapeIndex": 6,
+          "name": "TextBox 11",
+          "fontPt": 11,
+          "maxChars": 18,
+          "x": 9072883,
+          "y": 4982528,
+          "w": 1666235,
+          "h": 205359
+        }
+      ],
+      "clearShapeIndexes": [
+        17,
+        16
+      ],
+      "pictureSlots": [
+        {
+          "picIndex": 0,
+          "name": "Image 2",
+          "embed": "rId2",
+          "x": 0,
+          "y": 0,
+          "w": 12192000,
+          "h": 6858000
+        }
+      ]
+    },
+    {
+      "id": "ppt169_swiss_grid_systems#0",
+      "templateId": "ppt169_swiss_grid_systems",
+      "slideIndex": 0,
+      "componentType": "cover",
+      "galleryRole": "cover",
+      "tone": "light",
+      "hasCarrierSlots": false,
+      "slots": [
+        {
+          "role": "title",
+          "shapeIndex": 3,
+          "name": "TextBox 8",
+          "fontPt": 63,
+          "maxChars": 8,
+          "x": 590550,
+          "y": 4082415,
+          "w": 3634069,
+          "h": 1219200
+        },
+        {
+          "role": "subtitle",
+          "shapeIndex": 4,
+          "name": "TextBox 9",
+          "fontPt": 27,
+          "maxChars": 24,
+          "x": 595884,
+          "y": 4985385,
+          "w": 5545875,
+          "h": 528066
+        },
+        {
+          "role": "kicker",
+          "shapeIndex": 1,
+          "name": "TextBox 5",
+          "fontPt": 10,
+          "maxChars": 17,
+          "x": 604647,
+          "y": 694849,
+          "w": 1452077,
+          "h": 190690
+        }
+      ],
+      "clearShapeIndexes": [
+        6,
+        7,
+        8
+      ],
+      "pictureSlots": [
+        {
+          "picIndex": 0,
+          "name": "Image 3",
+          "embed": "rId2",
+          "x": 0,
+          "y": 0,
+          "w": 12192000,
+          "h": 6858000
+        }
+      ]
+    },
+    {
+      "id": "ppt169_swiss_grid_systems#1",
+      "templateId": "ppt169_swiss_grid_systems",
+      "slideIndex": 1,
+      "componentType": "quote",
+      "galleryRole": "quote",
+      "tone": "light",
+      "hasCarrierSlots": false,
+      "slots": [
+        {
+          "role": "quote",
+          "shapeIndex": 2,
+          "name": "TextBox 5",
+          "fontPt": 24,
+          "maxChars": 38,
+          "x": 3035808,
+          "y": 2026920,
+          "w": 3834384,
+          "h": 907542
+        },
+        {
+          "role": "attribution",
+          "shapeIndex": 3,
+          "name": "TextBox 6",
+          "fontPt": 17,
+          "maxChars": 144,
+          "x": 3039618,
+          "y": 3346132,
+          "w": 5108829,
+          "h": 1179957
+        },
+        {
+          "role": "attribution",
+          "shapeIndex": 5,
+          "name": "TextBox 9",
+          "fontPt": 14,
+          "maxChars": 27,
+          "x": 3041142,
+          "y": 5302568,
+          "w": 3201914,
+          "h": 264033
+        },
+        {
+          "role": "attribution",
+          "shapeIndex": 6,
+          "name": "TextBox 10",
+          "fontPt": 11,
+          "maxChars": 28,
+          "x": 3042666,
+          "y": 5563552,
+          "w": 2584272,
+          "h": 205359
+        },
+        {
+          "role": "kicker",
+          "shapeIndex": 0,
+          "name": "TextBox 2",
+          "fontPt": 8,
+          "maxChars": 8,
+          "x": 604838,
+          "y": 482441,
+          "w": 442788,
+          "h": 161925
+        }
+      ],
+      "clearShapeIndexes": [
+        1,
+        7
+      ],
+      "pictureSlots": []
+    },
+    {
+      "id": "ppt169_swiss_grid_systems#13",
+      "templateId": "ppt169_swiss_grid_systems",
+      "slideIndex": 13,
+      "componentType": "closing",
+      "galleryRole": "closing",
+      "tone": "light",
+      "hasCarrierSlots": false,
+      "slots": [
+        {
+          "role": "title",
+          "shapeIndex": 3,
+          "name": "TextBox 8",
+          "fontPt": 63,
+          "maxChars": 10,
+          "x": 590550,
+          "y": 2844165,
+          "w": 5633984,
+          "h": 1219200
+        },
+        {
+          "role": "cta",
+          "shapeIndex": 4,
+          "name": "TextBox 9",
+          "fontPt": 63,
+          "maxChars": 10,
+          "x": 590550,
+          "y": 3910965,
+          "w": 5633984,
+          "h": 1219200
+        },
+        {
+          "role": "contact",
+          "shapeIndex": 5,
+          "name": "TextBox 11",
+          "fontPt": 17,
+          "maxChars": 49,
+          "x": 601218,
+          "y": 4965382,
+          "w": 7000866,
+          "h": 322707
+        },
+        {
+          "role": "contact",
+          "shapeIndex": 7,
+          "name": "TextBox 14",
+          "fontPt": 10,
+          "maxChars": 29,
+          "x": 795147,
+          "y": 5857399,
+          "w": 2431115,
+          "h": 190690
+        },
+        {
+          "role": "kicker",
+          "shapeIndex": 1,
+          "name": "TextBox 5",
+          "fontPt": 8,
+          "maxChars": 18,
+          "x": 604838,
+          "y": 482441,
+          "w": 1233500,
+          "h": 161925
+        }
+      ],
+      "clearShapeIndexes": [
+        8,
+        9
+      ],
+      "pictureSlots": [
+        {
+          "picIndex": 0,
+          "name": "Image 3",
+          "embed": "rId2",
+          "x": 0,
+          "y": 0,
+          "w": 12192000,
+          "h": 6858000
+        }
+      ]
+    },
+    {
+      "id": "ppt169_telford_feedback_2023_24_quick#0",
+      "templateId": "ppt169_telford_feedback_2023_24_quick",
+      "slideIndex": 0,
+      "componentType": "cover",
+      "galleryRole": "cover",
+      "tone": "light",
+      "hasCarrierSlots": false,
+      "slots": [
+        {
+          "role": "title",
+          "shapeIndex": 9,
+          "name": "TextBox 15",
+          "fontPt": 66,
+          "maxChars": 8,
+          "x": 7677150,
+          "y": 4030980,
+          "w": 1861688,
+          "h": 1276350
+        },
+        {
+          "role": "subtitle",
+          "shapeIndex": 6,
+          "name": "TextBox 11",
+          "fontPt": 66,
+          "maxChars": 8,
+          "x": 7677150,
+          "y": 1687830,
+          "w": 1664543,
+          "h": 1276350
+        }
+      ],
+      "clearShapeIndexes": [
+        2,
+        3,
+        10,
+        7,
+        5,
+        11,
+        1
+      ],
+      "pictureSlots": [
+        {
+          "picIndex": 0,
+          "name": "Image 3",
+          "embed": "rId2",
+          "x": 533400,
+          "y": 533400,
+          "w": 2200275,
+          "h": 381000
+        }
+      ]
+    },
+    {
+      "id": "ppt169_thai_jasmine_rice_th#0",
+      "templateId": "ppt169_thai_jasmine_rice_th",
+      "slideIndex": 0,
+      "componentType": "cover",
+      "galleryRole": "cover",
+      "tone": "light",
+      "hasCarrierSlots": false,
+      "slots": [
+        {
+          "role": "title",
+          "shapeIndex": 3,
+          "name": "TextBox 6",
+          "fontPt": 54,
+          "maxChars": 16,
+          "x": 895350,
+          "y": 1664970,
+          "w": 3602546,
+          "h": 1962150
+        },
+        {
+          "role": "subtitle",
+          "shapeIndex": 4,
+          "name": "TextBox 7",
+          "fontPt": 23,
+          "maxChars": 41,
+          "x": 902970,
+          "y": 3414712,
+          "w": 7867840,
+          "h": 440055
+        }
+      ],
+      "clearShapeIndexes": [
+        7,
+        8
+      ],
+      "pictureSlots": [
+        {
+          "picIndex": 0,
+          "name": "cover-photo",
+          "embed": "rId2",
+          "x": 0,
+          "y": 0,
+          "w": 12192000,
+          "h": 6858000
+        }
+      ]
+    },
+    {
+      "id": "ppt169_tokaido_shinkansen_60_ja#0",
+      "templateId": "ppt169_tokaido_shinkansen_60_ja",
+      "slideIndex": 0,
+      "componentType": "cover",
+      "galleryRole": "cover",
+      "tone": "light",
+      "hasCarrierSlots": false,
+      "slots": [
+        {
+          "role": "title",
+          "shapeIndex": 56,
+          "name": "TextBox 62",
+          "fontPt": 72,
+          "maxChars": 16,
+          "x": 590550,
+          "y": 1985010,
+          "w": 4838700,
+          "h": 2457450
+        },
+        {
+          "role": "subtitle",
+          "shapeIndex": 57,
+          "name": "TextBox 64",
+          "fontPt": 26,
+          "maxChars": 42,
+          "x": 596646,
+          "y": 4525328,
+          "w": 4559808,
+          "h": 955929
+        }
+      ],
+      "clearShapeIndexes": [
+        55,
+        58
+      ],
+      "pictureSlots": [
+        {
+          "picIndex": 0,
+          "name": "Image 56",
+          "embed": "rId2",
+          "x": 1057275,
+          "y": 409575,
+          "w": 10820400,
+          "h": 6038850
+        }
+      ]
+    },
+    {
+      "id": "ppt169_tokaido_shinkansen_60_ja#10",
+      "templateId": "ppt169_tokaido_shinkansen_60_ja",
+      "slideIndex": 10,
+      "componentType": "split_media",
+      "galleryRole": "zero accidents",
+      "tone": "light",
+      "hasCarrierSlots": false,
+      "slots": [
+        {
+          "role": "title",
+          "shapeIndex": 2,
+          "name": "TextBox 6",
+          "fontPt": 36,
+          "maxChars": 24,
+          "x": 591312,
+          "y": 1154430,
+          "w": 3694176,
+          "h": 1294638
+        },
+        {
+          "role": "body",
+          "shapeIndex": 4,
+          "name": "TextBox 9",
+          "fontPt": 17,
+          "maxChars": 38,
+          "x": 601218,
+          "y": 5327332,
+          "w": 2740914,
+          "h": 627507
+        }
+      ],
+      "clearShapeIndexes": [
+        3,
+        1,
+        5
+      ],
+      "pictureSlots": [
+        {
+          "picIndex": 0,
+          "name": "Image 2",
+          "embed": "rId2",
+          "x": 0,
+          "y": 0,
+          "w": 12192000,
+          "h": 6858000
+        }
+      ]
+    },
+    {
+      "id": "ppt169_tokaido_shinkansen_60_ja#6",
+      "templateId": "ppt169_tokaido_shinkansen_60_ja",
+      "slideIndex": 6,
+      "componentType": "section",
+      "galleryRole": "trains chapter",
+      "tone": "light",
+      "hasCarrierSlots": false,
+      "slots": [
+        {
+          "role": "title",
+          "shapeIndex": 8,
+          "name": "TextBox 14",
+          "fontPt": 36,
+          "maxChars": 36,
+          "x": 6506231,
+          "y": 2931795,
+          "w": 3751538,
+          "h": 1905000
+        },
+        {
+          "role": "lead",
+          "shapeIndex": 2,
+          "name": "TextBox 5",
+          "fontPt": 36,
+          "maxChars": 18,
+          "x": 591312,
+          "y": 735330,
+          "w": 5367528,
+          "h": 704088
+        },
+        {
+          "role": "lead",
+          "shapeIndex": 3,
+          "name": "TextBox 7",
+          "fontPt": 24,
+          "maxChars": 16,
+          "x": 590550,
+          "y": 3006090,
+          "w": 1673168,
+          "h": 933450
+        },
+        {
+          "role": "lead",
+          "shapeIndex": 7,
+          "name": "TextBox 12",
+          "fontPt": 23,
+          "maxChars": 8,
+          "x": 3690492,
+          "y": 4376738,
+          "w": 1153416,
+          "h": 440055
+        },
+        {
+          "role": "lead",
+          "shapeIndex": 9,
+          "name": "TextBox 16",
+          "fontPt": 17,
+          "maxChars": 19,
+          "x": 7018668,
+          "y": 4584382,
+          "w": 2726665,
+          "h": 322707
+        },
+        {
+          "role": "lead",
+          "shapeIndex": 1,
+          "name": "TextBox 3",
+          "fontPt": 17,
+          "maxChars": 14,
+          "x": 601218,
+          "y": 412432,
+          "w": 1991993,
+          "h": 322707
+        },
+        {
+          "role": "lead",
+          "shapeIndex": 4,
+          "name": "TextBox 8",
+          "fontPt": 17,
+          "maxChars": 12,
+          "x": 601218,
+          "y": 3746182,
+          "w": 1693793,
+          "h": 322707
+        }
+      ],
+      "clearShapeIndexes": [
+        10,
+        11
+      ],
+      "pictureSlots": []
+    },
+    {
+      "id": "ppt169_uv_launch#13",
+      "templateId": "ppt169_uv_launch",
+      "slideIndex": 13,
+      "componentType": "closing",
+      "galleryRole": "next step",
+      "tone": "dark",
+      "hasCarrierSlots": false,
+      "slots": [
+        {
+          "role": "title",
+          "shapeIndex": 12,
+          "name": "TextBox 17",
+          "fontPt": 48,
+          "maxChars": 22,
+          "x": 1690223,
+          "y": 4625340,
+          "w": 8811555,
+          "h": 933450
+        },
+        {
+          "role": "cta",
+          "shapeIndex": 1,
+          "name": "TextBox 3",
+          "fontPt": 32,
+          "maxChars": 36,
+          "x": 669798,
+          "y": 841058,
+          "w": 9531851,
+          "h": 616077
+        },
+        {
+          "role": "contact",
+          "shapeIndex": 11,
+          "name": "TextBox 15",
+          "fontPt": 15,
+          "maxChars": 205,
+          "x": 2202180,
+          "y": 2562225,
+          "w": 5149215,
+          "h": 1322070
+        },
+        {
+          "role": "contact",
+          "shapeIndex": 13,
+          "name": "TextBox 19",
+          "fontPt": 14,
+          "maxChars": 70,
+          "x": 2013690,
+          "y": 5569268,
+          "w": 8164620,
+          "h": 264033
+        },
+        {
+          "role": "contact",
+          "shapeIndex": 14,
+          "name": "TextBox 20",
+          "fontPt": 14,
+          "maxChars": 59,
+          "x": 2654313,
+          "y": 5855018,
+          "w": 6883375,
+          "h": 264033
+        },
+        {
+          "role": "contact",
+          "shapeIndex": 10,
+          "name": "TextBox 14",
+          "fontPt": 14,
+          "maxChars": 8,
+          "x": 2907792,
+          "y": 2045018,
+          "w": 913314,
+          "h": 264033
+        },
+        {
+          "role": "kicker",
+          "shapeIndex": 0,
+          "name": "TextBox 2",
+          "fontPt": 14,
+          "maxChars": 8,
+          "x": 678942,
+          "y": 578168,
+          "w": 619506,
+          "h": 264033
+        }
+      ],
+      "clearShapeIndexes": [
+        16,
+        17
+      ],
+      "pictureSlots": []
+    },
+    {
+      "id": "ppt169_webgpu_intro_quick#0",
+      "templateId": "ppt169_webgpu_intro_quick",
+      "slideIndex": 0,
+      "componentType": "cover",
+      "galleryRole": "cover",
+      "tone": "dark",
+      "hasCarrierSlots": false,
+      "slots": [
+        {
+          "role": "title",
+          "shapeIndex": 4,
+          "name": "TextBox 6",
+          "fontPt": 57,
+          "maxChars": 11,
+          "x": 590550,
+          "y": 2146935,
+          "w": 5604167,
+          "h": 1104900
+        },
+        {
+          "role": "subtitle",
+          "shapeIndex": 5,
+          "name": "TextBox 7",
+          "fontPt": 23,
+          "maxChars": 34,
+          "x": 598170,
+          "y": 3186112,
+          "w": 3237548,
+          "h": 878205
+        }
+      ],
+      "clearShapeIndexes": [
+        7,
+        16,
+        15,
+        10,
+        3,
+        8
+      ],
+      "pictureSlots": []
+    },
+    {
+      "id": "ppt169_what_is_ppt#0",
+      "templateId": "ppt169_what_is_ppt",
+      "slideIndex": 0,
+      "componentType": "cover",
+      "galleryRole": "封面",
+      "tone": "light",
+      "hasCarrierSlots": false,
+      "slots": [
+        {
+          "role": "title",
+          "shapeIndex": 3,
+          "name": "TextBox 7",
+          "fontPt": 72,
+          "maxChars": 10,
+          "x": 742950,
+          "y": 2366010,
+          "w": 6231514,
+          "h": 1390650
+        },
+        {
+          "role": "subtitle",
+          "shapeIndex": 5,
+          "name": "TextBox 11",
+          "fontPt": 23,
+          "maxChars": 33,
+          "x": 769620,
+          "y": 4005262,
+          "w": 6269312,
+          "h": 440055
+        }
+      ],
+      "clearShapeIndexes": [
+        4,
+        2,
+        7
+      ],
+      "pictureSlots": [
+        {
+          "picIndex": 0,
+          "name": "Image 2",
+          "embed": "rId2",
+          "x": 0,
+          "y": 0,
+          "w": 12192000,
+          "h": 6858000
+        }
+      ]
+    }
+  ]
+}

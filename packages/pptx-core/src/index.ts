@@ -1,12 +1,11 @@
 import JSZip from "jszip";
-import type { SlideSpec } from "@apeoffice/shared";
+import { isPptxChromeText, type SlideSpec } from "@apeoffice/shared";
 
 export type OpenedPptx = {
   fileName: string;
   slideCount: number;
   slideTitles: string[];
   slides: SlideSpec[];
-  zip: JSZip;
 };
 
 function decodeXml(text: string): string {
@@ -25,10 +24,34 @@ function extractTexts(slideXml: string): string[] {
     .filter(Boolean);
 }
 
+/**
+ * Pick a human title from PPTX text runs, skipping ppt-master chrome
+ * like "PAGE 1" / "SHEET 00 · …" that viewer.html never treats as titles.
+ */
 function slideFromTexts(id: string, texts: string[]): SlideSpec {
-  const title = texts[0] ?? "Untitled slide";
-  const bullets = texts.slice(1);
-  return { id, title, bullets };
+  const usable = texts.filter((text) => !isPptxChromeText(text));
+  if (usable.length === 0) {
+    return { id, title: texts[0] ?? "Untitled slide", bullets: texts.slice(1) };
+  }
+
+  // Merge a split headline pair ("Why SQLite Is" + "Everywhere").
+  let title = usable[0]!;
+  let start = 1;
+  if (
+    usable.length >= 2 &&
+    usable[0]!.length <= 28 &&
+    !/[.!?。！？]$/.test(usable[0]!) &&
+    usable[1]!.length <= 40 &&
+    !isPptxChromeText(usable[1]!)
+  ) {
+    const combined = `${usable[0]} ${usable[1]}`.trim();
+    if (combined.length <= 72) {
+      title = combined;
+      start = 2;
+    }
+  }
+
+  return { id, title, bullets: usable.slice(start) };
 }
 
 /** Open a pptx and extract slide titles + body text for the GUI stage. */
@@ -58,10 +81,5 @@ export async function openPptx(
     slideCount: slides.length,
     slideTitles: slides.map((slide) => slide.title),
     slides,
-    zip,
   };
-}
-
-export async function listSlides(opened: OpenedPptx): Promise<string[]> {
-  return opened.slideTitles;
 }

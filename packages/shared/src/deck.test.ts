@@ -15,6 +15,14 @@ const READABLE_BODY = new Set([
   "checklist",
   "agenda",
   "two_column",
+  "comparison",
+  "three_block",
+  "triptych",
+  "matrix",
+  "data_story",
+  "kpi_row",
+  "big_number",
+  "hero_statement",
   "statement",
   "section",
   "fact",
@@ -60,7 +68,71 @@ test("pickDeckTheme maps prompt keywords across Presenton + ppt-master", () => {
   assert.equal(pickDeckTheme("blameless incident postmortem"), "pm_postmortem");
   assert.equal(pickDeckTheme("technical deep dive"), "pm_technical");
   assert.equal(pickDeckTheme("kubernetes engineering blueprint"), "pm_blueprint");
+  assert.equal(pickDeckTheme("bloomberg finance briefing"), "pm_bloomberg");
+  assert.equal(pickDeckTheme("sanxingdui bronze museum kiosk"), "pm_bronze");
   assert.equal(pickDeckTheme("hello world"), "general");
+});
+
+test("gallery-inspired layouts are registered", () => {
+  for (const id of [
+    "hero_statement",
+    "kpi_row",
+    "three_block",
+    "matrix",
+    "triptych",
+    "data_story",
+    "picture_caption",
+  ] as SlideLayoutId[]) {
+    assert.ok(SLIDE_LAYOUTS.includes(id), id);
+  }
+});
+
+test("assignSlideLayouts mirrors reference PPT template rhythm", () => {
+  const reference = [
+    { title: "Cover", bullets: ["hook"] },
+    { title: "Big claim", bullets: ["one idea"] },
+    { title: "KPIs", bullets: ["12%", "8%", "3%"] },
+    { title: "Three pillars", bullets: ["a", "b", "c"] },
+    { title: "Thanks", bullets: ["bye"] },
+  ];
+  const pages = [
+    { title: "A", bullets: ["x"] },
+    { title: "B", bullets: ["y"] },
+    { title: "C", bullets: ["1%", "2%", "3%"] },
+    { title: "D", bullets: ["p", "q", "r"] },
+    { title: "E", bullets: ["z"] },
+  ];
+  const layouts = assignSlideLayouts(pages, { referenceSlides: reference });
+  assert.equal(layouts[0], "cover");
+  assert.equal(layouts.at(-1), "closing");
+  assert.ok(
+    ["hero_statement", "statement", "content"].includes(layouts[1]!),
+    layouts[1],
+  );
+  assert.ok(["kpi_row", "fact"].includes(layouts[2]!), layouts[2]);
+  assert.equal(layouts[3], "three_block");
+});
+
+test("assignSlideLayouts uses gallery role slugs from examples.json", () => {
+  const reference = [
+    { title: "封面", role: "cover", bullets: [] },
+    { title: "导览", role: "agenda", bullets: ["a", "b"] },
+    { title: "时间线", role: "timeline", bullets: ["1", "2", "3", "4"] },
+    { title: "架构", role: "architecture", bullets: ["x", "y", "z"] },
+    { title: "结尾", role: "closing", bullets: [] },
+  ];
+  const pages = reference.map((slide, index) => ({
+    title: `P${index}`,
+    bullets: slide.bullets,
+  }));
+  const layouts = assignSlideLayouts(pages, { referenceSlides: reference });
+  assert.deepEqual(layouts, [
+    "cover",
+    "agenda",
+    "timeline",
+    "data_story",
+    "closing",
+  ]);
 });
 
 test("assignAssetsToSlides fills cover then split_media", () => {
@@ -154,8 +226,11 @@ test("deck themes include Presenton + ppt-master gallery palettes", () => {
   assert.equal(DECK_THEMES.dynamic.primary, "C24D12");
   assert.equal(DECK_THEMES.executive.primary, "8554EB");
   assert.equal(DECK_THEMES.pm_mbb.primary, "051C2C");
-  assert.equal(DECK_THEMES.pm_swiss.primary, "C8102E");
+  assert.equal(DECK_THEMES.pm_swiss.primary, "1A1A1A");
+  assert.equal(DECK_THEMES.pm_swiss.accent, "D9251D");
   assert.equal(DECK_THEMES.pm_memphis.primary, "FF4488");
+  assert.equal(DECK_THEMES.pm_bloomberg.tone, "dark");
+  assert.equal(DECK_THEMES.pm_bronze.primary, "C9A227");
   assert.equal(DECK_THEMES.pm_duty.tone, "dark");
   assert.ok(DECK_THEMES.presenton.stroke);
 });

@@ -4,11 +4,29 @@ export {
   type MinimalSlide,
   type SlideImage,
 } from "./minimal-pptx.js";
-
-export async function createDeckBytes(
-  slides: import("./minimal-pptx.js").MinimalSlide[],
-  options?: import("./minimal-pptx.js").BuildPptxOptions,
-): Promise<Uint8Array> {
-  const { buildMinimalPptx } = await import("./minimal-pptx.js");
-  return buildMinimalPptx(slides, options);
-}
+export {
+  buildComponentPptx,
+  type BuildComponentPptxOptions,
+  type CompiledSlideImage,
+  type CompiledSlideInput,
+} from "./compiler/build-component-pptx.js";
+export {
+  bakeThemeColors,
+  buildPptxFromReference,
+  resolvePrototypeIndices,
+  mapReferenceIndex,
+  estimateShapeCapacity,
+  fillSlideXml,
+  fitTextToCapacity,
+  parseThemeSchemeColors,
+  type ReferenceFillSlide,
+  type TextFitSlot,
+} from "./reference-pptx.js";
+export {
+  brandSchemeColors,
+  buildPptxFromGalleryPicks,
+  looksLikeCompleteZip,
+  recolorSlideToBrand,
+  type BuildFromGalleryOptions,
+  type GalleryBytesLoader,
+} from "./gallery-pptx.js";

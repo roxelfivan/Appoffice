@@ -9,6 +9,21 @@ const en: Dict = {
   "nav.settings": "Settings",
   "nav.generate": "Generate",
   "nav.assets": "Assets",
+  "nav.pptTemplate": "PPT template",
+  "pptTemplate.title": "PPT template",
+  "pptTemplate.hint":
+    "Browse the ppt-master gallery for inspiration. Generate picks the best shell from all downloaded templates automatically — only Brand (color) on Generate affects output.",
+  "pptTemplate.search": "Search templates",
+  "pptTemplate.empty": "No templates found. Run npm run sync:ppt-templates.",
+  "pptTemplate.selected": "Previewing",
+  "pptTemplate.clear": "Clear preview",
+  "pptTemplate.preview": "Template preview",
+  "pptTemplate.slides": "{count} slides",
+  "pptTemplate.missing": "Template file not downloaded yet.",
+  "pptTemplate.loading": "Loading template…",
+  "pptTemplate.use": "Preview this template",
+  "pptTemplate.none": "Browse-only — generation uses all templates + your Brand color.",
+
   "home.title": "Create a presentation",
   "home.hint":
     "Describe the deck you want. Files stay on this device; only your AI provider receives the prompt.",
@@ -22,7 +37,7 @@ const en: Dict = {
   "home.openSettings": "Open Settings",
   "home.templates": "Templates",
   "home.templatesHint":
-    "Free Presenton explore + MIT ppt-master styles/looks from the examples gallery.",
+    "Color / visual presets (Brand). Slide layouts are auto-picked from the full ppt_template gallery.",
   "home.templateCategories": "Template categories",
   "home.templateFree": "Free",
   "home.progress": "Progress",
@@ -87,6 +102,21 @@ const zhHant: Dict = {
   "nav.settings": "設定",
   "nav.generate": "產生",
   "nav.assets": "素材",
+  "nav.pptTemplate": "PPT 範本",
+  "pptTemplate.title": "PPT 範本",
+  "pptTemplate.hint":
+    "瀏覽 ppt-master 圖庫作靈感。產生時會從所有已下載範本自動挑選版面——只有 Generate 的 Brand（色彩）會影響輸出。",
+  "pptTemplate.search": "搜尋範本",
+  "pptTemplate.empty": "找不到範本。請執行 npm run sync:ppt-templates。",
+  "pptTemplate.selected": "預覽中",
+  "pptTemplate.clear": "清除預覽",
+  "pptTemplate.preview": "範本預覽",
+  "pptTemplate.slides": "{count} 頁",
+  "pptTemplate.missing": "尚未下載此範本檔案。",
+  "pptTemplate.loading": "載入範本中…",
+  "pptTemplate.use": "預覽此範本",
+  "pptTemplate.none": "僅供瀏覽——產生會使用全部範本＋你選的 Brand 色彩。",
+
   "home.title": "建立簡報",
   "home.hint":
     "描述你想要的簡報。檔案留在本機；只有你選擇的 AI 服務會收到提示詞。",
@@ -100,7 +130,7 @@ const zhHant: Dict = {
   "home.openSettings": "開啟設定",
   "home.templates": "範本",
   "home.templatesHint":
-    "免費 Presenton explore＋MIT ppt-master 方法／視覺（examples 圖庫）。",
+    "色彩／視覺預設（Brand）。投影片版面會從整個 ppt_template 圖庫自動挑選。",
   "home.templateCategories": "範本分類",
   "home.templateFree": "免費",
   "home.progress": "進度",

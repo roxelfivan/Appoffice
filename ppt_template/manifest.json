@@ -1,0 +1,415 @@
+{
+  "source": "https://hugohe3.github.io/ppt-master-examples/",
+  "repo": "https://github.com/hugohe3/ppt-master-examples",
+  "count": 68,
+  "templates": [
+    {
+      "id": "a4_four_day_week_decision_memo",
+      "fileName": "a4_four_day_week_decision_memo.pptx",
+      "sourcePath": "examples/a4_four_day_week_decision_memo/exports/",
+      "hasThumb": true
+    },
+    {
+      "id": "a4_tea_six_classes",
+      "fileName": "a4_tea_six_classes.pptx",
+      "sourcePath": "examples/a4_tea_six_classes/exports/",
+      "hasThumb": true
+    },
+    {
+      "id": "banner_autumn_solar_terms",
+      "fileName": "banner_autumn_solar_terms.pptx",
+      "sourcePath": "examples/banner_autumn_solar_terms/exports/",
+      "hasThumb": true
+    },
+    {
+      "id": "custom_1920x600_autumn_web_banner",
+      "fileName": "custom_1920x600_autumn_web_banner.pptx",
+      "sourcePath": "examples/custom_1920x600_autumn_web_banner/exports/",
+      "hasThumb": true
+    },
+    {
+      "id": "moments_midautumn_moon_quick",
+      "fileName": "moments_midautumn_moon_quick.pptx",
+      "sourcePath": "examples/moments_midautumn_moon_quick/exports/",
+      "hasThumb": true
+    },
+    {
+      "id": "ppt169_apollo_photo_essay",
+      "fileName": "ppt169_apollo_photo_essay.pptx",
+      "sourcePath": "examples/ppt169_apollo_photo_essay/exports/",
+      "hasThumb": true
+    },
+    {
+      "id": "ppt169_apple_fy2025_review",
+      "fileName": "ppt169_apple_fy2025_review.pptx",
+      "sourcePath": "examples/ppt169_apple_fy2025_review/exports/",
+      "hasThumb": true
+    },
+    {
+      "id": "ppt169_arabic_coffee_ar",
+      "fileName": "ppt169_arabic_coffee_ar.pptx",
+      "sourcePath": "examples/ppt169_arabic_coffee_ar/exports/",
+      "hasThumb": true
+    },
+    {
+      "id": "ppt169_attention_is_all_you_need",
+      "fileName": "ppt169_attention_is_all_you_need.pptx",
+      "sourcePath": "examples/ppt169_attention_is_all_you_need/exports/",
+      "hasThumb": true
+    },
+    {
+      "id": "ppt169_bauhaus_1919_1933",
+      "fileName": "ppt169_bauhaus_1919_1933.pptx",
+      "sourcePath": "examples/ppt169_bauhaus_1919_1933/exports/",
+      "hasThumb": true
+    },
+    {
+      "id": "ppt169_brutalism_field_guide",
+      "fileName": "ppt169_brutalism_field_guide.pptx",
+      "sourcePath": "examples/ppt169_brutalism_field_guide/exports/",
+      "hasThumb": true
+    },
+    {
+      "id": "ppt169_chandrayaan3_hi_quick",
+      "fileName": "ppt169_chandrayaan3_hi_quick.pptx",
+      "sourcePath": "examples/ppt169_chandrayaan3_hi_quick/exports/",
+      "hasThumb": true
+    },
+    {
+      "id": "ppt169_china_economy_2025_briefing",
+      "fileName": "ppt169_china_economy_2025_briefing.pptx",
+      "sourcePath": "examples/ppt169_china_economy_2025_briefing/exports/",
+      "hasThumb": true
+    },
+    {
+      "id": "ppt169_china_rail_2024_zh",
+      "fileName": "ppt169_china_rail_2024_zh.pptx",
+      "sourcePath": "examples/ppt169_china_rail_2024_zh/exports/",
+      "hasThumb": true
+    },
+    {
+      "id": "ppt169_china_rail_2024_zh_sonnet",
+      "fileName": "ppt169_china_rail_2024_zh_sonnet.pptx",
+      "sourcePath": "examples/ppt169_china_rail_2024_zh_sonnet/exports/",
+      "hasThumb": true
+    },
+    {
+      "id": "ppt169_china_telecom_2025",
+      "fileName": "ppt169_china_telecom_2025.pptx",
+      "sourcePath": "examples/ppt169_china_telecom_2025/exports/",
+      "hasThumb": true
+    },
+    {
+      "id": "ppt169_cloudflare_outage_postmortem",
+      "fileName": "ppt169_cloudflare_outage_postmortem.pptx",
+      "sourcePath": "examples/ppt169_cloudflare_outage_postmortem/exports/",
+      "hasThumb": true
+    },
+    {
+      "id": "ppt169_container_shipping_editorial",
+      "fileName": "ppt169_container_shipping_editorial.pptx",
+      "sourcePath": "examples/ppt169_container_shipping_editorial/exports/",
+      "hasThumb": true
+    },
+    {
+      "id": "ppt169_dead_sea_scrolls_he_quick",
+      "fileName": "ppt169_dead_sea_scrolls_he_quick.pptx",
+      "sourcePath": "examples/ppt169_dead_sea_scrolls_he_quick/exports/",
+      "hasThumb": true
+    },
+    {
+      "id": "ppt169_dujiangyan_zh_sparse",
+      "fileName": "ppt169_dujiangyan_zh_sparse.pptx",
+      "sourcePath": "examples/ppt169_dujiangyan_zh_sparse/exports/",
+      "hasThumb": true
+    },
+    {
+      "id": "ppt169_ev_market_priorities",
+      "fileName": "ppt169_ev_market_priorities.pptx",
+      "sourcePath": "examples/ppt169_ev_market_priorities/exports/",
+      "hasThumb": true
+    },
+    {
+      "id": "ppt169_every_day_counts_proposal",
+      "fileName": "ppt169_every_day_counts_proposal.pptx",
+      "sourcePath": "examples/ppt169_every_day_counts_proposal/exports/",
+      "hasThumb": true
+    },
+    {
+      "id": "ppt169_fire_control_room_duty_manual",
+      "fileName": "ppt169_fire_control_room_duty_manual.pptx",
+      "sourcePath": "examples/ppt169_fire_control_room_duty_manual/exports/",
+      "hasThumb": true
+    },
+    {
+      "id": "ppt169_glassmorphism_demo",
+      "fileName": "ppt169_glassmorphism_demo.pptx",
+      "sourcePath": "examples/ppt169_glassmorphism_demo/exports/",
+      "hasThumb": true
+    },
+    {
+      "id": "ppt169_global_ai_capital_2026",
+      "fileName": "ppt169_global_ai_capital_2026.pptx",
+      "sourcePath": "examples/ppt169_global_ai_capital_2026/exports/",
+      "hasThumb": true
+    },
+    {
+      "id": "ppt169_goldberg_variations",
+      "fileName": "ppt169_goldberg_variations.pptx",
+      "sourcePath": "examples/ppt169_goldberg_variations/exports/",
+      "hasThumb": true
+    },
+    {
+      "id": "ppt169_heatline_seed_pitch",
+      "fileName": "ppt169_heatline_seed_pitch.pptx",
+      "sourcePath": "examples/ppt169_heatline_seed_pitch/exports/",
+      "hasThumb": true
+    },
+    {
+      "id": "ppt169_how_color_works_workshop",
+      "fileName": "ppt169_how_color_works_workshop.pptx",
+      "sourcePath": "examples/ppt169_how_color_works_workshop/exports/",
+      "hasThumb": true
+    },
+    {
+      "id": "ppt169_indie_bookstore_zine_guide",
+      "fileName": "ppt169_indie_bookstore_zine_guide.pptx",
+      "sourcePath": "examples/ppt169_indie_bookstore_zine_guide/exports/",
+      "hasThumb": true
+    },
+    {
+      "id": "ppt169_infosec_training_zh_long",
+      "fileName": "ppt169_infosec_training_zh_long.pptx",
+      "sourcePath": "examples/ppt169_infosec_training_zh_long/exports/",
+      "hasThumb": true
+    },
+    {
+      "id": "ppt169_jeju_haenyeo_ko",
+      "fileName": "ppt169_jeju_haenyeo_ko.pptx",
+      "sourcePath": "examples/ppt169_jeju_haenyeo_ko/exports/",
+      "hasThumb": true
+    },
+    {
+      "id": "ppt169_jilin_geohazard_rules_beautify",
+      "fileName": "ppt169_jilin_geohazard_rules_beautify.pptx",
+      "sourcePath": "examples/ppt169_jilin_geohazard_rules_beautify/exports/",
+      "hasThumb": true
+    },
+    {
+      "id": "ppt169_kubernetes_blueprint_2026",
+      "fileName": "ppt169_kubernetes_blueprint_2026.pptx",
+      "sourcePath": "examples/ppt169_kubernetes_blueprint_2026/exports/",
+      "hasThumb": true
+    },
+    {
+      "id": "ppt169_lora_hu_2021",
+      "fileName": "ppt169_lora_hu_2021.pptx",
+      "sourcePath": "examples/ppt169_lora_hu_2021/exports/",
+      "hasThumb": true
+    },
+    {
+      "id": "ppt169_mid_autumn_papercut",
+      "fileName": "ppt169_mid_autumn_papercut.pptx",
+      "sourcePath": "examples/ppt169_mid_autumn_papercut/exports/",
+      "hasThumb": true
+    },
+    {
+      "id": "ppt169_muelltrennung_de_quick",
+      "fileName": "ppt169_muelltrennung_de_quick.pptx",
+      "sourcePath": "examples/ppt169_muelltrennung_de_quick/exports/",
+      "hasThumb": true
+    },
+    {
+      "id": "ppt169_nev_export_bilingual_zh_en",
+      "fileName": "ppt169_nev_export_bilingual_zh_en.pptx",
+      "sourcePath": "examples/ppt169_nev_export_bilingual_zh_en/exports/",
+      "hasThumb": true
+    },
+    {
+      "id": "ppt169_night_shelf_creative_pitch",
+      "fileName": "ppt169_night_shelf_creative_pitch.pptx",
+      "sourcePath": "examples/ppt169_night_shelf_creative_pitch/exports/",
+      "hasThumb": true
+    },
+    {
+      "id": "ppt169_pixel_breakfast_atlas",
+      "fileName": "ppt169_pixel_breakfast_atlas.pptx",
+      "sourcePath": "examples/ppt169_pixel_breakfast_atlas/exports/",
+      "hasThumb": true
+    },
+    {
+      "id": "ppt169_pritzker_2026",
+      "fileName": "ppt169_pritzker_2026.pptx",
+      "sourcePath": "examples/ppt169_pritzker_2026/exports/",
+      "hasThumb": true
+    },
+    {
+      "id": "ppt169_qianli_jiangshan_scroll",
+      "fileName": "ppt169_qianli_jiangshan_scroll.pptx",
+      "sourcePath": "examples/ppt169_qianli_jiangshan_scroll/exports/",
+      "hasThumb": true
+    },
+    {
+      "id": "ppt169_raft_consensus_deepdive",
+      "fileName": "ppt169_raft_consensus_deepdive.pptx",
+      "sourcePath": "examples/ppt169_raft_consensus_deepdive/exports/",
+      "hasThumb": true
+    },
+    {
+      "id": "ppt169_researchstudio_reel_paper",
+      "fileName": "ppt169_researchstudio_reel_paper.pptx",
+      "sourcePath": "examples/ppt169_researchstudio_reel_paper/exports/",
+      "hasThumb": true
+    },
+    {
+      "id": "ppt169_russia_demography_ru",
+      "fileName": "ppt169_russia_demography_ru.pptx",
+      "sourcePath": "examples/ppt169_russia_demography_ru/exports/",
+      "hasThumb": true
+    },
+    {
+      "id": "ppt169_sanxingdui_kiosk_zh",
+      "fileName": "ppt169_sanxingdui_kiosk_zh.pptx",
+      "sourcePath": "examples/ppt169_sanxingdui_kiosk_zh/exports/",
+      "hasThumb": true
+    },
+    {
+      "id": "ppt169_solar_cheapest_power",
+      "fileName": "ppt169_solar_cheapest_power.pptx",
+      "sourcePath": "examples/ppt169_solar_cheapest_power/exports/",
+      "hasThumb": true
+    },
+    {
+      "id": "ppt169_solar_terms_year",
+      "fileName": "ppt169_solar_terms_year.pptx",
+      "sourcePath": "examples/ppt169_solar_terms_year/exports/",
+      "hasThumb": true
+    },
+    {
+      "id": "ppt169_sqlite_everywhere",
+      "fileName": "ppt169_sqlite_everywhere.pptx",
+      "sourcePath": "examples/ppt169_sqlite_everywhere/exports/",
+      "hasThumb": true
+    },
+    {
+      "id": "ppt169_sub2_marathon_quick",
+      "fileName": "ppt169_sub2_marathon_quick.pptx",
+      "sourcePath": "examples/ppt169_sub2_marathon_quick/exports/",
+      "hasThumb": true
+    },
+    {
+      "id": "ppt169_sugar_rush_memphis",
+      "fileName": "ppt169_sugar_rush_memphis.pptx",
+      "sourcePath": "examples/ppt169_sugar_rush_memphis/exports/",
+      "hasThumb": true
+    },
+    {
+      "id": "ppt169_swiss_grid_systems",
+      "fileName": "ppt169_swiss_grid_systems.pptx",
+      "sourcePath": "examples/ppt169_swiss_grid_systems/exports/",
+      "hasThumb": true
+    },
+    {
+      "id": "ppt169_taiwan_super_aged_society_zh_hant",
+      "fileName": "ppt169_taiwan_super_aged_society_zh_hant.pptx",
+      "sourcePath": "examples/ppt169_taiwan_super_aged_society_zh_hant/exports/",
+      "hasThumb": true
+    },
+    {
+      "id": "ppt169_telford_feedback_2023_24_quick",
+      "fileName": "ppt169_telford_feedback_2023_24_quick.pptx",
+      "sourcePath": "examples/ppt169_telford_feedback_2023_24_quick/exports/",
+      "hasThumb": true
+    },
+    {
+      "id": "ppt169_thai_jasmine_rice_th",
+      "fileName": "ppt169_thai_jasmine_rice_th.pptx",
+      "sourcePath": "examples/ppt169_thai_jasmine_rice_th/exports/",
+      "hasThumb": true
+    },
+    {
+      "id": "ppt169_tokaido_shinkansen_60_ja",
+      "fileName": "ppt169_tokaido_shinkansen_60_ja.pptx",
+      "sourcePath": "examples/ppt169_tokaido_shinkansen_60_ja/exports/",
+      "hasThumb": true
+    },
+    {
+      "id": "ppt169_uv_launch",
+      "fileName": "ppt169_uv_launch.pptx",
+      "sourcePath": "examples/ppt169_uv_launch/exports/",
+      "hasThumb": true
+    },
+    {
+      "id": "ppt169_vietnam_coffee_vi_quick",
+      "fileName": "ppt169_vietnam_coffee_vi_quick.pptx",
+      "sourcePath": "examples/ppt169_vietnam_coffee_vi_quick/exports/",
+      "hasThumb": true
+    },
+    {
+      "id": "ppt169_webgpu_intro_quick",
+      "fileName": "ppt169_webgpu_intro_quick.pptx",
+      "sourcePath": "examples/ppt169_webgpu_intro_quick/exports/",
+      "hasThumb": true
+    },
+    {
+      "id": "ppt169_what_is_ppt",
+      "fileName": "ppt169_what_is_ppt.pptx",
+      "sourcePath": "examples/ppt169_what_is_ppt/exports/",
+      "hasThumb": true
+    },
+    {
+      "id": "ppt43_fourier_transform_formulas_zh",
+      "fileName": "ppt43_fourier_transform_formulas_zh.pptx",
+      "sourcePath": "examples/ppt43_fourier_transform_formulas_zh/exports/",
+      "hasThumb": true
+    },
+    {
+      "id": "ppt43_sleep_science_explainer",
+      "fileName": "ppt43_sleep_science_explainer.pptx",
+      "sourcePath": "examples/ppt43_sleep_science_explainer/exports/",
+      "hasThumb": true
+    },
+    {
+      "id": "ppt43_wave_interference_diffraction",
+      "fileName": "ppt43_wave_interference_diffraction.pptx",
+      "sourcePath": "examples/ppt43_wave_interference_diffraction/exports/",
+      "hasThumb": true
+    },
+    {
+      "id": "story_art_of_war_reading_cards",
+      "fileName": "story_art_of_war_reading_cards.pptx",
+      "sourcePath": "examples/story_art_of_war_reading_cards/exports/",
+      "hasThumb": true
+    },
+    {
+      "id": "story_autumn_solar_terms",
+      "fileName": "story_autumn_solar_terms.pptx",
+      "sourcePath": "examples/story_autumn_solar_terms/exports/",
+      "hasThumb": true
+    },
+    {
+      "id": "wechat_tea_header_set",
+      "fileName": "wechat_tea_header_set.pptx",
+      "sourcePath": "examples/wechat_tea_header_set/exports/",
+      "hasThumb": true
+    },
+    {
+      "id": "wechat_typst_series_banners",
+      "fileName": "wechat_typst_series_banners.pptx",
+      "sourcePath": "examples/wechat_typst_series_banners/exports/",
+      "hasThumb": false
+    },
+    {
+      "id": "xiaohongshu_first_aid_kit_zh",
+      "fileName": "xiaohongshu_first_aid_kit_zh.pptx",
+      "sourcePath": "examples/xiaohongshu_first_aid_kit_zh/exports/",
+      "hasThumb": true
+    },
+    {
+      "id": "xiaohongshu_song_diancha",
+      "fileName": "xiaohongshu_song_diancha.pptx",
+      "sourcePath": "examples/xiaohongshu_song_diancha/exports/",
+      "hasThumb": true
+    }
+  ]
+}

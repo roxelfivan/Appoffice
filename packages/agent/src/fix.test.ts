@@ -14,3 +14,38 @@ test("fixSlides fills empty titles and trims long bullets", () => {
   assert.equal(pages[1]?.bullets?.length, 6);
   assert.ok(applied.length > 0);
 });
+
+test("fixSlides aligns chart series and auto-upgrades numeric cards", () => {
+  const { pages, applied } = fixSlides([
+    {
+      id: "s1",
+      title: "Mismatched Chart",
+      component: {
+        type: "chart",
+        title: "Mismatched Chart",
+        chartType: "bar",
+        categories: ["Q1", "Q2", "Q3"],
+        series: [{ name: "Rev", values: [10] }],
+      },
+    },
+    {
+      id: "s2",
+      title: "Hidden Timeline",
+      component: {
+        type: "cards",
+        title: "Hidden Timeline",
+        cards: [
+          { heading: "2024", body: "Alpha" },
+          { heading: "2025", body: "Beta" },
+          { heading: "2026", body: "Gamma" },
+        ],
+      },
+    },
+  ]);
+  assert.equal(pages[0]?.component?.type, "chart");
+  if (pages[0]?.component?.type === "chart") {
+    assert.deepEqual(pages[0].component.series[0]?.values, [10, 0, 0]);
+  }
+  assert.equal(pages[1]?.component?.type, "timeline");
+  assert.ok(applied.length >= 2);
+});
